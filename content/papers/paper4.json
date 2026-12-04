@@ -62,29 +62,29 @@
     {
       "claim": "Eleven fossil and living hominin taxa show brain mass rising more than threefold from Australopithecus to modern humans.",
       "section": "Section 3, Table 1; Figure 2",
-      "paper_value": "11 hominin rows (plus chimpanzee outgroup) aligned with the project's brain-evolution file, e.g. Australopithecus afarensis 3.5 Ma (435 g, 3.05×10¹⁰ neurons), Homo erectus 1.8 Ma (950 g, 6.20×10¹⁰), Homo sapiens (1,500 g reference / 8.60×10¹⁰ neurons)",
-      "data_value": "all shared hominin rows match divergence age, body mass, brain mass and neuron count in the CNS evolution file",
+      "paper_value": "11 hominin rows (plus chimpanzee outgroup) aligned with the project's central-nervous-system evolution ledger, e.g. Ardipithecus ramidus 4.4 Ma (325 g, 2.15×10¹⁰ neurons), Australopithecus afarensis 3.5 Ma (445 g, 3.05×10¹⁰ neurons), Homo erectus 1.8 Ma (950 g, 6.20×10¹⁰ neurons), Homo sapiens (1,400 g, 8.606×10¹⁰ neurons — a 4.00-fold neuron expansion from Ardipithecus)",
+      "data_value": "all shared hominin rows match divergence age, body mass, brain mass (445 g for Australopithecus afarensis, 1,400 g for Homo sapiens) and neuron count (8.606×10¹⁰ for Homo sapiens) in the CNS evolution ledger",
       "source": "cns_structural_evolution.csv, Hominini and Pan troglodytes rows",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: hominin ages, body masses and brain masses in Table 1 and Figure 2 are read directly from cns_structural_evolution.csv."
+      "note": "Revised on 24 November 2026 and 3 December 2026: hominin ages, body masses, brain masses and neuron counts in Table 1 and Figure 2 match the CNS structural evolution ledger verbatim."
     },
     {
       "claim": "In 2026 global executed silicon computing reaches 1.89×10²² operations per second on 80 GW — 1.56 percent of all 8.1 billion human brains — while one frontier AI cluster beats a single human brain two-million-fold.",
       "section": "Abstract; Section 4, Age X; Figure 3",
-      "paper_value": "1.89×10²² executed chip operations per second (7.60×10²² peak) at 80.0 GW versus 1.215×10²⁴ synaptic operations per second at 162 GW for 8.1 billion humans (64.3 times below all humans), while a 100,000-GPU cluster (3.00×10²⁰ operations per second) exceeds one human brain by 2.0×10⁶ times",
+      "paper_value": "1.89×10²² executed chip operations per second (lognormal 95% CI 9.31×10²¹ to 3.24×10²²; deterministic device-utilization bound 8.99×10²¹ to 3.21×10²²; 7.60×10²² peak nameplate) at 80.0 GW versus 1.215×10²⁴ synaptic operations per second at 162 GW for 8.1 billion humans (64.3 times below all humans), while a 100,000-GPU cluster (3.00×10²⁰ operations per second) exceeds one human brain by 2.0×10⁶ times",
       "data_value": "1.89×10²² executed operations per second (peak 7.60×10²²) at 80.0 GW in the device and power ledgers; 8.1×10⁹ × 1.50×10¹⁴ = 1.215×10²⁴ synaptic operations per second at 162 GW; 3.00×10²⁰ ÷ 1.50×10¹⁴ = 2.0×10⁶",
-      "source": "paper0_device_inventory_ledger.csv; paper0_power_closure_ledger.csv; planetary_intelligence_timeseries.csv (2026 row)",
+      "source": "paper0_device_inventory_ledger.csv; paper0_monte_carlo_summary.csv; paper0_power_closure_ledger.csv; planetary_intelligence_timeseries.csv (2026 row)",
       "verdict": "matches",
       "note": "Revised on 24 November 2026: the earlier 3.5×10²⁴ FLOP/s projection was replaced by the empirical 2026 device inventory, resolving the contradiction with the key paper."
     },
     {
       "claim": "Across all 68 census moments, planetary biochemical events stay near 2.8×10³³ per second while animal neural signalling reaches 3.0×10²⁶ per second.",
       "section": "Section 4, Table 2; Figure 3",
-      "paper_value": "protocells ~2.6×10²¹ events per second, Archean–Proterozoic prokaryotes ~10³² to 10³³ per second, modern biosphere 2.80×10³³ biochemical and 3.00×10²⁶ animal synaptic events per second",
-      "data_value": "2.60×10²¹ at first protocells, 2.80×10³³ biochemical events per second and 3.00×10²⁶ neural events per second in 2026",
-      "source": "planetary_intelligence_timeseries.csv across all 68 sub-epochs",
+      "paper_value": "protocells 2.56×10²¹ events per second, Archean–Proterozoic prokaryotes ~10³² to 10³³ per second, modern biosphere 2.80×10³³ biochemical and 3.00×10²⁶ animal synaptic events per second (across 3.43×10²⁴ top-down metazoan neurons, within 2.09× of the 1.644×10²⁴ ten-clade bottom-up sum)",
+      "data_value": "2.56×10²¹ at first protocells, 2.80×10³³ biochemical events per second and 3.00×10²⁶ neural events per second in 2026",
+      "source": "planetary_intelligence_timeseries.csv across all 68 sub-epochs; neurons_by_clade_by_moment.csv",
       "verdict": "matches",
-      "note": "Table 2 and Figure 3 are now generated directly from planetary_intelligence_timeseries.csv and outside_memory_by_moment.csv."
+      "note": "Table 2 and Figure 3 are generated directly from the 68-moment planetary time series and outside-memory ledger."
     },
     {
       "claim": "A dimensionless cultural ratchet number determines whether a population preserves more skill repertoire than generational turnover erases.",
@@ -125,9 +125,9 @@
   ],
   "conclusions": [
     {
-      "conclusion": "Durable outside memory decoupled cultural accumulation from biological brain size, carrying stored non-genetic information from ~10⁵ bits in the Lower Paleolithic to 1.20×10²³ bits today.",
+      "conclusion": "Durable outside memory decoupled cultural accumulation from biological brain size, carrying stored non-genetic information from 1.00×10³ bits at the 3.3 Ma Lower Paleolithic onset (and 1.00×10⁵ bits in the Acheulean) to 1.20×10²³ bits today.",
       "assessment": "supported",
-      "note": "The trajectory matches both outside_memory_by_moment.csv and the 68-moment planetary time series."
+      "note": "The trajectory matches both the outside-memory ledger and the 68-moment planetary time series."
     },
     {
       "conclusion": "Deployed storage media compressed information by 15 orders of magnitude in volume from clay tablets to 3D NAND flash (and 19 orders to experimental DNA storage).",
@@ -147,5 +147,5 @@
   ],
   "inconsistencies": [],
   "bottom_line": "Following the 24 November 2026 revision, every storage density, retention lifetime, persistence product (9.96×10²³ bit-years), hominin row, catalog cross-reference and 2026 compute total (1.89×10²² executed operations per second on 80 GW) agrees with the project's canonical ledgers across all 68 census moments. Only the illustrative Paleolithic parameters in the cultural ratchet inequality remain theoretical models rather than direct fossil measurements.",
-  "revised": "On 24 November 2026, artefact volumetric densities, 2026 digital compute and IT power (1.89×10²² operations per second at 80 GW), storage retention and persistence (8.30 years and 9.96×10²³ bit-years), the dimensionless ratchet equation, hominin table rows, sub-epoch anchors across all 68 moments, catalog cross-references, and all three figures were reconciled with the canonical project ledgers."
+  "revised": "On 24 November 2026, artefact volumetric densities, 2026 digital compute and IT power (1.89×10²² operations per second at 80 GW), storage retention and persistence (8.30 years and 9.96×10²³ bit-years), the dimensionless ratchet equation, hominin table rows and all three figures were reconciled with the canonical project ledgers. On 2–3 December 2026, external cultural archives were linked to industrial template error compression (Companion Paper 9) and the Voyager 1 and 2 Golden Records (Companion Paper 10), the Ardipithecus-to-human neuron expansion ratio (4.00×), lognormal Monte Carlo 95% interval, and ten-clade bottom-up metazoan neuron closure (1.644×10²⁴ versus 3.43×10²⁴ top-down) were clarified, corrupted source tags were stripped, and Figures 1–3 were regenerated."
 }

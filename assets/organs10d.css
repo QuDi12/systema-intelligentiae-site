@@ -1,4 +1,4 @@
-/* Shared design-system styles for Brains (10D) and Eyes (10D) explorers.
+/* Shared design-system styles for Brains (10D), Eyes (10D), and Language & Communication (10D) explorers.
    Inherits tokens from assets/site.css and site/DESIGN.md. */
 
 :root {
@@ -741,3 +741,85 @@ dialog.story-modal[open] {
   padding: 10px 16px 14px;
   border-block-start: 1px solid var(--line);
 }
+
+/* Hockett Design-Features & Compositionality Matrix (language.html) */
+.hockett-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-block-end: 10px;
+}
+.hk-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-inline-size: 28px;
+  min-block-size: 24px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 11.5px/1 var(--mono);
+  border: 1px solid var(--line-2);
+}
+.hk-pill[data-lvl="2"] {
+  background: color-mix(in srgb, var(--c-net) 18%, var(--surface));
+  border-color: var(--c-net);
+  color: var(--ink);
+}
+.hk-pill[data-lvl="1"] {
+  background: color-mix(in srgb, var(--c-power) 16%, var(--surface));
+  border-color: var(--c-power);
+  color: var(--ink);
+}
+.hk-pill[data-lvl="0"] {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+.hockett-table {
+  width: 100%;
+  min-inline-size: 880px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.hockett-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+.hockett-table th,
+.hockett-table td {
+  padding: 8px 9px;
+  border-block-end: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+.hockett-table thead th {
+  background: var(--surface-2);
+  font: 700 11.5px/1.25 var(--body);
+  color: var(--ink-2);
+}
+.hockett-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: start;
+  border-inline-end: 1px solid var(--line);
+  min-inline-size: 195px;
+}
+.hockett-table tbody tr:hover td,
+.hockett-table tbody tr:hover th[scope="row"] {
+  background: var(--surface-2);
+}
+.lang-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 10px;
+}
+

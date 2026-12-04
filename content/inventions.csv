@@ -184,3 +184,16 @@ cerebellar-models,EP21a,cpu,69B-neuron cerebellum,"Four-fifths of human brain ne
 retinal-compression,EP22c,io,100:1 retinal edge filter,Five layers of human retinal neurons distil 126 million receptors into ~30 parallel edge and motion movies before a spike enters the brain.,18; 39; 50; 123
 broca-arcuate-loop,EP23b,cpu,Arcuate language highway,"An expanded white-matter arch links auditory, conceptual and motor cortex across 180 areas so humans parse nested speech at 39 bits per second.",23; 39; 44; 125
 cmos-event-vision,EP31b,io,CMOS & neuromorphic cameras,"Stacked 200-megapixel CMOS sensors, microsecond event retinas and bionic subretinal chips give machines and medicine synthetic sight.",25; 77; 80; 126
+acoustic-choruses,EP13a,net,Land calls & cricket songs,"Winged insects and early frogs tune eardrums, scraper wings and plant-stem vibrations into night-long mate choruses across land.",9; 37; 64; 127
+skin-and-glow-codes,EP14b,net,Glow & skin-pattern codes,"Cuttlefish, squid and bioluminescent fireflies flash dynamic skin pixels and timed light pulses that speak silently past eavesdroppers.",50; 51; 121; 127
+waggle-vector-dance,EP17m,prog,Symbolic bee waggle dance,Honeybee scouts translate kilometer flight distances and sun-compass angles into a figure-eight dance performed in pitch-dark hives.,37; 39; 101; 128
+vocal-learning-loop,EP19b,prog,Learned song & whale dialects,"Songbirds, parrots, bats and whales independently wire forebrain directly to vocal muscles so young learn local dialects by ear.",10; 61; 62; 129
+alarm-calls-and-names,EP20a,wire,"Alarm calls, codas & names","Monkeys and birds combine predator calls, sperm whales tap rhythmic click codas, and elephants address individuals with vocal names.",10; 23; 130; 131
+ape-gestures-gaze,EP20b,prog,Intentional gestures & gaze,"Great apes check whether a partner is watching before choosing from ~70 gestures and call pairs, seeding pointing and 200-ms turn-taking.",23; 39; 44; 132
+speech-ear-tract,EP22b,io,Speech ear & vocal tract,"Middle Pleistocene hominins tune middle-ear bones to 2–4 kHz consonants, drop laryngeal air sacs and steady breath for rapid syllables.",23; 44; 65; 133
+signed-tonal-channels,EP23a,wire,"Signed, whistled & drum codes","Human grammar flows unchanged through deaf sign languages, 3-kilometer canyon whistles and talking drums—proving language transcends speech.",23; 44; 132; 133
+vascular-cambium,EP12a,power,Zero-watt wood & cambium,"A thin dividing cambium ring lays down dead wood pipes inward, lifting 30-meter solar crowns at zero ongoing ATP cost.",2; 16; 70; 134
+cavitation-valves,EP14a,wire,Cavitation-safe tracheids,Microscopic pit valves seal air bubbles under extreme suction while ageless tree cambium divides for centuries.,2; 16; 135
+mast-synchrony,EP17b,prog,Mast-seeding oscillators,Forest trees read two-year summer warmth swings to synchronize bumper seed crops that overwhelm seed eaters.,2; 71; 136
+ant-tree-defense,EP19b,net,Ant-tree defense holobionts,"Hollow thorns and tailored nectar hire 50,000 stinging ants to patrol tree crowns in 25 seconds without plant nerves.",37; 114; 137
+dendro-rings,EP24a,backup,Millennial tree-ring archives,"Dead resinous wood locks 10,000 years of droughts, volcanic winters and solar storms into annual cellulose rings.",2; 7; 14; 138

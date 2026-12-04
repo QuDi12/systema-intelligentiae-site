@@ -37,6 +37,8 @@
   const IMMUNITY = {}; (SI.immunity || []).forEach(r => { (IMMUNITY[r.ep] || (IMMUNITY[r.ep] = [])).push(r); });
   const BRAINS10D = {}; (SI.brains10d || []).forEach(r => { (BRAINS10D[r.ep] || (BRAINS10D[r.ep] = [])).push(r); });
   const EYES10D = {}; (SI.eyes10d || []).forEach(r => { (EYES10D[r.ep] || (EYES10D[r.ep] = [])).push(r); });
+  const MEMORY = {}; (SI.memory || []).forEach(r => { (MEMORY[r.ep] || (MEMORY[r.ep] = [])).push(r); });
+  const SLEEP = {}; (SI.sleep || []).forEach(r => { (SLEEP[r.ep] || (SLEEP[r.ep] = [])).push(r); });
   const PERSP = SI.perspectives || [];
   const PERSP_EP = {}, PERSP_INV = {};
   PERSP.forEach(p => {
@@ -259,24 +261,342 @@
       '<span class="thumb-fallback" style="display:none">' + glyph(glyphKey) + '</span>';
   }
 
-  /* ---------- header, footer, expert switch ---------- */
-  function readExpert() { try { return localStorage.getItem('si-expert') === '1'; } catch (e) { return false; } }
-  function writeExpert(v) { try { localStorage.setItem('si-expert', v ? '1' : '0'); } catch (e) { /* storage blocked */ } }
-  const EXPERT_TIP = 'Expert view is for researchers and teachers. It adds the Theories tab in the menu, the symbols behind each number (like C_neural), the equations, every source and citation, the raw census rows, calculation graphs and uncertainty ranges. Switch it off to go back to the plain story. Your choice is remembered.';
+  /* ---------- header, footer, 3-level reading switch (Kids 5–10 · Explore · Expert) ---------- */
+  const MODES = ['kids', 'explore', 'expert'];
+  function readMode() {
+    try {
+      const q = new URLSearchParams(location.search).get('mode');
+      if (q && MODES.indexOf(q) >= 0) {
+        localStorage.setItem('si-mode', q);
+        localStorage.setItem('si-expert', q === 'expert' ? '1' : '0');
+        return q;
+      }
+      const m = localStorage.getItem('si-mode');
+      if (m && MODES.indexOf(m) >= 0) return m;
+      return localStorage.getItem('si-expert') === '1' ? 'expert' : 'explore';
+    } catch (e) { return 'explore'; }
+  }
+  function writeMode(m) {
+    try {
+      localStorage.setItem('si-mode', m);
+      localStorage.setItem('si-expert', m === 'expert' ? '1' : '0');
+    } catch (e) { /* storage blocked */ }
+  }
+  let curMode = readMode(), curPage = '';
+  const getMode = () => curMode;
+  const isKids = () => curMode === 'kids';
+  const readExpert = () => curMode === 'expert';
+
+  const supportsScopedTransition = typeof Element !== 'undefined' && 'startViewTransition' in Element.prototype;
+  function runScopedTransition(scopeEl, updateDOM) {
+    if (!scopeEl || !supportsScopedTransition || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      updateDOM();
+      return;
+    }
+    const tr = scopeEl.startViewTransition(() => { updateDOM(); });
+    if (tr && tr.ready && tr.ready.catch) tr.ready.catch(() => {});
+  }
+
+  /* Kid-friendly 10-part superpowers & 7-act blurbs shared across Home, Journey, Tree & How we know */
+  const KID_PARTS = {
+    power: {
+      nick: 'Food & batteries',
+      q: 'What gives it energy to work?',
+      like: 'Like eating lunch, a banana snack, or batteries in a flashlight!',
+      germTitle: 'Tiny sugar crumbs',
+      germ: 'Sips tiny bits of food or warm rock energy floating in water.',
+      youTitle: 'Meals & snacks',
+      you: 'Food you eat! Your whole brain uses no more power than one dim fridge lightbulb.',
+      lapTitle: 'Wall plug & battery',
+      lap: 'Drinks electricity from a wall plug or saves it inside a battery.'
+    },
+    io: {
+      nick: 'Eyes, ears & hands',
+      q: 'How does it sense things and move?',
+      like: 'Like eyes, ears, whiskers, and wiggling flippers!',
+      germTitle: 'Taste bumps & spin-tail',
+      germ: 'Tastes food in the water and spins a tiny curly tail like a boat propeller.',
+      youTitle: 'Eyes, ears, voice & hands',
+      you: 'Two eyes, two ears, skin that feels, a voice to talk, and ten fingers to build.',
+      lapTitle: 'Camera, keys & screen',
+      lap: 'A camera eye, microphone ear, keyboard buttons, and a glowing screen.'
+    },
+    wire: {
+      nick: 'Fast message wires',
+      q: 'How fast do messages travel inside?',
+      like: 'Like passing a whisper down a hall—from a slow walk to a racecar!',
+      germTitle: 'Floating across',
+      germ: 'A germ is so tiny that bits of food just float from one side to the other.',
+      youTitle: 'Fast nerve wires',
+      you: 'Nerves zip messages from your toes to your head across a soccer field in one second!',
+      lapTitle: 'Metal & glass wires',
+      lap: 'Sparks and tiny light flashes race through metal tracks and glass threads.'
+    },
+    cpu: {
+      nick: 'The thinker',
+      q: 'What decides what to do next?',
+      like: 'Like the puzzle-solver choosing the next move!',
+      germTitle: 'Tiny helper parts',
+      germ: 'Little helper pieces inside the cell click together like puzzle locks and keys.',
+      youTitle: 'Billions of brain cells',
+      you: '86 billion brain cells talking together—more than all the stars you see at night!',
+      lapTitle: 'Tiny sand chip',
+      lap: 'A shiny chip smaller than your fingernail, flipping tiny switches super fast.'
+    },
+    ram: {
+      nick: 'Right-now memory',
+      q: 'What can it hold in mind right now?',
+      like: 'Like remembering a short number while you walk across the room!',
+      germTitle: 'Four-second taste',
+      germ: 'Remembers if the water tasted sweeter four seconds ago so it swims toward food.',
+      youTitle: 'A few clues at once',
+      you: 'Holds four or five things in mind right now while you play or solve a puzzle.',
+      lapTitle: 'Quick work chips',
+      lap: 'Keeps open games ready right now, but forgets them if the power turns off.'
+    },
+    prog: {
+      nick: 'Rules & tricks',
+      q: 'What tricks does it know how to do?',
+      like: 'Like recipes, dance steps, or the rules of tag!',
+      germTitle: 'Swim to food',
+      germ: 'Simple built-in rules: swim toward food, turn away from danger, rest at night.',
+      youTitle: 'Imagine, play & talk',
+      you: 'Picture tomorrow, care how friends feel, tell stories, and make up new games.',
+      lapTitle: 'Apps & practice',
+      lap: 'Follows step-by-step code—and new computers learn tricks by practicing on examples.'
+    },
+    store: {
+      nick: 'Inside recipe book',
+      q: 'What plans stay tucked inside its body?',
+      like: 'Like a LEGO instruction booklet kept safely in your pocket!',
+      germTitle: 'Small DNA loop',
+      germ: 'One ring of DNA letters holding all the plans to build a twin germ.',
+      youTitle: 'DNA + brain memories',
+      you: 'Every cell holds a big DNA recipe book, and your brain saves memories as you grow!',
+      lapTitle: 'Storage drive',
+      lap: 'Saves your photos, songs, and games on tiny memory chips inside.'
+    },
+    backup: {
+      nick: 'Outside notebooks',
+      q: 'What memories stay safe outside its body?',
+      like: 'Like a backpack full of drawings, maps, and library books!',
+      germTitle: 'None outside',
+      germ: 'Saves nothing outside itself—every plan must fit inside its tiny body.',
+      youTitle: 'Books, art & libraries',
+      you: 'Books, drawings, and songs let you learn from people who lived long ago!',
+      lapTitle: 'Online backups',
+      lap: 'Copies your pictures to big buildings of computers so they stay safe.'
+    },
+    net: {
+      nick: 'Teamwork',
+      q: 'How many can work together as one team?',
+      like: 'Like an ant line, a soccer team, or a whole school!',
+      germTitle: 'Cozy germ mats',
+      germ: 'Billions of germs stick together on rocks and share tiny chemical signals.',
+      youTitle: 'Families to whole world',
+      you: 'Friends, towns, and 8 billion people sharing ideas all around Earth.',
+      lapTitle: 'The internet',
+      lap: 'Wi-Fi, satellites, and sea cables link phones and computers everywhere.'
+    },
+    make: {
+      nick: 'Making new ones',
+      q: 'How does a brand-new one get made?',
+      like: 'Imagine a LEGO house that could build another LEGO house by itself!',
+      germTitle: 'Splits in two',
+      germ: 'Eats, copies its DNA ring, and pinches in half to make two twin germs in 20 minutes!',
+      youTitle: 'Grows from one speck',
+      you: 'You started as one tiny cell and grew into bones, heart, eyes, and brain!',
+      lapTitle: 'Built in factories',
+      lap: 'Cannot grow babies! People have to build every computer chip inside clean factories.'
+    }
+  };
+
+  const KID_BOOK = {
+    EP01a: { page: 1, art: 'assets/plates/EP01a.jpg', title: 'Warm Rocks Under the Sea' },
+    EP01b: { page: 2, art: 'assets/plates/EP31m.jpg', title: 'A Recipe Book Inside Every Cell' },
+    EP02a: { page: 3, art: 'assets/plates/EP02a.jpg', title: 'A Tiny Germ’s Four-Second Memory' },
+    EP04a: { page: 4, art: 'assets/inv/mitochondria_1.jpg', title: 'One Cell Adopts a Helper' },
+    EP08b: { page: 5, art: 'assets/plates/EP08b.jpg', title: 'First Eyes and Fast Nerve Wires' },
+    EP12b: { page: 6, art: 'assets/plates/EP12b.jpg', title: 'Peeking Out of the Water' },
+    EP17m: { page: 7, art: 'assets/inv/calcium-memory_1.jpg', title: 'Plants Can Count Without a Brain' },
+    EP17b: { page: 8, art: 'assets/plates/EP17b.jpg', title: 'School-Bus Dinosaurs and Ant Teams' },
+    EP18a: { page: 9, art: 'assets/plates/EP19c.jpg', title: 'A Giant Space Rock and Warm Survivors' },
+    EP23b: { page: 10, art: 'assets/plates/EP23b.jpg', title: 'Sharp Stones, Campfires, and Stories' },
+    EP28a: { page: 11, art: 'assets/inv/cuneiform_2.jpg', title: 'Mud Tablets and Printed Books' },
+    EP30a: { page: 12, art: 'assets/inv/apollo-guidance_2.jpg', title: 'Computers Fly to the Moon and Stars' },
+    EP31b: { page: 13, art: 'assets/plates/EP31a.jpg', title: 'Tiny Sand Chips That Practice' },
+    EP32b: { page: 14, art: 'assets/plates/EP32b.jpg', title: 'All Five Ways of Thinking Live Together!' }
+  };
+
+  const KID_ACTS = {
+    'I': { title: 'Warm sea rocks', blurb: 'Hot water bubbles out of sea rocks and the very first cells begin.', art: 'assets/plates/EP01a.jpg', page: 1 },
+    'II': { title: 'Tiny swimmers', blurb: 'Little germs learn to find food, tell day from night, and catch sunlight.', art: 'assets/plates/EP02a.jpg', page: 3 },
+    'III': { title: 'Cells team up', blurb: 'Cells move in together, grow bigger, and build the first simple sea animals.', art: 'assets/inv/mitochondria_1.jpg', page: 4 },
+    'IV': { title: 'Eyes & dry land', blurb: 'Sea animals grow sharp eyes and fast nerves, then green plants and fish step ashore.', art: 'assets/plates/EP12b.jpg', page: 6 },
+    'V': { title: 'Dinosaurs & fur', blurb: 'Big dinosaurs rule, a space rock hits, and warm birds and furry mammals bounce back.', art: 'assets/plates/EP17b.jpg', page: 8 },
+    'VI': { title: 'Tools, talk & books', blurb: 'People shape stone tools, share campfire stories, write on clay, and print books.', art: 'assets/plates/EP23b.jpg', page: 10 },
+    'VII': { title: 'Chips & space', blurb: 'People build fast computer chips, fly robots past Mars, and teach computers to practice.', art: 'assets/inv/apollo-guidance_2.jpg', page: 12 }
+  };
+
+  const KID_PAGES = {
+    brains: {
+      color: 'var(--c-cpu)',
+      art: 'assets/plates/EP19c.jpg',
+      page: 9,
+      title: 'Kid’s guide · Amazing animal brains',
+      text: 'There is no single "smartest" animal! An <b>elephant</b> steers 40,000 trunk muscles, a tiny <b>bird</b> remembers hundreds of hidden seeds, and an <b>octopus</b> keeps most of its brain cells inside its eight wiggly arms!'
+    },
+    eyes: {
+      color: 'var(--c-io)',
+      art: 'assets/plates/EP08b.jpg',
+      page: 5,
+      title: 'Kid’s guide · Wild eyes in nature',
+      text: 'Animals see in cool ways! A <b>dragonfly</b> sees in super slow-motion, a <b>box jellyfish</b> has 24 eyes with no brain, and an <b>eagle</b> can spot a tiny bug from high in the sky!'
+    },
+    dna: {
+      color: 'var(--c-store)',
+      art: 'assets/plates/EP31m.jpg',
+      page: 2,
+      title: 'Kid’s guide · Life’s 4-letter recipe book',
+      text: 'Every cell in your body holds a twisted ladder called <b>DNA</b>. It uses just four code letters—<b>A, C, G, and T</b>—to tell cells how to build leaves, feathers, eyes, and you!'
+    },
+    data: {
+      color: 'var(--c-store)',
+      art: 'assets/inv/cuneiform_2.jpg',
+      page: 11,
+      title: 'Kid’s guide · The big science notebook',
+      text: 'This is where scientists keep all the numbers and tables behind our story—across <b>68 moments in time</b> and <b>754 real thinkers</b>. Poke around, or hop back to the picture book anytime!',
+      cta: [['Back to the 5-Floor House →', 'index.html'], ['Walk the Time Machine →', 'journey.html']]
+    },
+    intelligence: {
+      color: 'var(--c-prog)',
+      art: 'assets/plates/EP32b.jpg',
+      page: 14,
+      title: 'Kid’s guide · Six ways to keep score',
+      text: 'Can one single number measure all the thinking on Earth? Nope—that would be like judging a soccer team only by how tall they are! Scientists use <b>six different scorecards</b> below.',
+      cta: [['See the 5 Floors on Home →', 'index.html']]
+    },
+    theories: {
+      color: 'var(--c-cpu)',
+      art: 'assets/plates/EP01a.jpg',
+      page: 1,
+      title: 'Kid’s guide · Grown-up science ideas',
+      text: 'This is our hardest grown-up page! Scientists here ask how living things stay neat and organized instead of falling apart. Try the <b>Picture Book</b> or <b>Home</b> for the kid-sized version!',
+      cta: [['Back to the 5 Floors →', 'index.html'], ['12 Science Photo Cards →', 'stories.html']]
+    },
+    research: {
+      color: 'var(--c-backup)',
+      art: 'assets/plates/EP28a.png',
+      page: 11,
+      title: 'Kid’s guide · Six science papers',
+      text: 'When scientists find something new, they write down every step so other scientists can check for mistakes! Here are the six science papers behind this site.',
+      cta: [['Back to the 5 Floors →', 'index.html'], ['How scientists know →', 'how.html']]
+    },
+    papers: {
+      color: 'var(--c-backup)',
+      art: 'assets/plates/EP31a.jpg',
+      page: 13,
+      title: 'Kid’s guide · Test a science idea!',
+      text: 'Pick any two numbers from Earth’s story below, and this page checks whether the clues are strong enough to prove your idea!',
+      cta: [['Back to the 5 Floors →', 'index.html']]
+    },
+    about: {
+      color: 'var(--act-1)',
+      art: 'assets/plates/EP19c.jpg',
+      page: 14,
+      title: 'Kid’s guide · What does our name mean?',
+      text: 'Our Latin name means <b>"The Family Album of Thinking Things"</b>! It brings together real science photos and counts of tiny cells, plants, animals, books, and computers.'
+    }
+  };
+
+  function syncKidBanner(page) {
+    const existing = document.getElementById('kidPageBanner');
+    const info = KID_PAGES[page];
+    if (!info || curMode !== 'kids') {
+      if (existing) existing.hidden = true;
+      return;
+    }
+    const main = document.getElementById('main') || document.querySelector('main');
+    if (!main) return;
+    let box = existing;
+    if (!box) {
+      box = document.createElement('aside');
+      box.id = 'kidPageBanner';
+      box.className = 'kid-banner y-only';
+      box.setAttribute('aria-label', 'Kids mode guide');
+      main.insertBefore(box, main.firstChild);
+    }
+    box.hidden = false;
+    box.style.setProperty('--kc', info.color);
+    const pbHref = info.page ? 'picture-book.html#page-' + info.page : 'picture-book.html';
+    box.innerHTML = (info.art
+      ? '<a class="kid-banner-art" href="' + pbHref + '"><img src="' + esc(info.art) + '" alt="" width="240" height="180"></a>'
+      : '') +
+      '<div class="kid-banner-copy"><span class="eyebrow"><i></i>Kids mode (ages 5–10)</span>' +
+      '<h2>' + esc(info.title) + '</h2>' +
+      '<p>' + info.text + '</p>' +
+      '<div class="kid-banner-actions"><a class="btn sm" href="' + pbHref + '">Read the Picture Book →</a>' +
+      (info.cta ? info.cta.map(c => '<a class="btn sm ghost" href="' + c[1] + '">' + esc(c[0]) + '</a>').join('') : '') +
+      '</div></div>';
+  }
+
+  const KIDS_TIP = 'Kids mode (ages 5–10): bigger text, everyday size comparisons (LEGO bricks, lunchboxes, racecars and backpacks), and simpler explanations right on the page.';
+  const EXPLORE_TIP = 'Explore mode (default): the full story in plain English for curious teenagers and general readers.';
+  const EXPERT_TIP = 'Expert view (PhD): adds the Theories tab, math symbols (like C_neural), equations, citations, raw census rows, calculation graphs and uncertainty ranges.';
+
+  function modeSwitchHtml() {
+    return '<div class="seg mode-seg" role="group" aria-label="Reading level">' +
+      '<button type="button" data-mode="kids" style="--mc:var(--act-2)" aria-pressed="' + (curMode === 'kids') + '" data-tip="' + KIDS_TIP + '">Kids <span class="mode-tag">5–10</span></button>' +
+      '<button type="button" data-mode="explore" style="--mc:var(--ink)" aria-pressed="' + (curMode === 'explore') + '" data-tip="' + EXPLORE_TIP + '">Explore</button>' +
+      '<button type="button" data-mode="expert" style="--mc:var(--c-cpu)" aria-pressed="' + (curMode === 'expert') + '" data-tip="' + EXPERT_TIP + '">Expert <span class="mode-tag">PhD</span></button>' +
+      '</div>';
+  }
+
+  function setMode(m, quiet) {
+    if (MODES.indexOf(m) < 0) m = 'explore';
+    const prevExp = curMode === 'expert';
+    curMode = m;
+    document.body.classList.toggle('kids', m === 'kids');
+    document.body.classList.toggle('expert', m === 'expert');
+    document.body.dataset.mode = m;
+    document.querySelectorAll('.mode-seg button[data-mode]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+    });
+    const dataNav = document.querySelector('.site-nav a[href$="data.html"]');
+    if (dataNav && curPage !== 'data') dataNav.classList.toggle('no-kids', true);
+    writeMode(m);
+    syncKidBanner(curPage);
+    if (!quiet) {
+      document.dispatchEvent(new CustomEvent('si:mode', { detail: m }));
+      if ((m === 'expert') !== prevExp) {
+        document.dispatchEvent(new CustomEvent('si:expert', { detail: m === 'expert' }));
+      }
+    }
+  }
+
   function chrome(page) {
+    curPage = page || '';
     const mark = ORDER.map(k => '<i style="background:var(--c-' + k + ')"></i>').join('');
     const links = [['journey.html', 'journey', 'Journey'], ['tree.html', 'tree', 'Tree'], ['stories.html', 'stories', 'Stories'], ['atlas.html', 'atlas', 'Atlas'], ['how.html', 'how', 'How we know'], ['data.html', 'data', 'Data Lab'], ['theories.html', 'theories', 'Theories', true]];
-    const footLinks = links.concat([['brains.html', 'brains', 'Brains (10D)'], ['eyes.html', 'eyes', 'Eyes (10D)'], ['dna.html', 'dna', 'DNA & automata'], ['intelligence.html', 'intelligence', 'Intelligence formulas'], ['research.html', 'research', 'Papers'], ['papers.html', 'papers', 'Research desk']]);
+    const footLinks = [['picture-book.html', 'picture-book', 'Picture Book (ages 5–10)']].concat(links, [['brains.html', 'brains', 'Brains (10D)'], ['eyes.html', 'eyes', 'Eyes (10D)'], ['sleep-memory.html', 'sleep-memory', 'Sleep & memory'], ['dna.html', 'dna', 'DNA & automata'], ['intelligence.html', 'intelligence', 'Intelligence formulas'], ['research.html', 'research', 'Papers'], ['papers.html', 'papers', 'Research desk']]);
     const head = document.getElementById('siteHead');
     const tools = head && head.querySelector('.head-tools');
     if (tools) {
-      // the header and nav are static HTML so they work without scripts; only the switch needs JS
-      tools.innerHTML = '<label class="switch" data-tip="' + EXPERT_TIP + '"><input type="checkbox" id="expertToggle"><span class="track"></span><span>Expert<span class="sw-more"> view</span></span><span class="tag">PhD</span></label>';
+      // the header and nav are static HTML so they work without scripts; only the reading-level switch needs JS
+      tools.innerHTML = modeSwitchHtml();
+      const nav = head.querySelector('.site-nav');
+      if (nav && !nav.querySelector('a[href$="picture-book.html"]')) {
+        const pb = document.createElement('a');
+        pb.href = location.pathname.indexOf('/s/') >= 0 ? '../picture-book.html' : 'picture-book.html';
+        pb.className = 'y-only';
+        pb.textContent = 'Picture Book';
+        nav.insertBefore(pb, nav.firstChild);
+      }
     } else if (head) {
       head.className = 'site-head';
       head.innerHTML = '<div class="wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">' + mark + '</span>Systema Intelligentiae</a>' +
         '<nav class="site-nav" aria-label="Main">' + links.map(l => '<a href="' + l[0] + '"' + (l[3] ? ' class="x-only"' : '') + (l[1] === page ? ' aria-current="page"' : '') + '>' + l[2] + '</a>').join('') + '</nav>' +
-        '<div class="head-tools"><label class="switch" data-tip="' + EXPERT_TIP + '"><input type="checkbox" id="expertToggle"><span class="track"></span>Expert view <span class="tag">PhD</span></label></div></div>';
+        '<div class="head-tools">' + modeSwitchHtml() + '</div></div>';
     }
     const foot = document.getElementById('siteFoot');
     if (foot) {
@@ -291,15 +611,12 @@
         cur('credits.html', 'credits') + 'Image credits</a><a href="about.html#licence">Data licence</a><a href="data.html">Download the data</a></nav></div>';
     }
     timeKeys();
-    const on = readExpert();
-    document.body.classList.toggle('expert', on);
-    const t = document.getElementById('expertToggle');
-    if (t) {
-      t.checked = on;
-      t.addEventListener('change', () => {
-        document.body.classList.toggle('expert', t.checked);
-        writeExpert(t.checked);
-        document.dispatchEvent(new CustomEvent('si:expert', { detail: t.checked }));
+    setMode(readMode(), true);
+    if (head) {
+      head.addEventListener('click', ev => {
+        const b = ev.target.closest('.mode-seg button[data-mode]');
+        if (!b || b.dataset.mode === curMode) return;
+        setMode(b.dataset.mode, false);
       });
     }
   }
@@ -716,14 +1033,31 @@
     }
     const when = i === N - 1 ? 'today' : momentText(i);
     const epi = EPI[e.epi] || null, kd = R ? NUMKIND[R.kind] : null;
+    const KID_NUM = {
+      total_cells: 'Picture every cell as a grain of beach sand: there are so many tiny germs in the oceans and dirt that they would bury the whole planet miles deep!',
+      c_biochem_ops_sec: 'Inside every tiny cell, thousands of microscopic kitchen helpers snap molecules together every single second.',
+      c_neural_ops_sec: 'Every worm, ant, bee, fish, bird, dog, whale, and human firing fast brain zaps all at the same time!',
+      c_digital_ops_sec: 'Every phone, game console, laptop, and giant computer warehouse flipping tiny electronic switches right now.',
+      h_copy_bits: 'All the DNA instruction booklets tucked inside every living cell on Earth, added up together!',
+      m_exo_installed_bits: 'Every storybook, clay tablet, notebook, photo, and video saved outside living bodies—about 2 million chapter books per person today!',
+      p_metabolic_watts: 'All the energy used by green plants, animals, and human machines together—still much smaller than the sunlight hitting Earth!',
+      surface_temp_c: 'Earth’s average outdoor temperature: around 15 °C is sweater weather, 25 °C is warm T-shirt weather, and below 0 °C means giant ice sheets!',
+      atm_o2_pct: 'How much breathable oxygen is in the air: today’s air is about 21% oxygen—one fifth of every breath you take!',
+      atm_co2_ppm: 'A tiny pinch of heat-trapping carbon dioxide gas in the air that acts like an invisible blanket around Earth.',
+      max_collective_group_size: 'The biggest team working together at once—from a neighborhood of germs to 8 billion people connected around the world!',
+      c_max_entity_ops_sec: 'The fastest single thinker at this moment—starting with one tiny bubble-cell, then big animal brains, and now warehouse-sized supercomputers.'
+    };
     let h = '<div class="num-top"><div><span class="eyebrow">Where this number comes from</span><h2 id="numDlgH">' + esc(numName(col)) + '</h2></div><button type="button" class="num-x" aria-label="Close">×</button></div>';
     h += '<p class="num-val"><b>' + (val != null ? numFmt(col, val) : '—') + '</b><span>' + esc(when) + '</span><span id="numProvBadge"></span></p><div class="num-range" id="numRange"></div>';
+    if (KID_NUM[col]) {
+      h += '<div class="kid-box y-only" style="--kc:var(--act-2);margin-bottom:12px"><span class="sub">Picture it (Kids 5–10)</span><p>' + esc(KID_NUM[col]) + '</p></div>';
+    }
     if (!R) {
       h += '<p class="muted">No source record exists for this number yet.</p>';
     } else {
       h += '<div class="num-how"><span class="num-kind" tabindex="0" data-tip="How the number is made overall. ' + esc(kd ? kd[1] : '') + '">' + esc(kd ? kd[0] : R.kind) + '</span>' + (epi ? '<span class="num-kind" tabindex="0" data-tip="How sure we are at this moment: ' + esc(epi.about) + '">' + esc(epi.label) + '</span>' : '') +
         '<p>' + esc(kd ? kd[1] : '') + (epi ? ' ' + esc(epi.about) : '') + '</p><p id="numProvNote" class="num-prov-note" hidden></p></div>';
-      h += '<h3>How it is worked out</h3><pre class="formula">' + esc(R.eq) + '</pre><div id="numIn"></div>';
+      h += '<div class="no-kids"><h3>How it is worked out</h3><pre class="formula">' + esc(R.eq) + '</pre><div id="numIn"></div></div>';
       h += '<div class="x-only num-graphs"><h3>The calculation as a graph</h3><p class="num-cap">Each box is one number at this moment; arrows show what feeds what. Boxes with a dashed edge are set by hand or are model assumptions, so the chain stops there.</p><div id="numCalc" class="num-calc"></div>' +
         '<h3>This number across all ' + N + ' moments</h3><p class="num-cap">Each step up is ten times more. Each column is one moment, not one year. The ring marks the moment you opened.</p><div id="numHist" class="num-hist"></div></div>';
       if (R.basis) h += '<h3>What it rests on</h3><p>' + esc(R.basis) + '</p>';
@@ -1095,8 +1429,8 @@
   const numBtn = (col, html, i) => '<button type="button" class="num" data-num="' + col + '"' + (i != null ? ' data-i="' + i + '"' : '') + ' data-tip="Where this number comes from: its equation, inputs and sources">' + html + '</button>';
 
   window.SIX = {
-    SI, E, N, IDX, ACTS, actOf, CRISIS, PARTS, PK, ORDER, INV, INVK, HIST, stateAt, newAt, STOPS, STOP, TOUR, PLATES, MYTHS, NEURAL, NETWORKS, MAKING, MOTORS, SEX, GENOMES, NERVEGENES, OFFWORLD, PLANTS, IMMUNITY, BRAINS10D, EYES10D, PERSP, PERSP_EP, PERSP_INV, MOM, titleOf, hookOf, stopsAround,
+    SI, E, N, IDX, ACTS, actOf, CRISIS, PARTS, PK, ORDER, INV, INVK, HIST, stateAt, newAt, STOPS, STOP, TOUR, PLATES, MYTHS, NEURAL, NETWORKS, MAKING, MOTORS, SEX, GENOMES, NERVEGENES, OFFWORLD, PLANTS, IMMUNITY, BRAINS10D, EYES10D, MEMORY, SLEEP, PERSP, PERSP_EP, PERSP_INV, MOM, titleOf, hookOf, stopsAround,
     IN, OUT, closure, EPI, GAUGES, RANGE, sup, esc, plain, sci, watts, fmtTime, fmtShort, delta, icon, glyph, plateArt, plateCredit, plateThumb, chrome, chart, LEGEND, stack, LAYERS, LK, DIGITS, stackHeight, loadAtlas, KINDS, KIND, yearsAgo,
-    loadCensus, loadLedgers, readLast, writeLast, placeOf, momentText, readExpert, numPanel, numBtn, numName, COLOF, invMore, avCardHtml, invGallery, invThumbStrip, bindCarousels, slidesOfInv, openInvLightbox, perspCard, perspForEpoch, perspForInv, timeKeys
+    loadCensus, loadLedgers, readLast, writeLast, placeOf, momentText, readExpert, getMode, setMode, isKids, runScopedTransition, KID_PARTS, KID_ACTS, KID_BOOK, numPanel, numBtn, numName, COLOF, invMore, avCardHtml, invGallery, invThumbStrip, bindCarousels, slidesOfInv, openInvLightbox, perspCard, perspForEpoch, perspForInv, timeKeys
   };
 })();

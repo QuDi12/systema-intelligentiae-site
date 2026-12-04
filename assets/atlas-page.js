@@ -446,6 +446,27 @@
       applyFilter(true);
       $('sysQuery').focus();
     });
+
+    const kpBox = $('kidAtlasPicks');
+    if (kpBox) {
+      kpBox.addEventListener('click', ev => {
+        const b = ev.target.closest('.kid-pick');
+        if (!b) return;
+        focus = null;
+        query = b.dataset.q || '';
+        $('sysQuery').value = query;
+        syncFilterButtons();
+        draw(rows);
+        applyFilter(true);
+        const firstVis = rowEls.find(r => !r.el.hidden);
+        if (firstVis) {
+          selIdx = Number(firstVis.el.dataset.i);
+          rowEls.forEach(r => r.el.classList.remove('cur'));
+          firstVis.el.classList.add('cur');
+          syncRing();
+        }
+      });
+    }
   }
 
   X.loadAtlas(A => {

@@ -174,7 +174,7 @@
         gw: Number(r[cGW])
       }));
       const maxPeak = Math.max.apply(null, rows.map(r => r.peak));
-      const W = 1000, Lm = 240, R = 190, T = 28, RH = 52, PW = W - Lm - R, xx = v => Lm + v / maxPeak * PW;
+      const W = 1000, Lm = 335, R = 205, T = 28, RH = 52, PW = W - Lm - R, xx = v => Lm + v / maxPeak * PW;
       let g = '';
       [0, 1e22, 2e22, 3e22].forEach(v => {
         if (v > maxPeak) return;

@@ -65,32 +65,66 @@
   const brain = firstMachine > 0 ? E[firstMachine - 1].cmax : 1.5e14;
   const THREADS = [
     { id: 'neural', q: 'When do chips out-fire the animals?', keys: ['nerve', 'ai'], blurb: 'Brains and AI are two generations of one layer.', inset: true, stops: ['EP08a', 'EP11a', 'EP31b', 'EP32b'],
-      text: 'Every animal nervous system on Earth fires about ' + X.sci(now.cneu) + ' signals a second, and that number has barely moved in 300 million years. Artificial neural nets started near ' + X.sci(aiPts[0][1]) + ' operations a second in ' + Math.round(aiPts[0][0]) + ' and reached ' + X.sci(aiLast[1]) + ' in 2026: about ×' + rate.toFixed(1) + ' every year. If that pace held, the two bands would be equally thick around ' + Math.round(crossYear) + '. Nothing in the census says the pace will hold.' },
+      text: 'Every animal nervous system on Earth fires about ' + X.sci(now.cneu) + ' signals a second, and that number has barely moved in 300 million years. Artificial neural nets started near ' + X.sci(aiPts[0][1]) + ' operations a second in ' + Math.round(aiPts[0][0]) + ' and reached ' + X.sci(aiLast[1]) + ' in 2026: about ×' + rate.toFixed(1) + ' every year. If that pace held, the two bands would be equally thick around ' + Math.round(crossYear) + '. Nothing in the census says the pace will hold.',
+      kidQ: 'Are computers bigger than all animal brains yet?',
+      kidBlurb: 'Animals vs. every phone and computer!',
+      kidText: 'Not yet! Worms, bees, fish, birds, and mammals together still fire way more brain signals every second than all phones and computers on Earth.' },
     { id: 'memory', q: 'When did memory leave the body?', keys: ['dna', 'exo'], blurb: 'Stone, clay, paper, disks: the layer under the line.', stops: ['EP21a', 'EP25a', 'EP27a', 'EP31a'],
-      text: 'For four billion years everything Earth kept was written in DNA: ' + X.sci(now.hcopy) + ' bits today, counting every copy in every cell. Outside memory began 3.3 million years ago as the shape of a stone tool and now holds ' + X.sci(now.mexo) + ' bits. It is the fastest-growing layer in the stack, and it is still ' + Math.round(dg(now.hcopy) - dg(now.mexo)) + ' digits thinner than the DNA above it.' },
+      text: 'For four billion years everything Earth kept was written in DNA: ' + X.sci(now.hcopy) + ' bits today, counting every copy in every cell. Outside memory began 3.3 million years ago as the shape of a stone tool and now holds ' + X.sci(now.mexo) + ' bits. It is the fastest-growing layer in the stack, and it is still ' + Math.round(dg(now.hcopy) - dg(now.mexo)) + ' digits thinner than the DNA above it.',
+      kidQ: 'When did people start saving ideas outside their heads?',
+      kidBlurb: 'Sharp stones, mud tablets, books, and drives.',
+      kidText: 'First came shaped stone tools that showed the next kid how to make one. Later came cave art, baked mud tablets, printed books, and computer drives!' },
     { id: 'chem', q: 'Is most thinking still chemistry?', keys: ['chem'], blurb: 'The oldest layer is still the thickest.', stops: ['EP01a', 'EP03a', 'EP08a', 'EP32b'],
-      text: 'Yes. The chemistry inside living cells runs ' + X.sci(now.cbio) + ' reactions a second. That is ' + Math.round(dg(now.cbio) - dg(now.cneu)) + ' digits more than every nerve signal on Earth and ' + Math.round(dg(now.cbio) - dg(now.cdig)) + ' digits more than every chip. The newer layers do different things, faster and with longer reach, but they sit on top of the first one. They did not replace it.' },
+      text: 'Yes. The chemistry inside living cells runs ' + X.sci(now.cbio) + ' reactions a second. That is ' + Math.round(dg(now.cbio) - dg(now.cneu)) + ' digits more than every nerve signal on Earth and ' + Math.round(dg(now.cbio) - dg(now.cdig)) + ' digits more than every chip. The newer layers do different things, faster and with longer reach, but they sit on top of the first one. They did not replace it.',
+      kidQ: 'Do tiny cells still do most of Earth’s work?',
+      kidBlurb: 'Why Floor 1 is still the busiest!',
+      kidText: 'Yes! There are so many trillions of tiny germs in the sea, soil, and your tummy that they do millions of times more tiny jobs each second than all brains.' },
     { id: 'crises', q: 'What did the worst crisis cost?', keys: ['chem', 'nerve'], blurb: 'A mass extinction, measured in digits.', stops: Object.keys(X.CRISIS).filter(id => X.STOP[id]).slice(0, 5),
-      text: 'The deepest fall in the record is ' + X.titleOf(worst.i).toLowerCase().replace(/^the /, 'the ') + ', ' + X.fmtTime(E[worst.i].t) + ': nerve signals dropped ' + Math.round((1 - worst.f) * 100) + '% from one moment to the next. On the stack that is about ' + Math.log10(1 / worst.f).toFixed(1) + ' digits, a notch you can barely see. Counting in digits is what lets one chart hold four billion years, and it is also why a catastrophe looks small on it. Open the stop to see what was lost.' },
+      text: 'The deepest fall in the record is ' + X.titleOf(worst.i).toLowerCase().replace(/^the /, 'the ') + ', ' + X.fmtTime(E[worst.i].t) + ': nerve signals dropped ' + Math.round((1 - worst.f) * 100) + '% from one moment to the next. On the stack that is about ' + Math.log10(1 / worst.f).toFixed(1) + ' digits, a notch you can barely see. Counting in digits is what lets one chart hold four billion years, and it is also why a catastrophe looks small on it. Open the stop to see what was lost.',
+      kidQ: 'What happened on Earth’s worst bad days?',
+      kidBlurb: 'Giant ice ages, volcanoes, and the space rock!',
+      kidText: 'Seven times, huge freezes, volcanoes, or a giant space rock wiped out most big animals. Each time, small tough survivors held on and rebuilt the living world!' },
     { id: 'biggest', q: 'Who is the biggest single thinker?', keys: ['nerve', 'ai', 'sil'], blurb: 'One body, one brain, one machine at a time.', stops: ['EP08a', 'EP17a', 'EP19c', 'EP22c', 'EP31b', 'EP32b'],
-      text: 'The layers count everyone together. The record for one thinker is a different number. It began near ' + X.sci(E[0].cmax) + ' operations a second in a single protocell. For most of the last 300,000 years the record holder was a human brain, at about ' + X.sci(brain) + ' signals a second. ' + (firstMachine > 0 ? 'Around ' + Math.round(yearOf(E[firstMachine])) + ' a machine took the record, and today’s largest AI cluster runs ' + X.sci(now.cmax) + ' operations a second.' : 'Today’s largest machine runs ' + X.sci(now.cmax) + ' operations a second.') },
+      text: 'The layers count everyone together. The record for one thinker is a different number. It began near ' + X.sci(E[0].cmax) + ' operations a second in a single protocell. For most of the last 300,000 years the record holder was a human brain, at about ' + X.sci(brain) + ' signals a second. ' + (firstMachine > 0 ? 'Around ' + Math.round(yearOf(E[firstMachine])) + ' a machine took the record, and today’s largest AI cluster runs ' + X.sci(now.cmax) + ' operations a second.' : 'Today’s largest machine runs ' + X.sci(now.cmax) + ' operations a second.'),
+      kidQ: 'Who is the fastest single thinker of all?',
+      kidBlurb: 'One germ vs. one brain vs. one giant supercomputer!',
+      kidText: 'One human or whale brain is billions of times faster than one germ. A building-sized supercomputer does even more math per second—but uses a million times more power than your brain!' },
     { id: 'reach', q: 'How many can act as one?', keys: ['grp'], blurb: 'From a film of cells to eight billion people.', stops: ['EP02a', 'EP17a', 'EP25a', 'EP29a', 'EP31m', 'EP32b'],
-      text: 'The thin strip under the stack is reach: the largest group that coordinates as one. It starts with about ' + X.sci(E[0].grp) + ' protocells sharing one rock pore and ends with ' + X.sci(now.grp) + ' people on one network. It is the thinnest layer, only ' + Math.round(dg(now.grp)) + ' digits, because it counts individuals, not their operations. Every jump in it needed a new way to pass a message: chemicals, scent trails, speech, writing, wires.' },
+      text: 'The thin strip under the stack is reach: the largest group that coordinates as one. It starts with about ' + X.sci(E[0].grp) + ' protocells sharing one rock pore and ends with ' + X.sci(now.grp) + ' people on one network. It is the thinnest layer, only ' + Math.round(dg(now.grp)) + ' digits, because it counts individuals, not their operations. Every jump in it needed a new way to pass a message: chemicals, scent trails, speech, writing, wires.',
+      kidQ: 'What is the biggest team on Earth?',
+      kidBlurb: 'Ant colonies, whale pods, and 8 billion people!',
+      kidText: 'Ants team up by the million using smell trails, and whales sing across oceans. With words, books, and the internet, all 8 billion people on Earth can share ideas!' },
     { id: 'dna', q: 'How did DNA grow from 200 letters to 3.6×10³⁷ bits?', keys: ['dna', 'chem'], blurb: 'Genome doublings, drift barriers and reading the code.', stops: ['EP01b', 'EP04b', 'EP09a', 'EP31a', 'EP31m', 'EP32b'],
       more: [['Read the full DNA story →', 'stories.html#dna-story'], ['Walk DNA in the Tree →', 'tree.html#path=dna'], ['Open genome figure →', 'data.html#genomes']],
-      text: 'Without proofreading enzymes, early RNA copiers stalled near ~200 letters. LUCA solved that with double-stranded DNA (~2.5 million letters), complex cells wound chromosomes on spools, and early vertebrates and plants copied whole genomes again and again. After that, genome size parted ways with complexity—a tiny fork fern holds 160 billion letters (50× ours), while pond Paramecium copies 500× more accurately than humans because huge populations sharpen selection. Today Earth’s ' + X.sci(now.hcopy) + ' DNA bits are split roughly evenly between microbes and complex cells, and since 1977 we have learned to read, synthesize and CRISPR-edit them.' },
+      text: 'Without proofreading enzymes, early RNA copiers stalled near ~200 letters. LUCA solved that with double-stranded DNA (~2.5 million letters), complex cells wound chromosomes on spools, and early vertebrates and plants copied whole genomes again and again. After that, genome size parted ways with complexity—a tiny fork fern holds 160 billion letters (50× ours), while pond Paramecium copies 500× more accurately than humans because huge populations sharpen selection. Today Earth’s ' + X.sci(now.hcopy) + ' DNA bits are split roughly evenly between microbes and complex cells, and since 1977 we have learned to read, synthesize and CRISPR-edit them.',
+      kidQ: 'Does more DNA make you smarter?',
+      kidBlurb: 'Surprise: a tiny green fern has 50× more DNA than you!',
+      kidText: 'Nope! Some plants copied their own DNA book over and over by accident. What matters is how cells use the recipes, not how thick the book is!' },
     { id: 'sex', q: 'When did sex begin, and how did it grow sophisticated?', keys: ['dna', 'nerve', 'grp'], blurb: 'From meiosis and Bangiomorpha to flowers, courtship and grandmothers.', stops: ['EP04a', 'EP05a', 'EP12b', 'EP17m', 'EP19c', 'EP22b', 'EP22c'],
       more: [['Read the full sex story →', 'stories.html#sex-story'], ['Walk sex evolution in the Tree →', 'tree.html#path=sex'], ['Open 16-step ledger →', 'data.html#sex']],
-      text: 'Bacterial DNA repair (~3.8 Ga) became eukaryotic meiosis (~1.85 Ga) and plus/minus mating types (~1.5 Ga), with the oldest fossil sexual seaweed (Bangiomorpha) dated to 1.047 billion years ago. Equal gametes then split into tiny searching sperm and food-packed eggs, followed by armored-fish internal mating (385 Ma), pollen tubes and shelled land eggs (~315 Ma), XY/ZW chromosomes (~166 Ma), flowers hiring insect pollinators (~130–125 Ma), placental care (~60 Ma), learned bird and whale courtship songs (~34–20 Ma), three-generation human grandmother care and modern IVF.' },
+      text: 'Bacterial DNA repair (~3.8 Ga) became eukaryotic meiosis (~1.85 Ga) and plus/minus mating types (~1.5 Ga), with the oldest fossil sexual seaweed (Bangiomorpha) dated to 1.047 billion years ago. Equal gametes then split into tiny searching sperm and food-packed eggs, followed by armored-fish internal mating (385 Ma), pollen tubes and shelled land eggs (~315 Ma), XY/ZW chromosomes (~166 Ma), flowers hiring insect pollinators (~130–125 Ma), placental care (~60 Ma), learned bird and whale courtship songs (~34–20 Ma), three-generation human grandmother care and modern IVF.',
+      kidQ: 'Why do plants grow bright flowers?',
+      kidBlurb: 'Mixing family recipes, bee helpers, and caring families!',
+      kidText: 'Mixing DNA from two parents gives every baby a fresh combo! Plants grow bright petals and sweet nectar so bees carry pollen between flowers, and animal families care for their young.' },
     { id: 'plants', q: 'How do plants and immune systems remember without a brain?', keys: ['chem', 'dna'], blurb: 'Calcium counters, winter chromatin, CRISPR mugshots and V(D)J antibodies.', stops: ['EP02b', 'EP11a', 'EP11b', 'EP17m', 'EP32a'],
       more: [['Plants & fungi story →', 'stories.html#plants-story'], ['Immunity story →', 'stories.html#immunity-story'], ['Walk plants in the Tree →', 'tree.html#path=plants'], ['Walk immunity in the Tree →', 'tree.html#path=immunity']],
-      text: 'Brains are only one way living matter senses and remembers. Rooted plants hold ~80% of Earth’s biomass and run distributed electrical and chemical circuits across eight orders of magnitude in time: 20-second calcium touch counters in Venus flytraps, two-minute glutamate wound waves along leaf veins, and Polycomb histone marks that count the weeks of winter. Meanwhile every organism runs a second molecular memory against fast-mutating germs—from 3.5-billion-year-old bacterial CRISPR viral spacers to the 10¹¹–10¹⁴ shuffled antibody and lymphocyte receptors of vertebrates, now programmable in weeks via mRNA vaccines.' },
+      text: 'Brains are only one way living matter senses and remembers. Rooted plants hold ~80% of Earth’s biomass and run distributed electrical and chemical circuits across eight orders of magnitude in time: 20-second calcium touch counters in Venus flytraps, two-minute glutamate wound waves along leaf veins, and Polycomb histone marks that count the weeks of winter. Meanwhile every organism runs a second molecular memory against fast-mutating germs—from 3.5-billion-year-old bacterial CRISPR viral spacers to the 10¹¹–10¹⁴ shuffled antibody and lymphocyte receptors of vertebrates, now programmable in weeks via mRNA vaccines.',
+      kidQ: 'Can plants count without a brain?',
+      kidBlurb: 'Snap-trap leaves, winter clocks, and germ bodyguards!',
+      kidText: 'Yes! A Venus flytrap counts TWO touches in 20 seconds before snapping shut. Trees also count cold winter weeks so they wait for real spring to bloom!' },
     { id: 'space', q: 'How far has computing left the planet?', keys: ['sil', 'exo', 'grp'], blurb: 'From 17,500 orbital satellites to Voyager 1 at one light-day.', stops: ['EP30b', 'EP31a', 'EP31b', 'EP32a', 'EP32b'],
       more: [['Open off-world computing figure →', 'data.html#offworld'], ['2026 space inventory →', 'data.html#offworld2026'], ['Walk spaceflight in the Tree →', 'tree.html#path=space']],
-      text: 'For 4.1 billion years every computation we know stayed inside a thin shell of ocean, soil and air. Since 1958 humanity has sent computers off Earth: Apollo’s 72-kilobyte microchip computer to the Moon (384,400 km), autonomous rovers and a Linux helicopter to Mars (~225 million km), the James Webb telescope to 1.5 million km, and twin Voyagers beyond the Sun’s bubble—with Voyager 1 crossing one full light-day (25.9 billion km) in November 2026 while still computing on 69 kilobytes of 1970s memory and whispering home at 160 bits a second. Even counting ~17,500 active satellites in Earth orbit (~1.9×10¹⁵ ops/s), all off-planet machines run just 0.00001% of Earth’s ' + X.sci(now.cdig) + ' chip operations a second—yet Voyager’s gold-plated copper record is built to outlast every disk on Earth at ~1 billion years.' }
+      text: 'For 4.1 billion years every computation we know stayed inside a thin shell of ocean, soil and air. Since 1958 humanity has sent computers off Earth: Apollo’s 72-kilobyte microchip computer to the Moon (384,400 km), autonomous rovers and a Linux helicopter to Mars (~225 million km), the James Webb telescope to 1.5 million km, and twin Voyagers beyond the Sun’s bubble—with Voyager 1 crossing one full light-day (25.9 billion km) in November 2026 while still computing on 69 kilobytes of 1970s memory and whispering home at 160 bits a second. Even counting ~17,500 active satellites in Earth orbit (~1.9×10¹⁵ ops/s), all off-planet machines run just 0.00001% of Earth’s ' + X.sci(now.cdig) + ' chip operations a second—yet Voyager’s gold-plated copper record is built to outlast every disk on Earth at ~1 billion years.',
+      kidQ: 'How far into space have computers flown?',
+      kidBlurb: 'Moon landers, Mars rovers, and Voyager 1!',
+      kidText: 'Robot computers drive around rocks on Mars all by themselves! Farthest of all is Voyager 1—so far away that a radio "hello" takes 24 hours to reach it.' }
   ];
   let open = null;
-  $('threads').innerHTML = THREADS.map(t => '<button type="button" class="thread-q" data-t="' + t.id + '" aria-pressed="false" aria-controls="threadOut"><span class="ks" aria-hidden="true">' + t.keys.map(k => '<i style="--k:' + X.LK[k].color + '"></i>').join('') + '</span><b>' + esc(t.q) + '</b><span>' + esc(t.blurb) + '</span></button>').join('');
+  function renderThreadButtons() {
+    const kids = X.isKids && X.isKids();
+    $('threads').innerHTML = THREADS.map(t => '<button type="button" class="thread-q" data-t="' + t.id + '" aria-pressed="' + (open === t.id) + '" aria-controls="threadOut"><span class="ks" aria-hidden="true">' + t.keys.map(k => '<i style="--k:' + X.LK[k].color + '"></i>').join('') + '</span><b>' + esc(kids ? t.kidQ : t.q) + '</b><span>' + esc(kids ? t.kidBlurb : t.blurb) + '</span></button>').join('');
+  }
+  renderThreadButtons();
   function closeThread() {
     if (!open) return;
     open = null;
@@ -98,19 +132,27 @@
     $('threadOut').hidden = true;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
   }
+  function renderOpenThread() {
+    if (!open) return;
+    const t = THREADS.find(x => x.id === open);
+    if (!t) return;
+    const kids = X.isKids && X.isKids();
+    const out = $('threadOut'); out.hidden = false;
+    const moreLinks = (t.more || []).filter(m => !kids || m[1].indexOf('data.html') < 0);
+    out.innerHTML = '<h3>' + esc(kids ? t.kidQ : t.q) + '</h3><p>' + (kids ? esc(t.kidText) : t.text) + '</p>' +
+      (!kids && t.inset ? '<div class="inset"><svg id="inset" role="img" aria-label="Nerve signals and artificial neural net operations a second, 2005 to 2045. Nets reach the nerve-signal level around ' + Math.round(crossYear) + ' if the 2012 to 2026 pace held."></svg></div>' : '') +
+      (moreLinks.length ? '<div class="stops" style="margin-bottom:6px">' + moreLinks.map(m => '<a class="btn sm" href="' + m[1] + '">' + esc(m[0]) + '</a>').join('') + '</div>' : '') +
+      '<div><span class="sub">' + (kids ? 'Meet the stars of this story' : 'Stops on this question') + '</span><div class="stops" style="margin-top:8px">' + t.stops.filter(s => X.IDX[s] !== undefined).map(s => { const i = X.IDX[s], st = X.STOP[s]; return '<a class="btn sm ghost" href="journey.html#' + s + '">' + esc(st ? st.who : X.titleOf(i)) + ' · ' + X.fmtShort(E[i].t) + '</a>'; }).join('') + '</div></div>';
+    if (!kids && t.inset) drawInset();
+    if (!kids) setFocus(t.keys, true);
+  }
   function openThread(id, scroll) {
     const t = THREADS.find(x => x.id === id);
     if (!t) return;
     if (open === id) { closeThread(); setFocus(null); return; }
     open = id;
     document.querySelectorAll('.thread-q').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id));
-    const out = $('threadOut'); out.hidden = false;
-    out.innerHTML = '<h3>' + esc(t.q) + '</h3><p>' + t.text + '</p>' +
-      (t.inset ? '<div class="inset"><svg id="inset" role="img" aria-label="Nerve signals and artificial neural net operations a second, 2005 to 2045. Nets reach the nerve-signal level around ' + Math.round(crossYear) + ' if the 2012 to 2026 pace held."></svg></div>' : '') +
-      (t.more ? '<div class="stops" style="margin-bottom:6px">' + t.more.map(m => '<a class="btn sm" href="' + m[1] + '">' + esc(m[0]) + '</a>').join('') + '</div>' : '') +
-      '<div><span class="sub">Stops on this question</span><div class="stops" style="margin-top:8px">' + t.stops.filter(s => X.IDX[s] !== undefined).map(s => { const i = X.IDX[s], st = X.STOP[s]; return '<a class="btn sm ghost" href="journey.html#' + s + '">' + esc(st ? st.who : X.titleOf(i)) + ' · ' + X.fmtShort(E[i].t) + '</a>'; }).join('') + '</div></div>';
-    if (t.inset) drawInset();
-    setFocus(t.keys, true);
+    renderOpenThread();
     try { history.replaceState(null, '', '#thread=' + id); } catch (e) { /* ignore */ }
     if (scroll) $('questions').scrollIntoView({ block: 'start' });
   }
@@ -165,7 +207,7 @@
   addEventListener('resize', fade);
   fade();
 
-  // nine parts: one spec sheet, read across to compare three thinkers
+  // ten parts: one spec sheet for Explore/Expert, plus the interactive 10-Superpowers explorer for Kids 5–10
   $('parts').insertAdjacentHTML('beforeend', '<thead><tr><th scope="col">Part</th><th scope="col">Bacterium</th><th scope="col">You</th><th scope="col">Laptop</th><th scope="col"><span class="sr-only">Upgrades</span></th></tr></thead><tbody>' +
     X.PARTS.map(p => {
       const h = X.HIST[p.key];
@@ -174,21 +216,88 @@
         '<td class="up"><a href="tree.html#lane-' + p.key + '" title="From ' + X.esc(h[0].label) + ' to ' + X.esc(h[h.length - 1].label) + '">' + h.length + ' upgrades →</a></td></tr>';
     }).join('') + '</tbody>');
 
+  const kidPartsBox = $('kidPartsApp');
+  if (kidPartsBox && X.KID_PARTS) {
+    let curPartIdx = 0;
+    kidPartsBox.innerHTML =
+      '<div class="kid-parts-grid" id="kidPartsGrid" role="group" aria-label="Ten superpowers of every thinker">' +
+      X.PARTS.map((p, idx) => {
+        const kp = X.KID_PARTS[p.key] || {};
+        return '<button type="button" class="kid-part-btn" data-kp="' + idx + '" aria-pressed="' + (idx === 0) + '" style="--pc:' + p.color + '">' +
+          '<span class="kp-top">' + X.icon(p.key) + esc(p.short || p.name) + '</span>' +
+          '<span class="kp-nick">' + esc(kp.nick || p.question) + '</span></button>';
+      }).join('') +
+      '</div>' +
+      '<div class="kid-part-stage" id="kidPartStage" aria-live="polite"></div>';
+
+    const stage = $('kidPartStage');
+    const kpBtns = Array.from(kidPartsBox.querySelectorAll('.kid-part-btn'));
+    const renderKidPart = idx => {
+      const p = X.PARTS[idx], kp = X.KID_PARTS[p.key] || {}, h = X.HIST[p.key];
+      const nextIdx = (idx + 1) % X.PARTS.length, nextP = X.PARTS[nextIdx];
+      kpBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === idx)));
+      stage.style.setProperty('--pc', p.color);
+      stage.innerHTML =
+        '<div class="kid-part-head"><div><span class="eyebrow">Superpower ' + (idx + 1) + ' of ' + X.PARTS.length + ' · ' + esc(p.name) + '</span>' +
+        '<h3>' + X.icon(p.key) + esc(kp.nick || p.name) + '</h3></div>' +
+        '<p class="kid-part-q"><b>Question:</b> ' + esc(kp.q || p.question) + '</p></div>' +
+        '<div class="kid-like"><span>Picture it! · Kid-scale comparison</span><b>' + esc(kp.like || '') + '</b></div>' +
+        '<div class="kid-trio">' +
+          '<div class="kid-who"><span class="sub">1 · In a tiny germ</span><b>' + esc(kp.germTitle || 'Microbe') + '</b><p>' + esc(kp.germ || p.bacterium) + '</p></div>' +
+          '<div class="kid-who"><span class="sub">2 · In YOU</span><b>' + esc(kp.youTitle || 'Human') + '</b><p>' + esc(kp.you || p.you) + '</p></div>' +
+          '<div class="kid-who"><span class="sub">3 · In a laptop</span><b>' + esc(kp.lapTitle || 'Computer') + '</b><p>' + esc(kp.lap || p.laptop) + '</p></div>' +
+        '</div>' +
+        '<div class="kid-part-foot">' +
+          '<button type="button" class="btn sm" id="kidPartNext">Next superpower: ' + esc((X.KID_PARTS[nextP.key] || {}).nick || nextP.short) + ' →</button>' +
+          '<a href="tree.html#lane-' + p.key + '">See all ' + h.length + ' upgrades in the Tree →</a>' +
+        '</div>';
+      $('kidPartNext').addEventListener('click', () => selectKidPart(nextIdx, true));
+    };
+    const selectKidPart = (idx, focusBtn) => {
+      const animate = curPartIdx !== idx && stage.innerHTML !== '';
+      curPartIdx = idx;
+      if (animate && X.runScopedTransition) X.runScopedTransition(stage, () => renderKidPart(idx));
+      else renderKidPart(idx);
+      if (focusBtn && kpBtns[idx]) kpBtns[idx].focus({ preventScroll: true });
+    };
+    kidPartsBox.addEventListener('click', ev => {
+      const b = ev.target.closest('.kid-part-btn');
+      if (b) selectKidPart(Number(b.dataset.kp), false);
+    });
+    renderKidPart(0);
+  }
+
   // the seven acts: one panel each, opening the journey at that act's first stop
   $('actRule').innerHTML = X.ACTS.map(a => '<i style="--w:' + (a.i1 - a.i0 + 1) + ';--ac:' + a.color + '"></i>').join('');
   const acts = $('acts');
-  acts.innerHTML = X.ACTS.map(a => {
-    const stops = X.STOPS.filter(s => s.i >= a.i0 && s.i <= a.i1), s0 = stops[0];
-    const star = stops.find(s => X.PLATES[s.epoch] && X.PLATES[s.epoch].file) || s0;
-    const label = 'Act ' + a.n + ': ' + a.name + ', ' + a.span + ', ' + stops.length + ' stops';
-    return '<a class="act-card" href="journey.html#' + s0.epoch + '" style="--ac:' + a.color + '" aria-label="' + X.esc(label) + '">' +
-      '<span class="art">' + X.plateThumb(star.epoch, star.glyph) + '</span><span class="num">Act ' + a.n + '</span><b>' + X.esc(a.name) + '</b>' +
-      '<span class="meta">' + X.esc(a.span) + '<span>' + stops.length + (stops.length === 1 ? ' stop' : ' stops') + ' · ' + X.esc(star.who) + '</span></span></a>';
-  }).join('');
+  function renderActs() {
+    const kids = X.isKids && X.isKids();
+    acts.innerHTML = X.ACTS.map(a => {
+      const stops = X.STOPS.filter(s => s.i >= a.i0 && s.i <= a.i1), s0 = stops[0];
+      const star = stops.find(s => X.PLATES[s.epoch] && X.PLATES[s.epoch].file) || s0;
+      const ka = (X.KID_ACTS || {})[a.n];
+      const name = kids && ka ? ka.title : a.name;
+      const label = (kids ? 'Chapter ' : 'Act ') + a.n + ': ' + name + ', ' + a.span + ', ' + stops.length + ' stops';
+      const artHtml = kids && ka && ka.art
+        ? '<img class="plate-img" src="' + X.esc(ka.art) + '" alt="" width="400" height="300" loading="lazy">'
+        : X.plateThumb(star.epoch, star.glyph);
+      return '<a class="act-card" href="journey.html#' + s0.epoch + '" style="--ac:' + a.color + '" aria-label="' + X.esc(label) + '">' +
+        '<span class="art">' + artHtml + '</span><span class="num">' + (kids ? 'Chapter ' : 'Act ') + a.n + '</span><b>' + X.esc(name) + '</b>' +
+        '<span class="meta">' + X.esc(a.span) + '<span>' + (kids && ka ? X.esc(ka.blurb) : stops.length + (stops.length === 1 ? ' stop' : ' stops') + ' · ' + X.esc(star.who)) + '</span></span></a>';
+    }).join('');
+  }
+  renderActs();
   const actsFade = () => acts.classList.toggle('more', acts.scrollWidth > acts.clientWidth + 4 && acts.scrollLeft + acts.clientWidth < acts.scrollWidth - 4);
   acts.addEventListener('scroll', actsFade, { passive: true });
   addEventListener('resize', actsFade);
   actsFade();
+
+  document.addEventListener('si:mode', () => {
+    renderThreadButtons();
+    renderOpenThread();
+    renderActs();
+    actsFade();
+  });
 
   // index.html#thread=neural opens that question on arrival
   const m = /thread=([\w-]+)/.exec(location.hash); if (m) openThread(m[1], true);

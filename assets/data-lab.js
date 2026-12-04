@@ -33,7 +33,7 @@
     { key: 'all', label: 'All (' + TABS.length + ')', match: null },
     { key: 'core', label: 'Core & checks', match: new Set(['census', 'evidence', 'plot', 'overrides', 'paleoclimate', 'systems', 'censuschecks', 'reconciliations', 'invmedia']) },
     { key: 'dna', label: 'DNA, sex & making', match: new Set(['genomes', 'dnainventory', 'automata', 'sex', 'making', 'motors']) },
-    { key: 'bio', label: 'Brains, eyes, plants & immunity', match: new Set(['brains10d', 'eyes10d', 'biggest', 'neural', 'nervegenes', 'nervespeed', 'neuronsbygroup', 'brains', 'deliberation', 'plants', 'immunity']) },
+    { key: 'bio', label: 'Brains, eyes, trees, sleep & immunity', match: new Set(['brains10d', 'eyes10d', 'language10d', 'trees10d', 'treesbiosphere', 'memory', 'sleep', 'biggest', 'neural', 'nervegenes', 'nervespeed', 'neuronsbygroup', 'brains', 'deliberation', 'plants', 'immunity']) },
     { key: 'net', label: 'Networks, groups & space', match: new Set(['networks', 'groupsize', 'techpower', 'outsidememory', 'offworld', 'offworld2026']) },
     { key: 'budget', label: '2026 budgets & sources', match: new Set(['bioelectric', 'uncertainty', 'power', 'devices', 'media', 'sources']) }
   ];
@@ -1007,7 +1007,196 @@
     };
   }
 
-  const FIGS = { genomes: figGenomes, biggest: figBiggest, sex: figSex, offworld: figOffworld, motors: figMotors, making: figMaking, neuronsbygroup: figNeuronsByGroup, plants: figPlants, immunity: figImmunity, power: figPower, devices: figDevices };
+  // Figure K: Evolution of Memory — Short-term (volatile) vs. Long-term (consolidated) retention across 20 milestones.
+  let memStage = 'All';
+  function figMemory(l) {
+    const rows = objRows(l);
+    const stages = ['All'].concat([...new Set(rows.map(r => r.stage))]);
+    const W = 1000, H = 460, L = 96, R = 36, T = 34, B = 58, XNONE = 138, XS0 = 200, YNONE = H - B - 16, YS0 = H - B - 48;
+    const LX0 = -1.6, LX1 = 4.2, LY0 = 4.2, LY1 = 16.9;
+    const xOf = stm => stm > 0 ? XS0 + (Math.log10(stm) - LX0) / (LX1 - LX0) * (W - R - XS0) : XNONE;
+    const yOf = ltm => ltm > 0 ? T + (LY1 - Math.log10(ltm)) / (LY1 - LY0) * (YS0 - T) : YNONE;
+    let s = '';
+    [[4.937, '1 day'], [6.414, '1 month'], [7.499, '1 year'], [9.499, '100 yr'], [11.499, '10 kyr'], [14.499, '10 Myr'], [16.5, '1 Gyr']].forEach(([lv, lab]) => {
+      const y = T + (LY1 - lv) / (LY1 - LY0) * (YS0 - T);
+      s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="tick" x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + lab + '</text>';
+    });
+    s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + ((YS0 + YNONE) / 2).toFixed(1) + '" y2="' + ((YS0 + YNONE) / 2).toFixed(1) + '" stroke-dasharray="3 4"/>' +
+      '<text class="tick" x="' + (L - 8) + '" y="' + (YNONE + 4).toFixed(1) + '" text-anchor="end">no LTM</text>';
+    [[-1, '0.1 s'], [0, '1 s'], [1, '10 s'], [1.778, '1 min'], [2.778, '10 min'], [3.556, '1 hr']].forEach(([lv, lab]) => {
+      const x = XS0 + (lv - LX0) / (LX1 - LX0) * (W - R - XS0);
+      s += '<line class="grid" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="2 3"/><text class="tick" x="' + x.toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + lab + '</text>';
+    });
+    s += '<line class="grid" x1="' + ((XNONE + XS0) / 2).toFixed(1) + '" x2="' + ((XNONE + XS0) / 2).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="3 4"/>' +
+      '<text class="tick" x="' + XNONE + '" y="' + (H - B + 18) + '" text-anchor="middle">no STM</text>' +
+      '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>' +
+      '<text class="tick" x="' + XS0 + '" y="' + (H - 10) + '">Short-term / active buffer span before decay or refresh (log₁₀ seconds)</text>' +
+      '<text class="tick" x="' + (L + 4) + '" y="' + (T - 10) + '">Long-term consolidated or hereditary persistence (log₁₀ seconds)</text>';
+    const MSTG = {
+      '1.': ['var(--s-chem)', 'circle'],
+      '2.': ['var(--c-ram)', 'square'],
+      '3.': ['var(--c-cpu)', 'diamond'],
+      '4.': ['var(--c-prog)', 'triangle'],
+      '5.': ['var(--s-silicon)', 'square']
+    };
+    const place = placer(W - 8);
+    place.reserve(0, 0, L - 2, H);
+    rows.forEach(r => { const x = xOf(Number(r.stm_span_s)), y = yOf(Number(r.ltm_span_s)); place.reserve(x - 7, y - 7, x + 7, y + 7); });
+    let pts = '', labs = '';
+    rows.forEach((r, i) => {
+      const stm = Number(r.stm_span_s), ltm = Number(r.ltm_span_s);
+      const x = xOf(stm), y = yOf(ltm);
+      const on = memStage === 'All' || r.stage === memStage;
+      const [col, shp] = MSTG[r.stage.slice(0, 2)] || ['var(--c-ram)', 'circle'];
+      const shortM = r.plain_title.length > 34 ? r.plain_title.slice(0, 32) + '…' : r.plain_title;
+      pts += '<g class="fpt' + (on ? '' : ' dim') + '" tabindex="' + (on ? 0 : -1) + '" role="button" data-i="' + i + '" aria-label="' + esc(r.plain_title + ', ' + r.representative_system) + '">' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="transparent"/>' + sym(shp, x, y, 5.8, col) + '</g>';
+      if (on) {
+        let p = place(x + 9, y + 4, shortM.length * 6.0 + 4, 12, stm > 0 ? x - 9 : null);
+        if (typeof p === 'number') p = { x: x + 9, y: p };
+        if (p) labs += '<text class="flab" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + esc(shortM) + '</text>';
+      }
+    });
+    s += labs + pts;
+    const fmtDur = sec => !(sec > 0) ? 'None' : sec >= 3.1536e13 ? X.sci(sec / 3.1536e7) + ' yr' : sec >= 3.1536e7 ? (sec / 3.1536e7).toFixed(1).replace(/\.0$/, '') + ' yr' : sec >= 86400 ? Math.round(sec / 86400) + ' d' : sec >= 3600 ? (sec / 3600).toFixed(1).replace(/\.0$/, '') + ' h' : sec >= 60 ? Math.round(sec / 60) + ' min' : sec >= 1 ? sec + ' s' : Math.round(sec * 1000) + ' ms';
+    const html = '<figure class="lab-fig" id="figMem">' +
+      '<figcaption><h3>How life separated fast short-term buffers from permanent long-term storage</h3><p>Early microbes ran hereditary DNA (billions of years) or fleeting 4-second smell buffers separately. Animals split the two inside every neuron—modifying existing proteins for minutes (STM) while using CREB transcription, synaptic tagging and hippocampal-cortical replay to lock in lasting traces (LTM)—before humans built writing and silicon RAM/storage hierarchies. <a href="sleep-memory.html">Open Sleep &amp; Memory Explorer →</a> · <a href="stories.html#memory-story">Read memory story →</a></p></figcaption>' +
+      '<div class="fig-tools" role="group" aria-label="Filter memory evolution stage">' + stages.map(g => '<button type="button" class="part-chip" data-g="' + esc(g) + '" aria-pressed="' + (g === memStage) + '">' + esc(g.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>' +
+      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Short-term memory span versus long-term memory persistence across 20 evolutionary milestones.">' + s + '</svg></div>' +
+      '<p class="readout fig-read" id="figRead" aria-live="polite">Hover, tap or tab to any milestone to read its short-term mechanism, long-term conversion switch, and source.</p></figure>';
+    return {
+      html,
+      bind: () => bindPoints(rows, r => '<b>' + esc(r.plain_title) + '</b> (' + esc(r.representative_system) + ' · ' + esc(X.fmtTime(Number(r.time_mya))) + ')' +
+        '<br><b>STM span:</b> ' + fmtDur(Number(r.stm_span_s)) + ' (' + esc(r.stm_mechanism) + ')' +
+        '<br><b>LTM conversion:</b> ' + fmtDur(Number(r.ltm_span_s)) + ' (' + esc(r.ltm_conversion_mechanism) + ')' +
+        '<br><span class="fig-src">Source: ' + esc(r.source) + '</span>', g => { memStage = g; })
+    };
+  }
+
+  // Figure L: Evolution of Sleep as a Memory-Sorting Engine — Daily sleep hours vs. Active/REM % across 18 milestones.
+  let slpStage = 'All';
+  function figSleep(l) {
+    const rows = objRows(l);
+    const stages = ['All'].concat([...new Set(rows.map(r => r.stage))]);
+    const W = 1000, H = 460, L = 86, R = 36, T = 34, B = 58;
+    const X0 = -0.5, X1 = 15.2, Y0 = -3.0, Y1 = 62.0;
+    const xOf = hrs => L + (hrs - X0) / (X1 - X0) * (W - R - L);
+    const yOf = rem => T + (Y1 - rem) / (Y1 - Y0) * (H - T - B);
+    let s = '';
+    [0, 10, 20, 30, 40, 50, 60].forEach(v => {
+      const y = yOf(v);
+      s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="tick" x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + v + '%</text>';
+    });
+    [0, 2, 4, 6, 8, 10, 12, 14].forEach(v => {
+      const x = xOf(v);
+      s += '<line class="grid" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="2 3"/><text class="tick" x="' + x.toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + v + ' h</text>';
+    });
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>' +
+      '<text class="tick" x="' + L + '" y="' + (H - 10) + '">Typical daily sleep or offline replay duration (hours per 24 h)</text>' +
+      '<text class="tick" x="' + (L + 4) + '" y="' + (T - 10) + '">Share of sleep in REM / active / propagating-wave state (% of sleep)</text>';
+    const SSTG = {
+      '1.': ['var(--s-chem)', 'circle'],
+      '2.': ['var(--c-wire)', 'square'],
+      '3.': ['var(--c-cpu)', 'diamond'],
+      '4.': ['var(--c-prog)', 'triangle'],
+      '5.': ['var(--s-silicon)', 'square']
+    };
+    const place = placer(W - 8);
+    place.reserve(0, 0, L - 2, H);
+    rows.forEach(r => { const x = xOf(Number(r.daily_sleep_hr)), y = yOf(Number(r.active_rem_pct)); place.reserve(x - 7, y - 7, x + 7, y + 7); });
+    let pts = '', labs = '';
+    rows.forEach((r, i) => {
+      const hrs = Number(r.daily_sleep_hr), rem = Number(r.active_rem_pct);
+      const x = xOf(hrs), y = yOf(rem);
+      const on = slpStage === 'All' || r.stage === slpStage;
+      const [col, shp] = SSTG[r.stage.slice(0, 2)] || ['var(--c-cpu)', 'circle'];
+      const shortS = r.representative_system.split(' (')[0].replace(/ vs\..*/, '').replace(/ & .*/, '');
+      pts += '<g class="fpt' + (on ? '' : ' dim') + '" tabindex="' + (on ? 0 : -1) + '" role="button" data-i="' + i + '" aria-label="' + esc(r.plain_title + ', ' + hrs + ' h/day, ' + rem + '% REM/active') + '">' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="transparent"/>' + sym(shp, x, y, 5.8, col) + '</g>';
+      if (on) {
+        let p = place(x + 9, y + 4, shortS.length * 6.0 + 4, 12, x - 9);
+        if (typeof p === 'number') p = { x: x + 9, y: p };
+        if (p) labs += '<text class="flab" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + esc(shortS) + '</text>';
+      }
+    });
+    s += labs + pts;
+    const html = '<figure class="lab-fig" id="figSlp">' +
+      '<figcaption><h3>Sleep began as cellular maintenance—and evolved into a two-stage memory sorter</h3><p>Brainless jellyfish sleep ~8 hours a night with zero REM. Fruit flies block active forgetting and trim swollen synapses; octopuses, fish, lizards, birds and mammals layer slow-wave replay and REM-like active states on top; dolphins split hemispheres to stay breathing; humans pack ~22% REM into just ~7 hours; and neural-net AI rediscovered offline sleep replay to stop catastrophic forgetting. <a href="sleep-memory.html">Open Sleep &amp; Memory Explorer →</a> · <a href="stories.html#sleep-story">Read sleep story →</a></p></figcaption>' +
+      '<div class="fig-tools" role="group" aria-label="Filter sleep evolution stage">' + stages.map(g => '<button type="button" class="part-chip" data-g="' + esc(g) + '" aria-pressed="' + (g === slpStage) + '">' + esc(g.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>' +
+      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily sleep hours versus REM or active sleep percentage across 18 evolutionary milestones.">' + s + '</svg></div>' +
+      '<p class="readout fig-read" id="figRead" aria-live="polite">Hover, tap or tab to any milestone to read its sleep architecture, memory-sorting function, neural signature, and citation.</p></figure>';
+    return {
+      html,
+      bind: () => bindPoints(rows, r => '<b>' + esc(r.plain_title) + '</b> (' + esc(r.representative_system) + ' · ' + esc(X.fmtTime(Number(r.time_mya))) + ')' +
+        '<br><b>Architecture:</b> ' + esc(r.sleep_architecture) + ' · <b>Sleep:</b> ~' + esc(r.daily_sleep_hr) + ' h/24h · <b>REM/Active:</b> ~' + esc(r.active_rem_pct) + '%' +
+        '<br><b>Memory-sorting job:</b> ' + esc(r.sorting_function) +
+        '<br><b>Signature:</b> ' + esc(r.neural_signature) +
+        '<br><span class="fig-src">Source: ' + esc(r.source) + '</span>', g => { slpStage = g; })
+    };
+  }
+
+  // Figure M: Tree & Forest Computing Across 10 Dimensions — Canopy height vs. slow bioelectric signalling across 28 stages.
+  let treeStage = 'All';
+  function figTrees10d(l) {
+    const rows = objRows(l);
+    const stages = ['All'].concat([...new Set(rows.map(r => r.stage_group))]);
+    const W = 1000, H = 460, L = 86, R = 36, T = 34, B = 58;
+    const X0 = -6.0, X1 = 2.4, Y0 = -2.3, Y1 = 22.0;
+    const xOf = hm => L + (Math.log10(Math.max(1e-6, hm)) - X0) / (X1 - X0) * (W - R - L);
+    const yOf = ops => T + (Y1 - Math.log10(Math.max(0.005, ops))) / (Y1 - Y0) * (H - T - B);
+    let s = '';
+    [-2, 2, 6, 10, 14, 18, 21].forEach(p => {
+      const y = yOf(Math.pow(10, p));
+      s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="tick" x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">10' + X.sup(p) + '/s</text>';
+    });
+    [[-6, '1 µm'], [-3, '1 mm'], [-1, '10 cm'], [0, '1 m'], [1, '10 m'], [2, '100 m']].forEach(([p, lbl]) => {
+      const x = xOf(Math.pow(10, p));
+      s += '<line class="grid" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="2 3"/><text class="tick" x="' + x.toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + lbl + '</text>';
+    });
+    s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>' +
+      '<text class="tick" x="' + L + '" y="' + (H - 10) + '">Maximum organism or canopy height (log scale: 3 µm cyanobacterium to 115.9 m redwood)</text>' +
+      '<text class="tick" x="' + (L + 4) + '" y="' + (T - 10) + '">Slow non-neural plant bioelectric &amp; turgor signalling rate (events/s, log scale)</text>';
+    const TSTG = {
+      '1.': ['var(--s-chem)', 'circle'],
+      '2.': ['var(--c-power)', 'square'],
+      '3.': ['var(--c-store)', 'diamond'],
+      '4.': ['var(--c-wire)', 'triangle'],
+      '5.': ['var(--c-backup)', 'square']
+    };
+    const place = placer(W - 8);
+    place.reserve(0, 0, L - 2, H);
+    rows.forEach(r => { const x = xOf(Number(r.max_height_m)), y = yOf(Number(r.bioelectric_events_sec)); place.reserve(x - 7, y - 7, x + 7, y + 7); });
+    let pts = '', labs = '';
+    rows.forEach((r, i) => {
+      const hm = Number(r.max_height_m), ops = Number(r.bioelectric_events_sec);
+      const x = xOf(hm), y = yOf(ops);
+      const on = treeStage === 'All' || r.stage_group === treeStage;
+      const [col, shp] = TSTG[r.stage_group.slice(0, 2)] || ['var(--s-chem)', 'circle'];
+      const shortS = r.species_or_system.split(' (')[0].split(' /')[0].slice(0, 24);
+      pts += '<g class="fpt' + (on ? '' : ' dim') + '" tabindex="' + (on ? 0 : -1) + '" role="button" data-i="' + i + '" aria-label="' + esc(r.plain_title + ', height ' + hm + ' m, ' + X.sci(ops) + ' events/s') + '">' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="12" fill="transparent"/>' + sym(shp, x, y, 5.8, col) + '</g>';
+      if (on) {
+        let p = place(x + 9, y + 4, shortS.length * 6.0 + 4, 12, x - 9);
+        if (typeof p === 'number') p = { x: x + 9, y: p };
+        if (p) labs += '<text class="flab" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '">' + esc(shortS) + '</text>';
+      }
+    });
+    s += labs + pts;
+    const html = '<figure class="lab-fig" id="figTrees">' +
+      '<figcaption><h3>Dead wood lifts hundred-meter crowns for free while living bark, leaves and roots compute slowly</h3><p>Across 385 million years of forests, trees separated structure from metabolism: dead lignified pipes hold up 100-meter towers and lift tons of water by solar evaporation at zero ATP cost, while living guard cells, phloem channels and root tips fire slow bioelectric waves and write 10,000-year climate archives into rings. <a href="forests.html">Open 10D Forest &amp; Tree Explorer →</a> · <a href="stories.html#plants-story">Read plant &amp; tree story →</a></p></figcaption>' +
+      '<div class="fig-tools" role="group" aria-label="Filter tree computing stage">' + stages.map(g => '<button type="button" class="part-chip" data-g="' + esc(g) + '" aria-pressed="' + (g === treeStage) + '">' + esc(g.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>' +
+      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Canopy height versus slow non-neural bioelectric signalling rate across 28 evolutionary stages.">' + s + '</svg></div>' +
+      '<p class="readout fig-read" id="figRead" aria-live="polite">Hover, tap or tab to any stage to read its living metabolic power, free solar transpiration lift, wood-ring archive, and primary citation.</p></figure>';
+    return {
+      html,
+      bind: () => bindPoints(rows, r => '<b>' + esc(r.plain_title) + '</b> (' + esc(r.species_or_system) + ' · ' + esc(X.fmtTime(Number(r.time_mya))) + ')' +
+        '<br><b>Height:</b> ' + esc(r.max_height_m) + ' m · <b>Living metabolism:</b> ' + X.watts(Number(r.metabolic_power_w)) + ' · <b>Free solar lift:</b> ' + X.watts(Number(r.solar_hydraulic_lift_w)) +
+        '<br><b>Channel:</b> ' + esc(r.dominant_signal_channel) + ' · <b>Ring archive:</b> ' + esc(r.wood_ring_archive_yr) + ' yr · <b>10D index:</b> ' + esc(r.composite_10d_index) + '/100' +
+        '<br><span class="fig-src">Source: ' + esc(r.source) + '</span>', g => { treeStage = g; })
+    };
+  }
+
+  const FIGS = { genomes: figGenomes, biggest: figBiggest, sex: figSex, offworld: figOffworld, motors: figMotors, making: figMaking, neuronsbygroup: figNeuronsByGroup, plants: figPlants, trees10d: figTrees10d, immunity: figImmunity, memory: figMemory, sleep: figSleep, power: figPower, devices: figDevices };
 
   /* ---------- B7: Evidence heat map (26 census numbers × 68 moments) ---------- */
   const EV_TIERS = {

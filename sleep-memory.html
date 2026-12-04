@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evolution of Sleep &amp; Memory (Short-Term to Long-Term) · Systema Intelligentiae</title>
+<meta name="description" content="Track 3.8 billion years of memory evolution (how short-term buffers and long-term storage developed) and 600 million years of sleep evolving into a memory-sorting engine—from jellyfish quiescence and Aplysia CREB switches to hippocampal replay, synaptic pruning, human REM compression, and AI replay.">
+<meta property="og:title" content="Evolution of Sleep &amp; Memory · Systema Intelligentiae">
+<meta property="og:description" content="How short-term and long-term memories separated, how sleep evolved into a memory-sorting engine, interactive night-shift consolidation simulator, and sourced ledgers.">
+<meta property="og:image" content="assets/og/default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Evolution of Sleep &amp; Memory · Systema Intelligentiae">
+<meta name="twitter:description" content="Interactive deep-time explorer of memory tiers (STM to LTM) and sleep as a memory-sorting engine across 38 peer-reviewed milestones.">
+<meta name="twitter:image" content="assets/og/default.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#15172e">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/organs10d.css">
+<style>
+  .sm-stage-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+  }
+  .sm-stage-card {
+    --sc: var(--c-ram);
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 14px 16px;
+    border-radius: var(--r-lg);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--sc);
+  }
+  .sm-stage-card h3 {
+    font-size: 1rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .sm-stage-card p {
+    font-size: 13.5px;
+    line-height: 1.44;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .sm-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sm-pill {
+    font: 700 11.5px/1.2 var(--mono);
+    padding: 3px 7px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .sm-sim-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    gap: 10px;
+  }
+  .sm-metric {
+    padding: 10px 12px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 3px;
+  }
+  .sm-metric b {
+    font: 800 1.22rem/1.15 var(--display);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .sm-metric span {
+    font: 700 11px/1.25 var(--body);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .sm-metric small {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .sm-panels {
+    display: grid;
+  }
+  .sm-panels > [role="tabpanel"] {
+    grid-area: 1 / 1;
+  }
+</style>
+</head>
+<body class="org-page">
+<a class="skip" href="#main">Skip to content</a>
+<header id="siteHead" class="site-head"><div class="wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i style="background:var(--c-power)"></i><i style="background:var(--c-io)"></i><i style="background:var(--c-wire)"></i><i style="background:var(--c-cpu)"></i><i style="background:var(--c-ram)"></i><i style="background:var(--c-prog)"></i><i style="background:var(--c-store)"></i><i style="background:var(--c-backup)"></i><i style="background:var(--c-net)"></i><i style="background:var(--c-make)"></i></span>Systema Intelligentiae</a><nav class="site-nav" aria-label="Main"><a href="journey.html">Journey</a><a href="tree.html">Tree</a><a href="stories.html">Stories</a><a href="atlas.html">Atlas</a><a href="how.html">How we know</a><a href="data.html">Data Lab</a><a href="theories.html" class="x-only">Theories</a></nav><div class="head-tools"></div></div></header>
+<noscript><p class="nojs wrap">Interactive charts, the sleep-sorting simulator, and sortable tables run in JavaScript, which is turned off here. You can still download the <a href="data/memory_evolution.csv" download>Memory Evolution CSV</a> and <a href="data/sleep_memory_sorting_evolution.csv" download>Sleep &amp; Memory Sorting CSV</a>.</p></noscript>
+
+<main id="main" class="wrap">
+  <div class="page-head" style="max-width:80ch">
+    <span class="eyebrow"><span class="no-kids">Deep-time memory &amp; sleep · 3.8 Ga to 2026 · Companions: <a href="brains.html">10D Brains →</a> · <a href="eyes.html">10D Eyes →</a></span><span class="y-only">Kids mode (ages 5–10) · How brains remember &amp; why animals sleep!</span></span>
+    <h1 style="font-size:clamp(2rem,5vw,3.25rem)"><span class="no-kids">How memory split in two—and how sleep evolved to sort it</span><span class="y-only">Sticky-notes, memory vaults, and your brain’s nightly sorting crew!</span></h1>
+    <p class="no-kids">Any learning system collides with a physical trap: write too fast into permanent storage and every new experience overwrites older knowledge; write too slowly and you miss what just happened. Across <b>3.8 billion years</b>, life solved this by separating <b>short-term buffers</b> from <b>long-term structural storage</b>—and then hijacked an ancient 600-million-year cellular rest state, <b>sleep</b>, turning it into an active overnight sorting, pruning and replay engine.</p>
+    <p class="y-only">Why can you remember a phone number for 10 seconds and forget it, while remembering your best friend’s face for life? Your brain uses a quick <b>short-term scratchpad</b> AND a giant <b>long-term library</b>—and every night while you sleep, a busy sorting crew decides what to save forever and what clutter to sweep away!</p>
+  </div>
+
+  <div class="org-kpis" id="smKpis"></div>
+
+  <nav class="org-jump" aria-label="Sections on this page">
+    <a href="#memory-evolution"><span>01</span> Short-term → long-term evolution</a>
+    <a href="#sleep-evolution"><span>02</span> Sleep as a memory sorter</a>
+    <a href="#sorting-lab"><span>03</span> Night-shift sorting simulator</a>
+    <a href="#paradoxes"><span>04</span> Six sleep &amp; memory paradoxes</a>
+    <a href="#ledgers"><span>05</span> Sortable sourced ledgers</a>
+  </nav>
+
+  <!-- 01. EVOLUTION OF MEMORY: HOW SHORT-TERM & LONG-TERM DEVELOPED -->
+  <section class="sec" id="memory-evolution" aria-labelledby="memH">
+    <div class="sec-head" style="max-width:78ch">
+      <span class="eyebrow">01 · How short-term and long-term memories developed</span>
+      <h2 id="memH">From 4-second chemical buffers to lifelong engrams &amp; silicon hierarchies</h2>
+      <p class="no-kids">Explore all <b>20 sourced milestones</b> showing how fast volatile traces (milliseconds to minutes) separated from slow structural archives (days to billions of years), and inspect the four biological and digital conversion bridges that turn fleeting events into permanent knowledge.</p>
+      <p class="y-only">Tap the tabs below to see how tiny germs, sea slugs, octopuses, birds, humans, and computers split quick scratchpads from long-term vaults!</p>
+    </div>
+
+    <div class="org-tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Memory evolution views" id="memTabs">
+      <button type="button" role="tab" id="mtab-map" data-panel="mpanel-map" aria-selected="true" focusgroupstart style="--tab-accent:var(--c-ram)">STM vs. LTM Retention Map</button>
+      <button type="button" role="tab" id="mtab-mechanisms" data-panel="mpanel-mechanisms" aria-selected="false" style="--tab-accent:var(--c-store)">How STM Becomes LTM (4 Bridges)</button>
+      <button type="button" role="tab" id="mtab-timeline" data-panel="mpanel-timeline" aria-selected="false" style="--tab-accent:var(--c-prog)">Deep-Time Memory Ladder</button>
+    </div>
+
+    <div class="sm-panels" id="memPanels">
+      <div role="tabpanel" id="mpanel-map" aria-labelledby="mtab-map" tabindex="0">
+        <div class="org-panel-box">
+          <div class="fig-tools" id="memStageFilters" role="group" aria-label="Filter memory evolution stage"></div>
+          <svg id="memScatterSvg" class="org-chart-frame" viewBox="0 0 1000 430" role="img" aria-label="Scatter chart plotting short-term memory buffer span against long-term memory persistence across 20 evolutionary milestones"></svg>
+          <div class="org-chart-readout" id="memReadout" aria-live="polite">
+            <span>Select, hover, or tab to any plotted milestone to inspect its short-term mechanism, long-term conversion switch, and primary literature citation.</span>
+          </div>
+          <p class="time-key" data-time-key=""></p>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="mpanel-mechanisms" aria-labelledby="mtab-mechanisms" hidden="until-found">
+        <div class="org-panel-box">
+          <p style="margin:0;color:var(--ink-2);font-size:15px">Short-term memory is <b>not</b> simply a faint version of long-term memory—evolution built distinct physical mechanisms at four nested scales so organisms can react in milliseconds without corrupting permanent records:</p>
+          <div class="sm-stage-flow" id="memBridges"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="mpanel-timeline" aria-labelledby="mtab-timeline" hidden="until-found">
+        <div class="org-panel-box">
+          <p style="margin:0;color:var(--ink-2);font-size:14.5px">Walk chronologically from 3.8-billion-year DNA templates to 2024 sharp-wave ripple memory selection. Click any card for full mechanistic details and primary sources.</p>
+          <div class="sm-stage-flow" id="memTimelineCards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. EVOLUTION OF SLEEP AS A MEMORY-SORTING ENGINE -->
+  <section class="sec" id="sleep-evolution" aria-labelledby="slpH">
+    <div class="sec-head" style="max-width:78ch">
+      <span class="eyebrow">02 · Evolution of sleep as a memory-sorting engine</span>
+      <h2 id="slpH">Why evolution turned 600-million-year cellular rest into overnight memory triage</h2>
+      <p class="no-kids">Sleep predates brains: brainless jellyfish and roundworms already enter reversible, homeostatically regulated quiescence. Once animals evolved large plastic circuits, evolution layered five sorting jobs onto that offline window: <b>DNA break repair</b>, <b>dopaminergic forgetting blockade</b>, <b>global synaptic downscaling (SHY)</b>, <b>compressed ripple replay</b>, and <b>REM emotional &amp; schema integration</b>.</p>
+      <p class="y-only">Even jellyfish with zero brains take naps! As animals grew bigger brains, sleep gained awesome new night-shift jobs: fixing nerve DNA, saving important lessons, sweeping out trash, and even splitting half a brain awake in dolphins and soaring ocean birds!</p>
+    </div>
+
+    <div class="org-panel-box">
+      <div class="fig-tools" id="slpStageFilters" role="group" aria-label="Filter sleep evolution stage"></div>
+      <svg id="slpScatterSvg" class="org-chart-frame" viewBox="0 0 1000 430" role="img" aria-label="Scatter chart comparing daily sleep duration in hours against REM or active sleep percentage across 18 evolutionary milestones"></svg>
+      <div class="org-chart-readout" id="slpReadout" aria-live="polite">
+        <span>Select, hover, or tab to any organism or AI milestone to see its sleep architecture, daily duration, active/REM share, memory-sorting job, and source.</span>
+      </div>
+      <p class="time-key" data-time-key=""></p>
+    </div>
+
+    <div class="dim-cards" id="sleepLayers" aria-label="Five evolutionary layers of sleep memory sorting"></div>
+  </section>
+
+  <!-- 03. INTERACTIVE NIGHT-SHIFT MEMORY-SORTING SIMULATOR -->
+  <section class="sec" id="sorting-lab" aria-labelledby="simH">
+    <div class="sec-head" style="max-width:78ch">
+      <span class="eyebrow">03 · Interactive consolidation &amp; synaptic-pruning lab</span>
+      <h2 id="simH">Run a night of sleep-dependent memory sorting</h2>
+      <p class="no-kids">Adjust daytime learning load, emotional/reward ripple tagging, and sleep duration—or switch sleep architectures (including sleep deprivation, unihemispheric SWS, REM-rich human sleep, and AI continual replay)—to watch how <b>Synaptic Homeostasis (SHY)</b>, <b>Synaptic Tagging &amp; Capture</b>, and <b>Sharp-Wave Ripple Replay</b> separate signal from noise without overwriting older knowledge.</p>
+      <p class="y-only">Slide the controls below to see what happens inside a sleeping brain! Watch important tagged memories grow strong while noisy clutter shrinks—or see what goes wrong when you pull an all-nighter!</p>
+    </div>
+
+    <div class="org-bench">
+      <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Sleep architecture presets" id="simPresets">
+        <button type="button" class="btn sm" data-arch="human" aria-pressed="true">Normal Human Night (7.5 h · 22% REM)</button>
+        <button type="button" class="btn sm ghost" data-arch="deprived" aria-pressed="false">All-Nighter (0 h Sleep Deprived)</button>
+        <button type="button" class="btn sm ghost" data-arch="dolphin" aria-pressed="false">Dolphin Unihemispheric SWS (8 h · ~0% REM)</button>
+        <button type="button" class="btn sm ghost" data-arch="fly" aria-pressed="false">Fruit-Fly SHY + Forgetting Block (11 h)</button>
+        <button type="button" class="btn sm ghost" data-arch="ai" aria-pressed="false">AI Offline Continual Replay</button>
+      </div>
+
+      <div class="org-bench-controls">
+        <div class="org-slider-field">
+          <div class="org-slider-head">
+            <label for="simLoad">Waking learning load (synaptic potentiation)</label>
+            <output id="simLoadOut" for="simLoad">70%</output>
+          </div>
+          <input type="range" id="simLoad" class="org-range" min="20" max="100" step="5" value="70" style="--slider-fill-color:var(--c-ram)">
+        </div>
+        <div class="org-slider-field">
+          <div class="org-slider-head">
+            <label for="simTag">Salience / awake ripple tagging (% important)</label>
+            <output id="simTagOut" for="simTag">35%</output>
+          </div>
+          <input type="range" id="simTag" class="org-range" min="10" max="70" step="5" value="35" style="--slider-fill-color:var(--c-prog)">
+        </div>
+        <div class="org-slider-field">
+          <div class="org-slider-head">
+            <label for="simHours">Sleep / offline sorting duration</label>
+            <output id="simHoursOut" for="simHours">7.5 h</output>
+          </div>
+          <input type="range" id="simHours" class="org-range" min="0" max="12" step="0.5" value="7.5" style="--slider-fill-color:var(--c-cpu)">
+        </div>
+      </div>
+
+      <svg id="simSvg" class="org-chart-frame" viewBox="0 0 1000 330" role="img" aria-label="Interactive comparison of 18 synaptic traces before and after sleep: tagged salient traces strengthen and transfer to long-term cortex while weak background noise downscales and older semantic weights stay protected"></svg>
+
+      <div class="sm-sim-metrics" id="simMetrics" aria-live="polite"></div>
+      <p id="simExplain" style="margin:0;font-size:14.2px;line-height:1.5;color:var(--ink-2)"></p>
+      <p style="margin:0;font-size:12.5px;color:var(--ink-3)">Illustrative biophysical model synthesizing Synaptic Tagging &amp; Capture (Frey &amp; Morris 1997), Synaptic Homeostasis (~18% mean downscaling; Tononi &amp; Cirelli 2014; de Vivo et al. 2017), Active Systems Consolidation (Diekelmann &amp; Born 2010), glymphatic clearance (Xie et al. 2013), and awake SWR selection (Yang &amp; Buzsáki 2024).</p>
+    </div>
+  </section>
+
+  <!-- 04. SIX PARADOXES -->
+  <section class="sec" id="paradoxes" aria-labelledby="pxH">
+    <div class="sec-head" style="max-width:78ch">
+      <span class="eyebrow">04 · Six surprises in the fossil &amp; living record</span>
+      <h2 id="pxH">Six paradoxes that reshaped sleep and memory science</h2>
+      <p>Every major textbook rule about sleep and memory—that sleep requires a brain, that REM belongs only to mammals, or that waking memories passively fade—has been overturned by comparative biology.</p>
+    </div>
+    <div class="paradox-grid" id="smParadoxes"></div>
+  </section>
+
+  <!-- 05. SORTABLE SOURCED LEDGERS -->
+  <section class="sec" id="ledgers" aria-labelledby="ledH">
+    <div class="sec-head" style="max-width:78ch">
+      <span class="eyebrow">05 · Full primary-source datasets</span>
+      <h2 id="ledH">Explore and sort both evolutionary ledgers</h2>
+      <p>Every number and mechanism on this page comes from two open CSV ledgers anchored to the 68-moment planetary spine. Sort by any column, search by organism or mechanism, click any row for full citations, or download the CSVs directly.</p>
+    </div>
+
+    <div class="org-tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Choose evolutionary ledger" id="ledTabs">
+      <button type="button" role="tab" id="ltab-mem" data-panel="lpanel-mem" aria-selected="true" focusgroupstart style="--tab-accent:var(--c-ram)">Memory Evolution (20 milestones)</button>
+      <button type="button" role="tab" id="ltab-slp" data-panel="lpanel-slp" aria-selected="false" style="--tab-accent:var(--c-cpu)">Sleep &amp; Memory Sorting (18 milestones)</button>
+    </div>
+
+    <div class="sm-panels" id="ledPanels">
+      <div role="tabpanel" id="lpanel-mem" aria-labelledby="ltab-mem" tabindex="0">
+        <div class="org-panel-box">
+          <div class="org-filter-bar">
+            <search>
+              <label class="visually-hidden" for="memSearch">Search memory milestones</label>
+              <input type="search" id="memSearch" placeholder="Search organism, CREB, hippocampus, working memory…">
+              <label class="visually-hidden" for="memGroupSel">Filter memory stage</label>
+              <select id="memGroupSel"><option value="all">All evolutionary stages</option></select>
+            </search>
+            <a class="btn sm ghost" href="data/memory_evolution.csv" download>Download Memory CSV</a>
+          </div>
+          <div id="memSortStatus" role="status" class="visually-hidden"></div>
+          <div tabindex="0" role="region" aria-labelledby="memTableCap" class="org-table-region">
+            <table class="org-sort-table" id="memSortTable">
+              <caption id="memTableCap">Evolution of short-term and long-term memory (20 sourced milestones, 3.8 Ga to 2026)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text"><button type="button" commandfor="memSortTable" command="--sort" aria-description="Sortable">Milestone &amp; system <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="memSortTable" command="--sort" aria-description="Sortable">Age <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="memSortTable" command="--sort" aria-description="Sortable">Tier <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="memSortTable" command="--sort" aria-description="Sortable">STM span <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="memSortTable" command="--sort" aria-description="Sortable">LTM span <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col">STM buffer mechanism</th>
+                  <th scope="col">LTM conversion mechanism</th>
+                </tr>
+              </thead>
+              <tbody id="memTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="lpanel-slp" aria-labelledby="ltab-slp" hidden="until-found">
+        <div class="org-panel-box">
+          <div class="org-filter-bar">
+            <search>
+              <label class="visually-hidden" for="slpSearch">Search sleep milestones</label>
+              <input type="search" id="slpSearch" placeholder="Search jellyfish, octopus, REM, dolphin, replay…">
+              <label class="visually-hidden" for="slpGroupSel">Filter sleep stage</label>
+              <select id="slpGroupSel"><option value="all">All evolutionary stages</option></select>
+            </search>
+            <a class="btn sm ghost" href="data/sleep_memory_sorting_evolution.csv" download>Download Sleep CSV</a>
+          </div>
+          <div id="slpSortStatus" role="status" class="visually-hidden"></div>
+          <div tabindex="0" role="region" aria-labelledby="slpTableCap" class="org-table-region">
+            <table class="org-sort-table" id="slpSortTable">
+              <caption id="slpTableCap">Evolution of sleep as a memory-sorting engine (18 sourced milestones, 2.9 Ga to 2026)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text"><button type="button" commandfor="slpSortTable" command="--sort" aria-description="Sortable">Milestone &amp; system <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="slpSortTable" command="--sort" aria-description="Sortable">Age <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="slpSortTable" command="--sort" aria-description="Sortable">Architecture <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="slpSortTable" command="--sort" aria-description="Sortable">Sleep / 24 h <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="slpSortTable" command="--sort" aria-description="Sortable">REM / Active % <svg class="sort-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l4 5H2z" fill="currentColor"/></svg></button></th>
+                  <th scope="col">Memory-sorting job</th>
+                  <th scope="col">Neural signature</th>
+                </tr>
+              </thead>
+              <tbody id="slpTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="smModal" class="org-modal" closedby="any" aria-labelledby="smModalTitle"></dialog>
+</main>
+
+<footer id="siteFoot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/ledgers.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/sleep-memory.js"></script>
+</body>
+</html>

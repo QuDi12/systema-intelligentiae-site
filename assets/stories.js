@@ -127,6 +127,31 @@
         'Because radio waves take four to twenty-four minutes one way to reach Mars, rovers like Perseverance must see hazards and pick laser-spectrometer rock targets autonomously on radiation-hardened chips, while 6.5-meter cryogenic mirrors at L2 count ancient infrared photons and ~17,500 active satellites link continents by laser. In November 2026, Voyager 1 sits ~25.9 billion kilometres away—one full light-day from home.'
       ],
       links: [['Walk space in the Tree', 'tree.html#path=space'], ['Off-world ledger in Data Lab', 'data.html#offworld']]
+    },
+    {
+      id: 'memory-story', key: 'memory', short: 'Short- vs. long-term memory', color: 'var(--c-ram)', ledgers: ['memory'], inv: 'hippocampal-maps',
+      plateEp: 'EP15b', stats: ['4 s → 70+ yr span', 'CREB & Synaptic Tag', '~4-chunk human RAM'],
+      title: 'How short-term buffers and long-term memories evolved',
+      lead: 'Life solved the speed-versus-permanence dilemma by splitting memory in two: fast local chemical tweaks for seconds, and nuclear genes, replays and engrams for decades.',
+      body: [
+        'Three billion years ago, swimming bacteria already carried a four-second working memory built from slow receptor methylation—enough to steer up a food gradient, then vanish. Long-term memory sat separately in DNA and bacterial CRISPR viral spacers.',
+        'Animals fused short- and long-term memory inside the same neurons. As Eric Kandel showed in sea slugs, a single event tweaks existing synapse proteins via cAMP and PKA for minutes (short-term), while spaced repetition flips nuclear CREB on to synthesize new proteins and grow permanent synaptic branches (long-term).',
+        'Vertebrates added Synaptic Tagging and Capture so weak events near a surprising moment can grab fresh memory proteins, while octopuses (vertical lobe) and mammals (hippocampus + six-layer neocortex) independently separated fast episodic scratchpads from slow general libraries so new facts do not erase old ones.',
+        'Primates expanded prefrontal working memory to ~4 active chunks, humans stitched episodes into lifelong stories—and computers and large language models rebuilt the exact same hierarchy in SRAM, DRAM, KV-caches and long-term storage.'
+      ],
+      links: [['Open Sleep & Memory Explorer', 'sleep-memory.html'], ['Walk STM & LTM in the Tree', 'tree.html#path=stm-ltm'], ['Memory ledger in Data Lab', 'data.html#memory']]
+    },
+    {
+      id: 'sleep-story', key: 'sleep', short: 'Sleep & memory sorting', color: 'var(--c-cpu)', ledgers: ['sleep'], inv: 'simulating',
+      plateEp: 'EP19b', stats: ['600 Ma jellyfish sleep', '18% synaptic pruning', 'Human ~22% REM peak'],
+      title: 'How sleep evolved from cellular repair into a memory-sorting engine',
+      lead: 'Brainless jellyfish already slept 600 million years ago—long before evolution hijacked nightly quiescence to replay, prune, triage and protect long-term memories.',
+      body: [
+        'Sleep began before brains. Upside-down jellyfish and Hydra slow down at night, take longer to wake and sleep extra after deprivation, while transparent zebrafish show that waking spikes crack neuronal DNA and sleep speeds chromosome motion to stitch breaks back together.',
+        'Once animals built large plastic brains, nightly offline time became a sorting machine. In fruit flies, sleep blocks active dopamine-driven forgetting and trims swollen synapses back down; in octopuses, lizards, birds and mammals, two-stage sleep alternates slow-wave oscillations with wake-like active or REM bursts.',
+        'During mammalian slow-wave sleep, cortical slow waves, thalamic spindles and 200-Hz hippocampal sharp-wave ripples replay tagged daytime events at high speed into the cortex while glymphatic channels widen 60% to wash out waste. Dolphins and soaring frigatebirds split sleep one hemisphere at a time rather than giving it up, humans compressed NREM to pack ~22% REM into ~7 hours—and artificial neural networks rediscovered offline sleep replay to stop catastrophic forgetting.'
+      ],
+      links: [['Open Sleep & Memory Explorer', 'sleep-memory.html'], ['Walk sleep in the Tree', 'tree.html#path=sleep'], ['Sleep ledger in Data Lab', 'data.html#sleep']]
     }
   ];
   const TK = {}; TRACKS.forEach(t => { TK[t.key] = t; });
@@ -162,32 +187,166 @@
     ? 'between ' + X.fmtShort(Number(r.hi)) + ' and ' + X.fmtShort(Number(r.lo)) : '';
 
   /* ---------- Collector's Deck (#storyDeck + #storyModal) ---------- */
+  const KID_STORY = {
+    dna: {
+      short: 'DNA recipe books',
+      title: 'How four little code letters build every living thing!',
+      lead: 'Every cell holds a twisted ladder called DNA written in just four letters: A, C, G, and T.',
+      stats: ['4 code letters', 'Fern = 50× our DNA', 'Shared by all life'],
+      body: [
+        'Four billion years ago, life invented a sturdy twisted zipper called DNA with tiny helpers that check for mistakes.',
+        'Funny surprise: a bigger DNA book does NOT mean a bigger brain! A tiny green fern plant has 50 times more DNA letters than you do.',
+        'Today scientists can read DNA letters and even fix tiny code mistakes!'
+      ]
+    },
+    eyes: {
+      short: 'Wild eyes',
+      title: 'Slow-motion dragonflies, 24-eyed jellyfish, and eagle zoom!',
+      lead: 'How tiny sun-spots turned into sharp eyes that see worlds we cannot see!',
+      stats: ['Dragonfly: slow-mo', 'Shrimp: 16 colors', 'Jellyfish: 24 eyes'],
+      body: [
+        'Long before eyeballs, tiny pond cells used little orange spots to swim toward sunlight!',
+        'Later, sea hunters grew big eyes with thousands of tiny lenses. Today dragonflies see in slow motion, mantis shrimp see extra colors, and eagles spot tiny bugs from high up!'
+      ]
+    },
+    nerves: {
+      short: 'Animal brains',
+      title: 'Smart octopus arms, tiny bird brains, and your lightbulb mind!',
+      lead: 'Animals build brains in many cool ways—and yours runs on tiny power!',
+      stats: ['Octopus arm-brains', '86B brain cells', 'Uses 1 lightbulb!'],
+      body: [
+        'Nerves are fast message wires inside animals that zip signals across a body in a blink!',
+        'An octopus keeps most of its brain cells inside its eight wiggly arms, and tiny birds remember hundreds of hidden seeds.',
+        'Your brain holds 86 billion cells, yet uses no more power than one dim fridge lightbulb!'
+      ]
+    },
+    sex: {
+      short: 'Flowers & families',
+      title: 'Why flowers are bright, bees visit blooms, and families care!',
+      lead: 'Mixing family recipes gave us colorful flowers, bird songs, and caring grandparents.',
+      stats: ['Fresh combos!', 'Bee helpers', 'Caring families'],
+      body: [
+        'When one germ splits in two, both twins are identical. Mixing DNA from two parents gives every baby a brand-new mix!',
+        'Plants grew bright, sweet flowers so bees carry pollen from bloom to bloom, and birds, whales, and human families teamed up to raise their young.'
+      ]
+    },
+    motors: {
+      short: 'Tiny cell walkers',
+      title: 'Meet the two-footed helpers walking inside your cells!',
+      lead: 'Tiny two-legged helpers walk along tube roads inside your cells carrying snacks and parts!',
+      stats: ['Two tiny feet!', '125 steps/sec', 'Tiny cell roads'],
+      body: [
+        'When cells grew bigger, waiting for food to float across the cell took way too long.',
+        'So cells built tiny hollow roads and little two-footed helpers that walk step-over-step like mail carriers!'
+      ]
+    },
+    plants: {
+      short: 'Smart plants',
+      title: 'Plants that count touches and winter weeks—with no brain!',
+      lead: 'Green plants have zero brain cells, yet they feel touches, warn neighbors, and count!',
+      stats: ['Counts to 2!', 'Leaf warnings', 'Counts cold weeks'],
+      body: [
+        'Touch a Venus flytrap hair once and it waits—so a raindrop never tricks it. Touch it TWICE in 20 seconds and SNAP, it closes!',
+        'Plants also warn neighbor leaves when a bug nibbles them, and count cold winter weeks so they wait for real spring.'
+      ]
+    },
+    immunity: {
+      short: 'Germ bodyguards',
+      title: 'How your body remembers sneaky germs for years!',
+      lead: 'Helper cells inside your body keep "Wanted!" posters of past germs to keep you safe.',
+      stats: ['Germ memory!', 'Custom shields', 'Safe practice'],
+      body: [
+        'Even tiny bacteria save little snip-clues of viruses that bothered them before!',
+        'Inside your body, guard cells make millions of custom shields—and vaccines let your guards practice safely ahead of time.'
+      ]
+    },
+    networks: {
+      short: 'Big teams',
+      title: 'Fish schools, million-ant homes, and 8 billion people!',
+      lead: 'See what happens when thousands or millions of living things work together as one team.',
+      stats: ['Million-ant homes', 'Whale songs', '8B people'],
+      body: [
+        'Fish schools and bird flocks turn together faster than a shark or hawk can catch them!',
+        'Ants and bees build giant underground homes using smell trails, and people use words, books, and the internet to share ideas worldwide.'
+      ]
+    },
+    making: {
+      short: 'Making copies',
+      title: 'Twin germs in 20 minutes, printed books, and chip factories!',
+      lead: 'One tiny germ copies itself in warm water in 20 minutes—something no laptop can do!',
+      stats: ['20-min twins!', 'Fast book presses', 'Clean chip rooms'],
+      body: [
+        'Every living thing grows from cells that copy themselves! Even a huge whale starts as one tiny speck.',
+        'Machines cannot grow babies—people have to stamp books on presses and build computer chips inside super-clean factories.'
+      ]
+    },
+    space: {
+      short: 'Space computers',
+      title: 'Moon landers, Mars rovers, and a golden space record!',
+      lead: 'Tough little computers help astronauts land on the Moon and steer rovers on Mars.',
+      stats: ['Moon landing', 'Self-driving Mars', '24-hr radio reach'],
+      body: [
+        'The computer that guided astronauts onto the Moon had less memory than one phone photo! On Mars, rovers steer around big rocks all by themselves.',
+        'Farthest of all is Voyager 1—so far in deep space that a radio message takes 24 hours to reach it!'
+      ]
+    },
+    memory: {
+      short: 'Quick & long memory',
+      title: 'Quick sticky-notes vs. memories that last your whole life!',
+      lead: 'Brains keep a quick scratchpad for right now—and a big library for years and years.',
+      stats: ['4-sec germ taste', 'Quick scratchpad', 'Lifelong library'],
+      body: [
+        'A tiny germ remembers how sweet the water was four seconds ago, then forgets!',
+        'Your brain keeps a quick scratchpad for right now AND builds strong new bridges between brain cells when you practice—saving favorite memories for life.'
+      ]
+    },
+    sleep: {
+      short: 'Why we sleep',
+      title: 'Sleepy jellyfish, half-awake dolphins, and night brain cleanup!',
+      lead: 'While you sleep, your brain replays your best memories and washes itself clean!',
+      stats: ['Jellyfish nap!', 'Half-awake dolphins', 'Night cleanup'],
+      body: [
+        'Even brainless jellyfish slow down and nap at night! Dolphins sleep with half their brain at a time so they still swim up to breathe.',
+        'When you sleep, your brain replays what you learned today to save it, and washes away tiny waste so you wake up fresh!'
+      ]
+    }
+  };
+  let curModalKey = '';
   if ($('deckToolbar')) {
     $('deckToolbar').innerHTML =
       '<span class="sub">' + TRACKS.length + ' collector cards · ' + ALL.length + ' dated milestones</span>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
       '<a class="btn sm ghost" href="brains.html">Brains across 10 dimensions →</a>' +
       '<a class="btn sm ghost" href="eyes.html">Eyes across 10 dimensions →</a>' +
+      '<a class="btn sm ghost" href="sleep-memory.html">Sleep &amp; memory evolution →</a>' +
       '<a class="btn sm ghost" href="dna.html">DNA &amp; Wolfram automata →</a></div>';
   }
-  if ($('storyDeck')) {
+  function renderDeck() {
+    if (!$('storyDeck')) return;
+    const kids = X.isKids && X.isKids();
     $('storyDeck').innerHTML = TRACKS.map((t, idx) => {
       const cnt = ALL.filter(r => r.tr === t).length;
       const p = (X.PLATES && X.PLATES[t.plateEp]) || {};
+      const ks = KID_STORY[t.key];
+      const short = kids && ks ? ks.short : t.short;
+      const title = kids && ks ? ks.title : t.title;
+      const lead = kids && ks ? ks.lead : t.lead;
+      const stats = kids && ks ? ks.stats : (t.stats || []);
       return '<article class="bcard" style="--sc:' + t.color + '">' +
         '<div class="bcard-art">' +
         (p.file ? '<img src="' + esc(p.file) + '" alt="' + esc(p.caption || t.short) + '"' + (idx > 2 ? ' loading="lazy"' : '') + ' width="640" height="360">' : '') +
         '<span class="bcard-badge">Card ' + String(idx + 1).padStart(2, '0') + ' · ' + cnt + ' milestones</span></div>' +
         '<div class="bcard-body">' +
-        '<span class="eyebrow" style="color:var(--ink-3)">' + esc(t.short) + '</span>' +
-        '<h3>' + esc(t.title) + '</h3>' +
-        '<p>' + esc(t.lead) + '</p>' +
-        '<div class="bcard-stats">' + (t.stats || []).map(s => '<span>' + esc(s) + '</span>').join('') + '</div></div>' +
+        '<span class="eyebrow" style="color:var(--ink-3)">' + esc(short) + '</span>' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<p>' + esc(lead) + '</p>' +
+        '<div class="bcard-stats">' + stats.map(s => '<span>' + esc(s) + '</span>').join('') + '</div></div>' +
         '<div class="bcard-foot">' +
-        '<button type="button" class="btn sm" data-open-story="' + t.key + '">Read card &amp; timeline</button>' +
+        '<button type="button" class="btn sm" data-open-story="' + t.key + '">' + (kids ? 'Flip card open' : 'Read card & timeline') + '</button>' +
         '<a class="btn sm ghost" href="' + esc(t.links[0][1]) + '">' + esc(t.links[0][0]) + ' →</a></div></article>';
     }).join('');
   }
+  renderDeck();
 
   const storyModal = $('storyModal');
   if (storyModal) {
@@ -200,32 +359,42 @@
       storyModal.addEventListener('pointerdown', e => { pressedOut = outside(e, storyModal); });
       storyModal.addEventListener('pointerup', e => { if (pressedOut && outside(e, storyModal)) storyModal.close(); });
     }
-    storyModal.addEventListener('close', () => { storyModal.returnValue = ''; });
+    storyModal.addEventListener('close', () => { storyModal.returnValue = ''; curModalKey = ''; });
   }
 
   function openStoryModal(key) {
     const t = TK[key];
     if (!t || !storyModal) return;
+    curModalKey = key;
+    const kids = X.isKids && X.isKids();
+    const ks = KID_STORY[t.key];
     const tRows = ALL.filter(r => r.tr === t);
     const inv = X.INVK[t.inv];
     const av = inv && X.avCardHtml ? X.avCardHtml(inv.watch, inv.listen) : '';
+    const links = (t.links || []).filter(l => !kids || l[1].indexOf('data.html') < 0);
     storyModal.innerHTML =
       '<div class="org-modal-inner" style="--sc:' + t.color + '">' +
       '<div style="display:flex;justify-content:space-between;align-items:start;gap:12px">' +
-      '<div><span class="eyebrow">' + esc(t.short) + ' · ' + tRows.length + ' dated milestones</span>' +
-      '<h1 id="storyModalTitle" style="font-size:1.5rem;margin:4px 0 0">' + esc(t.title) + '</h1></div>' +
+      '<div><span class="eyebrow">' + esc(kids && ks ? ks.short : t.short) + ' · ' + tRows.length + ' dated milestones</span>' +
+      '<h1 id="storyModalTitle" style="font-size:1.5rem;margin:4px 0 0">' + esc(kids && ks ? ks.title : t.title) + '</h1></div>' +
       '<form method="dialog"><button value="close" class="btn sm ghost" autofocus aria-label="Close story card">Close ✕</button></form></div>' +
-      '<p style="font-size:1.08rem;font-weight:600;margin:0;color:var(--ink)">' + esc(t.lead) + '</p>' +
-      '<div style="display:grid;gap:10px;font-size:15px;line-height:1.55;color:var(--ink-2)">' +
-      t.body.map(p => '<p style="margin:0">' + esc(p) + '</p>').join('') + '</div>' +
+      '<p style="font-size:1.08rem;font-weight:600;margin:0;color:var(--ink)">' + esc(kids && ks ? ks.lead : t.lead) + '</p>' +
+      '<div style="display:grid;gap:10px;font-size:' + (kids ? '17.5px' : '15px') + ';line-height:1.58;color:var(--ink-2)">' +
+      (kids && ks ? ks.body : t.body).map(p => '<p style="margin:0">' + esc(p) + '</p>').join('') + '</div>' +
       av +
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
-      t.links.map((l, idx) => '<a class="btn sm' + (idx ? ' ghost' : '') + '" href="' + esc(l[1]) + '">' + esc(l[0]) + ' →</a>').join('') +
+      links.map((l, idx) => '<a class="btn sm' + (idx ? ' ghost' : '') + '" href="' + esc(l[1]) + '">' + esc(l[0]) + ' →</a>').join('') +
       '<button type="button" class="btn sm ghost" data-jump-archive="' + t.key + '">Browse all ' + tRows.length + ' dated cards below ↓</button></div>' +
       '</div>';
-    if (storyModal.showModal) storyModal.showModal();
-    else storyModal.setAttribute('open', '');
+    if (!storyModal.open) {
+      if (storyModal.showModal) storyModal.showModal();
+      else storyModal.setAttribute('open', '');
+    }
   }
+  document.addEventListener('si:mode', () => {
+    renderDeck();
+    if (storyModal && storyModal.open && curModalKey) openStoryModal(curModalKey);
+  });
 
   if ($('storyDeck')) {
     $('storyDeck').addEventListener('click', ev => {

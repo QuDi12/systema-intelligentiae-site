@@ -1,0 +1,100 @@
+{
+  "id": 8,
+  "title": "Oxygen, Cranial Heat Rejection, and Mass Extinctions: The Three-Phase Geochemical Envelope of Planetary Encephalization Across 4.1 Billion Years",
+  "plain_title": "How oxygen, cooling climates and crises shaped big brains",
+  "thesis": "Earth's biggest brains grew through three planetary gates — oxygen diffusion, gill perfusion and Cenozoic cooling that let warm skulls dump 20 to 50 watts of heat — while surviving five mass extinctions with their peak architecture intact.",
+  "summary": "The paper pairs a non-destructive paleoclimate calibration layer across all 68 moments over 4.10 billion years with 13 primary geochemical datasets, largest-brain reconstructions, clade-level neuron checks, seven biosphere crises and 42 ten-dimensional brain stages (34 unique biological species). It shows that early Cambrian predators already built half-million-neuron brains at 1.76 percent atmospheric oxygen by pumping blood through gills, that Cenozoic global cooling under assimilated paleotemperatures strongly tracks the rise of 50-billion-to-257-billion-neuron mammal brains even in detrended step-by-step changes, and that every mass extinction wiped out most global nerve firing while leaving the planet's most complex brain blueprint nearly unscathed.",
+  "claims": [
+    {
+      "claim": "Auditing the 68-moment census via a non-destructive primary geochemical calibration layer flags 18 temperature moments, 14 oxygen moments and 28 carbon-dioxide moments outside published uncertainty bounds.",
+      "section": "Abstract; Section 2; Figure 1A–B",
+      "paper_value": "surface temperature: 18 of 68 moments exceed primary bounds (58 covered, including 10 Ordovician–Miocene offsets between Scotese-style curves and PhanDA plus the acute Chicxulub soot winter); atmospheric oxygen: 14 of 68 exceed bounds (68 covered); carbon dioxide: 28 of 68 exceed 95% intervals (51 covered, including 9 sub-10 ppm Holocene/historical rounding offsets, 2 Paleogene moments matching CenCO2PIP 2023, and 3 acute volcanic/impact spikes)",
+      "data_value": "18 temperature, 14 oxygen and 28 carbon-dioxide discrepancy flags in the 68-moment paleoclimate audit ledger alongside legacy census columns",
+      "source": "68-moment paleoclimate audit ledger (Judd et al. 2024 PhanDA, Scotese et al. 2021, Krause et al. 2022 NEOCARBSULF, Foster, Royer & Lunt 2017, CenCO2PIP 2023, Bereiter et al. 2015)",
+      "verdict": "matches",
+      "note": "Provides a non-destructive proxy calibration layer alongside the legacy census columns and decomposes every flagged regime."
+    },
+    {
+      "claim": "Early Cambrian apex predators built half-million-neuron brains under just 1.76 percent atmospheric oxygen by switching from passive diffusion to gill perfusion and oxygen-carrying proteins.",
+      "section": "Abstract; Section 3.1–3.2; Figure 1A, D",
+      "paper_value": "NEOCARBSULF oxygen is 0.44% at 541 Ma (vs 10.0% legacy override), 1.76% at 518 Ma Chengjiang (5.0×10⁵-neuron radiodonts, vs 12.5% legacy), and 1.08% at 470 Ma Ordovician (1.0×10⁷-neuron nautiloids), crossing 10% only in the Silurian–Devonian (11.3% at 425 Ma, 14.8% at 400 Ma); unperfused radial Fickian diffusion caps compact 3D ganglia below 0.03 to 0.11 mm (≤10⁴ neurons, tightened another 4× to 5× in 31–34 °C hothouse seas via Q10 metabolic-solubility coupling), whereas across all 14 Paleozoic neural moments (1,000–250 Ma), log10(max neurons) scales with log10(O₂%) at slope +1.81 ± 0.50 (r = +0.723, R² = 0.523, p = 0.0035; step-by-step first differences p = 0.33) while temperature is uncorrelated (p = 0.50)",
+      "data_value": "0.444%, 1.763%, 1.075%, 11.317% and 14.751% in the paleoclimate audit ledger; N = 14 Paleozoic OLS slope +1.8094 ± 0.4987, R² = 0.5231, p = 0.00346 (Spearman ρ = +0.891); N = 13 first-difference r = +0.294, p = 0.331; temperature R² = 0.0396, p = 0.495",
+      "source": "68-moment paleoclimate audit ledger and largest-brain ledger; Deutsch et al. 2015",
+      "verdict": "matches",
+      "note": "Shows that anatomical circulatory perfusion unlocked the Cambrian jump at ~1–2% oxygen before cumulative Silurian–Permian oxygenation raised the aerobic ceiling."
+    },
+    {
+      "claim": "From the Early Eocene hothouse (32.3 °C) to the Oligocene–Miocene icehouse, maximum brain neuron count jumped 16.7-fold at 34 million years ago and 333-fold by 10 million years ago.",
+      "section": "Abstract; Section 4.1; Figure 2A",
+      "paper_value": "50 Ma Early Eocene hothouse (32.28 °C, 8.72 °C cranial cooling headroom below 41 °C, where cerebral Q10 ≈ 2.0–2.3 adds +32% to +40% endogenous heat between 37 °C and 41 °C): 3.0×10⁸ neurons; 34 Ma Eocene–Oligocene icehouse onset (26.08 °C): 5.0×10⁹ neurons (16.7× jump); 20 Ma Miocene (24.06 °C): 8.0×10¹⁰ neurons (16.0× further jump); 10 Ma Late Miocene (20.62 °C): 1.0×10¹¹ neurons (333× over Early Eocene; 857× to today's counted 2.57×10¹¹ African elephant)",
+      "data_value": "32.28 °C / 3.0×10⁸ at 50 Ma, 26.08 °C / 5.0×10⁹ at 34 Ma, 24.06 °C / 8.0×10¹⁰ at 20 Ma, 20.62 °C / 1.0×10¹¹ at 10 Ma, and 2.57×10¹¹ today across the paleoclimate and largest-brain ledgers",
+      "source": "68-moment paleoclimate audit ledger and largest-brain ledger; Kiyatkin 2010",
+      "verdict": "matches",
+      "note": "Links cranial heat rejection and hyperthermic runaway avoidance in 20-to-48 W whale, proboscidean and hominin brains with Southern Ocean upwelling productivity."
+    },
+    {
+      "claim": "Across the past 100 million years under PhanDA paleotemperatures, maximum brain size tracks cranial cooling headroom below 41 °C (R² = 0.806) and remains significant in detrended step-by-step first differences (p = 0.028).",
+      "section": "Abstract; Section 4.1–4.2; Figure 2B–D",
+      "paper_value": "100–0.05 Ma (N = 14): log10(max neurons) vs PhanDA temperature slope −0.1335 ± 0.0216 (R² = 0.761, p = 4.72×10⁻⁵) and vs log10(41 °C − temperature) slope +5.821 ± 0.823 (R² = 0.806, p = 1.30×10⁻⁵; 100–0.01 Ma N = 16: R² = 0.807, p = 2.29×10⁻⁶; holds at R² = 0.755–0.831 across T. rex neuron bounds); detrended first differences across 100–0.01 Ma (N = 15 transitions): Δlog10(max neurons) vs ΔT slope −0.0848 ± 0.0342 (r = −0.567, R² = 0.321, p = 0.0277; attenuating to level R² = 0.315 and flat first differences on the Scotese-like legacy curve)",
+      "data_value": "identical OLS slopes, standard errors, R² values, first-difference p-values and legacy-curve sensitivity checks recomputed from the paleoclimate and largest-brain ledgers",
+      "source": "68-moment paleoclimate audit ledger and largest-brain ledger",
+      "verdict": "matches",
+      "note": "Passing the first-difference test on PhanDA rules out a simple coincidence of monotonic Cenozoic trends while transparently disclosing sensitivity to older Scotese-style curves."
+    },
+    {
+      "claim": "Across 36 biological brain stages (34 unique species) in the 10D brain ledger, whole-brain heat load scales as neurons^0.892 up to 48 watts in sperm whales — six million times below a 120-megawatt AI cluster.",
+      "section": "Section 4.1; Table 2B",
+      "paper_value": "N = 36 biological brain stages: log10(power in W) = (−8.265 ± 0.238) + (0.892 ± 0.027) × log10(neurons), R² = 0.969, p = 2.56×10⁻²⁷ (deduplicated N = 34 unique species: slope 0.897 ± 0.029, R² = 0.968); human 20 W, bottlenose dolphin 22 W (3.72×10¹⁰ whole-brain vs Mortensen et al. 2014's 3.72×10¹⁰ pilot-whale neocortex), African elephant 42 W, sperm whale 48 W versus 120 MW 100,000-GPU cluster (6.0×10⁶× human brain heat)",
+      "data_value": "OLS on the 36 biological neural stages gives slope +0.8923 ± 0.0272, R² = 0.9694 (34 unique species: slope +0.8965 ± 0.0290, R² = 0.9677); 20 W, 22 W, 42 W, 48 W and 1.2×10⁸ W match verbatim",
+      "source": "10-dimensional brain evolution ledger; Mortensen et al. 2014",
+      "verdict": "matches",
+      "note": "Highlights the parallel shift from air cooling to direct liquid cooling in gigawatt AI datacentres and verifies species-level deduplication."
+    },
+    {
+      "claim": "Across all five Phanerozoic mass extinctions, aggregate planetary nerve firing plunged sharply under both top-down and bottom-up clade reconstructions while frontier single-brain neuron count suffered zero loss in four of five crises.",
+      "section": "Abstract; Section 5; Figure 3",
+      "paper_value": "top-down biospheric neurons plunged 66.7% to 94.0% across the Big Five (End-Ordovician −90.0%, Late Devonian −70.0%, End-Permian −94.0%, End-Triassic −66.7%, End-Cretaceous −92.5% = 0.075×; vs milder −19.9% to −76.5% under uniform metazoan-biomass clade scaling including 1.0×10²⁴ marine pelagic arthropod neurons), whereas max single-brain neuron count stayed at 1.00× (0% loss) in four of five crises and dipped transiently to 0.30× at K-Pg before an 857× Cenozoic rebound; deliberation horizon scales with neuron count at slope +0.949 ± 0.120 (N = 36, R² = 0.650; slope +0.901 ± 0.117 across N = 34 unique species)",
+      "data_value": "all five top-down drops (−66.7% to −94.0%), bottom-up clade-scaling drops (−19.9% to −76.5%, with 13 moments differing >3×), frontier retention ratios and N = 36 / N = 34 horizon fits recompute identically",
+      "source": "68-moment planetary census, clade-neuron consistency ledger, biosphere crises ledger, largest-brain ledger and 10-dimensional brain evolution ledger",
+      "verdict": "matches",
+      "note": "Proves that the Asymmetric Mass-Extinction Ratchet holds whether global abundance is weighted toward vulnerable megafauna or scaled uniformly with animal biomass."
+    }
+  ],
+  "rationale": [
+    {
+      "step": "Before gills and blood pigments, radial oxygen diffusion and warm-ocean metabolic demand kept Precambrian nerve cords thin; once circulatory perfusion evolved, Cambrian brains emerged at ~1.8% oxygen and scaled with Paleozoic oxygenation.",
+      "assessment": "holds",
+      "note": "Reconciles NEOCARBSULF's low Cambrian oxygen values and Q10 solubility squeeze with fossil radiodont brains and the +1.81 Paleozoic oxygen level slope."
+    },
+    {
+      "step": "Endothermic brains operate a few degrees below ~41 °C excitotoxic failure with Q10 heat amplification, so Cenozoic cooling and polar ocean productivity jointly relaxed thermal and trophic caps on 20-to-50 W brains.",
+      "assessment": "holds",
+      "note": "Supported on PhanDA paleotemperatures in both levels (R² = 0.81) and detrended step-by-step changes (p = 0.028), while disclosing sensitivity to older Scotese-style curves."
+    },
+    {
+      "step": "Generalist foraging, burrowing, thermoregulation and learning helped big-brained lineages survive mass extinctions even when 20 to 94 percent of global animal neuron abundance vanished.",
+      "assessment": "holds",
+      "note": "Consistent across both top-down and bottom-up clade abundance models and grounded in the 0.90–0.95 power-law scaling of planning horizon with neuron count."
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion": "Planetary encephalization moved through three sequential environmental gates: Precambrian Fickian diffusion, Paleozoic vascular oxygenation and Cenozoic cranial heat rejection.",
+      "assessment": "supported",
+      "note": "Every phase boundary and regression reproduces directly from the 68-moment paleoclimate calibration and largest-brain ledgers."
+    },
+    {
+      "conclusion": "Under assimilated PhanDA paleotemperatures, Cenozoic global cooling strongly correlates with maximum mammalian brain expansion even after removing shared time trends (first-difference p = 0.028).",
+      "assessment": "supported",
+      "note": "Holds across 100–0.05 Ma and 100–0.01 Ma windows and across disputed dinosaur neuron estimates, with legacy Scotese-curve attenuation explicitly reported."
+    },
+    {
+      "conclusion": "Mass extinctions act as an asymmetric filter that slashes total neural abundance while preserving frontier single-brain complexity.",
+      "assessment": "supported",
+      "note": "Verified across all five Big Five extinction transitions under both top-down guild-weighted and bottom-up clade-scaled reconstructions."
+    }
+  ],
+  "inconsistencies": [],
+  "bottom_line": "Every paleoclimate discrepancy count, Fickian and Q10 diffusion bound, Paleozoic oxygen regression, Cenozoic cooling and first-difference test, species-deduplicated bioheat scaling fit, and top-down versus bottom-up extinction retention ratio in Paper 8 recomputes directly from the project's canonical paleoclimate, largest-brain, biospheric census, clade-neuron, crisis and ten-dimensional brain ledgers. Readers should keep in mind that Cenozoic cooling acted alongside Southern Ocean whale food webs rather than as a sole cause, Phase III first-difference significance depends on PhanDA's Paleogene–Miocene temperature assimilation, and pre-modern fossil neuron counts carry wide order-of-magnitude brackets.",
+  "revised": "On 3 December 2026, Section 2 was updated to document the 68-moment paleoclimate audit as a non-destructive calibration layer with exact breakdowns of all 18 temperature and 28 carbon-dioxide flags (replacing an unused literature citation with Foster, Royer and Lunt 2017), explicit Q10 metabolic-solubility and cerebral hyperthermia calculations were added to Sections 3.1 and 4.1, Phase II first-difference and Phase III Scotese-curve sensitivities plus 34-species deduplication and delphinid neuron attributions were disclosed, Section 5 reconciled top-down extinction drops (−66.7% to −94.0%) against bottom-up marine-arthropod clade scaling (−19.9% to −76.5%), and all section pointers and figures were synchronized."
+}

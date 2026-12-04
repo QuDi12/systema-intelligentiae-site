@@ -1,6 +1,6 @@
 # Paper check files
 
-One JSON file per manuscript (`paper0.json` … `paper5.json`), bundled by `build.py` into `assets/papers-data.js`.
+One JSON file per manuscript (`paper0.json` … `paper10.json`), bundled by `build.py` into `assets/papers-data.js`.
 Every text field is plain English for a general reader: no catalog ids (SYS…, SRC…, OBS…, EP…), no LaTeX, numbers written like 1.41×10¹² or "71 times".
 
 ```
@@ -26,7 +26,8 @@ Every text field is plain English for a general reader: no catalog ids (SYS…, 
     { "conclusion": "<plain sentence>", "assessment": "supported | partly | not_supported", "note": "<one sentence why>" }
   ],
   "inconsistencies": [ "<places where the manuscript contradicts itself, its figures or its data; plain sentences>" ],
-  "bottom_line": "<one or two sentences: what a careful reader can rely on, and what not yet>"
+  "bottom_line": "<one or two sentences: what a careful reader can rely on, and what not yet>",
+  "revised": "<optional one-sentence summary of data-closure updates applied to this edition>"
 }
 ```
 

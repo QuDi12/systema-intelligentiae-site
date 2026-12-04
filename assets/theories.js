@@ -25,8 +25,7 @@
   const turnBtn = $('turnOnExpert');
   if (turnBtn) {
     turnBtn.addEventListener('click', () => {
-      const sw = document.getElementById('expertToggle');
-      if (sw && !sw.checked) { sw.checked = true; sw.dispatchEvent(new Event('change')); }
+      if (X.setMode) X.setMode('expert');
     });
   }
 

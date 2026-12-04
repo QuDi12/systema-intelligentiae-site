@@ -25,6 +25,14 @@
       steps: ['oxy-photo', 'eyespot', 'pinhole-lens-eyes', 'compound-eyes', 'trilobite-mirror-eyes', 'hyperspectral-eyes', 'eyes-in-air', 'dragonfly-optic-lobes', 'duplex-night-retina', 'tetrachromat-fovea', 'color-fovea', 'trichromat-stereo', 'retinal-compression', 'mobile-cloud', 'cmos-event-vision', 'offworld-fleet'].filter(id => X.INVK[id])
     },
     {
+      key: 'language',
+      label: 'How animal signals & human language evolved',
+      color: 'var(--c-net)',
+      about: 'From bacterial quorum molecules, cricket choruses, cuttlefish skin codes and honeybee vector dances to learned bird and whale songs, sperm-whale codas, elephant vocal names, ~70 ape gestures, 2–4 kHz speech ears, signed/whistled grammar, ~39.1-bit/s speech, alphabets and LLMs.',
+      deepLink: ['Explore all 10 dimensions of language & communication →', 'language.html'],
+      steps: ['quorum', 'acoustic-choruses', 'skin-and-glow-codes', 'middle-ear', 'plant-signals', 'waggle-vector-dance', 'eusocial', 'vocal-learning-loop', 'vocal-pods', 'primate-troops', 'alarm-calls-and-names', 'ape-gestures-gaze', 'speech-ear-tract', 'signed-tonal-channels', 'broca-arcuate-loop', 'speech', 'speaking', 'cuneiform', 'alphabet', 'formal-rules', 'printing', 'telegraph', 'web', 'transformers'].filter(id => X.INVK[id])
+    },
+    {
       key: 'networks',
       label: 'Animal & human communication networks',
       color: 'var(--c-net)',
@@ -37,6 +45,22 @@
       color: 'var(--c-backup)',
       about: 'From RNA and DNA inside cells to synapse weights, struck stone, ochre, clay tokens, alphabets, rag paper, print and 15 zettabytes.',
       steps: ['rna', 'dna', 'chromatin', 'synaptic-weights', 'stone-tools', 'engraved-symbols', 'cave-art', 'clay-tokens', 'cuneiform', 'alphabet', 'codex', 'paper-mills', 'printing', 'digital-storage', 'zettabytes'].filter(id => X.INVK[id])
+    },
+    {
+      key: 'stm-ltm',
+      label: 'Short-term & long-term memory',
+      color: 'var(--c-ram)',
+      about: 'How fast volatile buffers separated from permanent structural storage: 4-second bacterial chemotaxis, Aplysia CREB switches, synaptic tagging, hippocampal-neocortical engrams, 4-chunk working memory, writing and AI context caches.',
+      deepLink: ['Explore Sleep & Memory Evolution →', 'sleep-memory.html'],
+      steps: ['dna', 'four-second-memory', 'crispr-immunity', 'chromatin', 'neural-activity', 'synaptic-weights', 'distributed-arms', 'reinforcing', 'calcium-memory', 'mushroom-bodies', 'three-layer-pallium', 'hippocampal-maps', 'dense-pallium', 'prefrontal-ram', 'speaking', 'cuneiform', 'dram', 'kv-context'].filter(id => X.INVK[id])
+    },
+    {
+      key: 'sleep',
+      label: 'Sleep as a memory-sorting engine',
+      color: 'var(--c-cpu)',
+      about: 'How sleep evolved from 24-hour clocks and brainless jellyfish quiescence into DNA repair, dopaminergic forgetting blockade, synaptic pruning (SHY), REM-like active sleep, sharp-wave ripple replay, unihemispheric vigilance, human REM compression and AI replay.',
+      deepLink: ['Explore Sleep & Memory Evolution →', 'sleep-memory.html'],
+      steps: ['day-clock', 'neurons', 'neural-activity', 'distributed-arms', 'reinforcing', 'mushroom-bodies', 'three-layer-pallium', 'neocortex', 'simulating', 'eusocial', 'dense-pallium', 'flight-controller', 'giant-cetacean-brains', 'prefrontal-ram', 'speaking', 'gpus', 'reasoning'].filter(id => X.INVK[id])
     },
     {
       key: 'senses',
@@ -111,6 +135,27 @@
     }
   ];
   const PATHK = {}; PATHS.forEach(p => { PATHK[p.key] = p; });
+  const PATH_KIDS = {
+    neural: ['Brains: jellyfish to AI', 'Follow how tiny nerve zaps grew into octopus arms, bird brains, whale brains, you, and learning chips!'],
+    eyes: ['Eyes: light-spots to eagles', 'See how a tiny sun-sensing spot grew into dragonfly slow-motion eyes, eagle zoom-lenses, and cameras!'],
+    language: ['Language: bee dances to words', 'Follow glowing fireflies, dancing bees, singing whales, naming elephants, pointing apes, sign language, and talking!'],
+    networks: ['Teamwork: germs to 8B people', 'Watch tiny germ mats, fish schools, million-ant cities, whale pods, and all 8 billion people team up!'],
+    memory: ['Ideas hop into books & drives', 'Follow memories from DNA inside cells out into chipped stones, mud tablets, books, and the internet!'],
+    'stm-ltm': ['Short-term vs. long-term memory', 'See how a 4-second germ buffer, snail protein switches, and your brain’s fast diary vs. slow library grew!'],
+    sleep: ['Why animals sleep to sort memories', 'Follow sleeping jellyfish, dreaming octopuses, half-asleep dolphins, and your own nightly memory-sorting shift!'],
+    senses: ['Super-senses & hands', 'Touch, smell, whiskers, bat & whale sonar, nimble toolmaking hands, and phone cameras!'],
+    bennett: ['5 big brain breakthroughs', 'Steering, "Yay!" rewards, imagining ahead, guessing what friends think, and talking!'],
+    symbio: ['Big team-up mergers', 'When separate living things joined forces—like one cell adopting a battery helper!'],
+    making: ['How things copy & build', 'From twin germs splitting in 20 minutes to bird eggs, printing presses, and computer chip factories!'],
+    dna: ['DNA: life’s LEGO code', 'How a 200-letter recipe grew into 3-billion-letter codebooks we can now read and edit!'],
+    sex: ['Flowers, songs & families', 'How two-parent card shuffling led to colorful bee-flowers, bird songs, and caring grandparents!'],
+    plants: ['Smart plants without brains', 'How Venus flytraps count to two and trees count cold winter weeks with zero neurons!'],
+    immunity: ['Bodyguards that remember germs', 'How cells keep "Wanted!" posters of past viruses so vaccines can train your bodyguards!'],
+    motors: ['Tiny walking protein trucks', 'Meet two-footed protein walkers that carry packages down microscopic highways inside your cells!'],
+    space: ['Computers in outer space', 'Moon landers, self-driving Mars rovers, space telescopes, and Voyager’s golden record!']
+  };
+  const pLabel = p => (X.isKids && X.isKids() && PATH_KIDS[p.key]) ? PATH_KIDS[p.key][0] : p.label;
+  const pAbout = p => (X.isKids && X.isKids() && PATH_KIDS[p.key]) ? PATH_KIDS[p.key][1] : p.about;
 
   let visible = new Set(window.innerWidth < 640 ? ['cpu', 'prog', 'net'] : X.ORDER);
   let sel = null;          // { type: 'inv', id } | { type: 'lane', key } | { type: 'epoch', i }
@@ -318,8 +363,8 @@
     const P = PATHK[activePath], idx = P.steps.indexOf(curId);
     const prevId = idx > 0 ? P.steps[idx - 1] : null;
     const nextId = idx >= 0 && idx < P.steps.length - 1 ? P.steps[idx + 1] : null;
-    return '<div class="path-bar" style="--pc:' + P.color + '"><div class="pb-head"><span class="sub">Guided path' + (idx >= 0 ? ' · Step ' + (idx + 1) + ' / ' + P.steps.length : '') + '</span><button type="button" class="pb-exit" data-clear-path="1">Exit path</button></div>' +
-      '<b>' + esc(P.label) + '</b><p>' + esc(P.about) + '</p>' +
+    return '<div class="path-bar" style="--pc:' + P.color + '"><div class="pb-head"><span class="sub">' + (X.isKids && X.isKids() ? 'Story trail' : 'Guided path') + (idx >= 0 ? ' · Step ' + (idx + 1) + ' / ' + P.steps.length : '') + '</span><button type="button" class="pb-exit" data-clear-path="1">Exit path</button></div>' +
+      '<b>' + esc(pLabel(P)) + '</b><p>' + esc(pAbout(P)) + '</p>' +
       (P.deepLink ? '<p style="margin:2px 0 4px;font-size:13.5px;font-weight:700"><a href="' + esc(P.deepLink[1]) + '">' + esc(P.deepLink[0]) + '</a></p>' : '') +
       '<div class="pb-nav"><button type="button" class="btn sm ghost" data-step="' + (prevId || '') + '"' + (prevId ? '' : ' disabled') + '>← Earlier</button>' +
       '<button type="button" class="btn sm" data-step="' + (nextId || '') + '"' + (nextId ? '' : ' disabled') + '>Next in path →</button></div></div>';
@@ -375,7 +420,15 @@
       '<div class="dr-spot" style="--sc:var(--c-cpu)"><span class="sub">10D brain milestone · ' + when(b.t) + '</span><b>' + esc(b.pt) + '</b><p>' + esc(b.px) + '</p>' +
       '<p class="x-only">' + esc(b.sys) + (b.neu > 0 ? ' · ' + X.sci(b.neu) + ' neurons' : '') + (b.mass > 0 ? ' · ' + X.plain(b.mass) + ' g' : '') + (b.w > 0 ? ' · ' + X.watts(b.w) : '') + '</p>' +
       '<a href="brains.html">Open 10D Brain Explorer →</a> · <a href="data.html#brains10d">Brain 10D ledger →</a></div>');
-    return off.concat(ey, br, gen, sx, pl, imm, neu, ng, net, mk, mot).join('');
+    const mem = (X.SI.memory || []).filter(r => r.inv === u.id).map(m =>
+      '<div class="dr-spot" style="--sc:var(--c-ram)"><span class="sub">Memory evolution (STM &amp; LTM) · ' + when(m.t) + '</span><b>' + esc(m.pt) + '</b><p>' + esc(m.px) + '</p>' +
+      '<p class="x-only">' + esc(m.sys) + ' · ' + esc(m.tier) + '</p>' +
+      '<a href="sleep-memory.html">Sleep &amp; Memory Explorer →</a> · <a href="data.html#memory">Memory ledger →</a></div>');
+    const slp = (X.SI.sleep || []).filter(r => r.inv === u.id).map(s =>
+      '<div class="dr-spot" style="--sc:var(--c-cpu)"><span class="sub">Sleep &amp; memory sorting · ' + when(s.t) + '</span><b>' + esc(s.pt) + '</b><p>' + esc(s.px) + '</p>' +
+      '<p class="x-only">' + esc(s.sys) + ' · ' + esc(s.arch) + ' · ' + esc(s.hrs) + ' h/d</p>' +
+      '<a href="sleep-memory.html">Sleep &amp; Memory Explorer →</a> · <a href="data.html#sleep">Sleep ledger →</a></div>');
+    return off.concat(ey, br, mem, slp, gen, sx, pl, imm, neu, ng, net, mk, mot).join('');
   }
   function epochLedgerHtml(ep) {
     const when = t => !(t > 0) ? 'today' : (t * 1e6 < 10000 ? 'in ' : 'about ') + X.fmtTime(t);
@@ -403,38 +456,47 @@
     const br = (X.BRAINS10D[ep] || []).map(b =>
       '<div class="dr-spot" style="--sc:var(--c-cpu)"><span class="sub">Brain evolution (10D) · ' + when(b.t) + '</span><b>' + esc(b.pt) + '</b><p>' + esc(b.px) + '</p>' +
       '<a href="brains.html">Explore 10D Brain Evolution →</a></div>');
-    return off.concat(ey, br, gen, sx, pl, imm, ng).join('');
+    const mem = (X.MEMORY[ep] || []).map(m =>
+      '<div class="dr-spot" style="--sc:var(--c-ram)"><span class="sub">Memory evolution (STM &amp; LTM) · ' + when(m.t) + '</span><b>' + esc(m.pt) + '</b><p>' + esc(m.px) + '</p>' +
+      '<a href="sleep-memory.html">Explore Sleep &amp; Memory →</a></div>');
+    const slp = (X.SLEEP[ep] || []).map(s =>
+      '<div class="dr-spot" style="--sc:var(--c-cpu)"><span class="sub">Sleep &amp; memory sorting · ' + when(s.t) + '</span><b>' + esc(s.pt) + '</b><p>' + esc(s.px) + '</p>' +
+      '<a href="sleep-memory.html">Explore Sleep &amp; Memory →</a></div>');
+    return off.concat(ey, br, mem, slp, gen, sx, pl, imm, ng).join('');
   }
   const top = (chip, title) => '<button type="button" class="dr-handle" aria-expanded="' + !peek + '" aria-label="' + (peek ? 'Show details' : 'Fold details down') + '"><i aria-hidden="true"></i><span>' + esc(title) + '</span></button>' +
     '<div class="dr-top">' + chip + '<button type="button" class="x" id="drClose" aria-label="Close details">×</button></div>';
 
   function drawInv(u) {
-    const p = X.PK[u.part], e = X.E[u.i], a = X.actOf(u.i), st = X.STOP[e.id];
+    const kids = X.isKids && X.isKids();
+    const p = X.PK[u.part], kp = (X.KID_PARTS || {})[u.part], e = X.E[u.i], a = X.actOf(u.i), st = X.STOP[e.id];
     const cs = currentSet();
     const count = activePath && PATHK[activePath]
-      ? 'Highlighting ' + PATHK[activePath].steps.length + ' steps in "' + PATHK[activePath].label + '"'
-      : mode === 'near' ? X.IN[u.id].length + ' linked predecessors, ' + X.OUT[u.id].length + ' linked developments'
+      ? 'Highlighting ' + PATHK[activePath].steps.length + ' steps in "' + pLabel(PATHK[activePath]) + '"'
+      : mode === 'near' ? X.IN[u.id].length + (kids ? ' older helpers, ' : ' linked predecessors, ') + X.OUT[u.id].length + (kids ? ' things unlocked next' : ' linked developments')
       : mode === 'back' ? 'Builds on ' + (cs.set.size - 1) + ' earlier inventions' : 'Connected to ' + (cs.set.size - 1) + ' later developments';
     const fig = X.invGallery(u, st, a.color);
     const byTime = list => list.slice().sort((x, y) => X.INVK[x.id].i - X.INVK[y.id].i);
-    drawer.innerHTML = top('<span class="part-chip" style="--pc:' + p.color + '">' + X.icon(p.key) + p.name + '</span>', u.label) +
+    drawer.innerHTML = top('<span class="part-chip" style="--pc:' + p.color + '">' + X.icon(p.key) + esc(kids && kp ? kp.nick : p.name) + '</span>', u.label) +
       pathBarHtml(u.id) +
-      '<div><h2>' + esc(u.label) + '</h2><p class="dr-when">' + X.fmtTime(e.t) + ' · Act ' + a.n + ': ' + a.name + '</p></div>' +
-      '<p class="dr-detail">' + esc(u.detail) + '</p>' + fig + X.invMore(u) + X.perspForInv(u.id) + invLedgerHtml(u) +
+      '<div><h2>' + esc(u.label) + '</h2><p class="dr-when">' + X.fmtTime(e.t) + ' · ' + (kids ? 'Chapter ' : 'Act ') + a.n + ': ' + esc(kids && X.KID_ACTS && X.KID_ACTS[a.n] ? X.KID_ACTS[a.n].title : a.name) + '</p></div>' +
+      '<p class="dr-detail">' + esc(u.detail) + '</p>' + fig + X.invMore(u) + '<div class="no-kids">' + X.perspForInv(u.id) + '</div>' + invLedgerHtml(u) +
       '<div style="display:grid;gap:6px"><div class="modes" role="group" aria-label="What to highlight">' +
       [['near', 'Neighbors', 'Highlight linked predecessors and linked developments'], ['back', 'Rests on', 'Highlight all earlier inventions connected to this one'], ['forward', 'Led to', 'Highlight all later developments connected to this one']].map(m => '<button type="button" data-mode="' + m[0] + '" data-tip="' + m[2] + '" aria-pressed="' + (!activePath && mode === m[0]) + '">' + m[1] + '</button>').join('') +
       '</div><span class="muted" style="font-size:14px">' + esc(count) + '</span></div>' +
-      relList('Linked predecessors', byTime(X.IN[u.id]).map(x => relItem(x.id, x.why, x.refs, x.kind))) +
-      relList('Linked developments', byTime(X.OUT[u.id]).map(x => relItem(x.id, x.why, x.refs, x.kind))) +
+      relList(kids ? 'What had to come first' : 'Linked predecessors', byTime(X.IN[u.id]).map(x => relItem(x.id, x.why, x.refs, x.kind))) +
+      relList(kids ? 'What this unlocked next' : 'Linked developments', byTime(X.OUT[u.id]).map(x => relItem(x.id, x.why, x.refs, x.kind))) +
       '<div style="display:grid;gap:8px"><span class="sub">Earth at that moment</span><div class="mini-stats">' +
       [['cells', 'living cells'], ['cneu', 'nerve signals per second'], ['cdig', 'silicon operations per second'], ['ptot', 'power used']].map(([k, lbl]) => '<div><b>' + (k === 'ptot' ? X.watts(e[k]) : X.sci(e[k])) + '</b><span>' + lbl + '</span></div>').join('') +
       '</div></div>' + invSourcesBlock(u) + expertBlock(e) + trailHtml();
   }
   function drawLane(k) {
-    const p = X.PK[k];
-    drawer.innerHTML = top('<span class="part-chip" style="--pc:' + p.color + '">' + X.icon(k) + 'Part</span>', p.name) +
-      '<div><h2>' + p.name + '</h2><p class="dr-detail" style="margin-top:6px">' + p.question + '</p></div>' +
-      '<dl class="trio"><dt>Bacterium</dt><dd>' + p.bacterium + '</dd><dt>You</dt><dd>' + p.you + '</dd><dt>Laptop</dt><dd>' + p.laptop + '</dd></dl>' +
+    const kids = X.isKids && X.isKids();
+    const p = X.PK[k], kp = (X.KID_PARTS || {})[k];
+    drawer.innerHTML = top('<span class="part-chip" style="--pc:' + p.color + '">' + X.icon(k) + (kids ? 'Superpower' : 'Part') + '</span>', kids && kp ? kp.nick : p.name) +
+      '<div><h2>' + esc(kids && kp ? kp.nick + ' (' + p.short + ')' : p.name) + '</h2><p class="dr-detail" style="margin-top:6px">' + esc(kids && kp ? kp.q : p.question) + '</p>' +
+      (kids && kp ? '<div class="kid-box" style="--kc:' + p.color + ';margin-top:10px"><span class="sub">Picture it!</span><p>' + esc(kp.like) + '</p></div>' : '') + '</div>' +
+      '<dl class="trio"><dt>' + (kids ? 'Tiny germ' : 'Bacterium') + '</dt><dd>' + esc(kids && kp ? kp.germ : p.bacterium) + '</dd><dt>You</dt><dd>' + esc(kids && kp ? kp.you : p.you) + '</dd><dt>Laptop</dt><dd>' + esc(kids && kp ? kp.lap : p.laptop) + '</dd></dl>' +
       relList(X.HIST[k].length + ' upgrades, oldest first', X.HIST[k].map(u => relItem(u.id, u.detail, u.refs)));
   }
   // Crisis moments: what was lost, the census's own before-and-after, and sources (Expert view).
@@ -546,9 +608,14 @@
   /* ---------- controls ---------- */
   function renderPaths() {
     const box = $('guidedPaths'); if (!box) return;
-    box.innerHTML = '<span class="sub" style="align-self:center;margin-right:4px">Guided paths</span>' +
-      PATHS.map(p => '<button type="button" class="path-chip" data-path="' + p.key + '" aria-pressed="' + (activePath === p.key) + '" style="--pc:' + p.color + '" data-tip="' + esc(p.about) + '"><i class="dot"></i>' + esc(p.label) + ' <small>(' + p.steps.length + ')</small></button>').join('');
+    const kids = X.isKids && X.isKids();
+    box.innerHTML = '<span class="sub" style="align-self:center;margin-right:4px">' + (kids ? 'Story trails' : 'Guided paths') + '</span>' +
+      PATHS.map(p => '<button type="button" class="path-chip" data-path="' + p.key + '" aria-pressed="' + (activePath === p.key) + '" style="--pc:' + p.color + '" data-tip="' + esc(pAbout(p)) + '"><i class="dot"></i>' + esc(pLabel(p)) + ' <small>(' + p.steps.length + ')</small></button>').join('');
   }
+  document.addEventListener('si:mode', () => {
+    renderPaths();
+    if (!drawer.hidden) drawDrawer();
+  });
   $('guidedPaths').addEventListener('click', ev => {
     const b = ev.target.closest('[data-path]'); if (!b) return;
     if (activePath === b.dataset.path) { activePath = null; renderPaths(); highlight(); drawDrawer(); if (sel && sel.type === 'inv') setHash(sel.id); }

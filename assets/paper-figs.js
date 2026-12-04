@@ -1,4 +1,4 @@
-// Figures for Papers 1 to 5 on research.html, drawn from the rows build.py copies out of data/ (assets/paperdata.js).
+// Figures for Papers 1 to 10 on research.html, drawn from the rows build.py copies out of data/ (assets/paperdata.js).
 // X.paperFigureSection(id) returns the Figures section's HTML; X.paperFigures(id) draws it. Every SVG is drawn at its
 // own pixel width (and redrawn when that changes), so labels keep their size on phones.
 (function () {
@@ -109,21 +109,21 @@
     const A = (D.allHw || []).filter(r => r.len > 0 && r.t > 0);
     const draw = W => {
       const Lm = 54, R = 18, top = 20, h = 230, PW = W - Lm - R;
-      const x = len => Lm + (lg(len) - (-9)) / (2 - (-9)) * PW;
+      const x = len => Lm + (lg(len) - (-9)) / (3.3 - (-9)) * PW;
       const y = lat => top + (5 - lg(lat)) / (5 - (-12)) * h;
       let g = '';
       [-11, -8, -5, -2, 1, 4].forEach(p => {
         const yy = y(Math.pow(10, p));
         g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + 's', 'end');
       });
-      [[-9, '1 nm'], [-6, '1 µm'], [-3, '1 mm'], [0, '1 m']].forEach(([p, lbl]) => {
+      [[-9, '1 nm'], [-6, '1 µm'], [-3, '1 mm'], [0, '1 m'], [3, '1 km']].forEach(([p, lbl]) => {
         const xx = x(Math.pow(10, p));
         g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
       });
       g += L('ax', Lm, top + h, W - R, top + h);
       // speed-of-light-in-fibre (2e8 m/s) and fast myelinated nerve (100 m/s) bounds
-      g += '<path class="flat" d="M' + f1(x(1e-4)) + ' ' + f1(y(1e-4 / 2e8)) + ' L' + f1(x(100)) + ' ' + f1(y(100 / 2e8)) + '"/>';
-      g += T('tk', x(10), y(10 / 2e8) - 6, 'Light in fibre (2×10⁸ m/s)', 'end');
+      g += '<path class="flat" d="M' + f1(x(1e-4)) + ' ' + f1(y(1e-4 / 2e8)) + ' L' + f1(x(1000)) + ' ' + f1(y(1000 / 2e8)) + '"/>';
+      g += T('tk', x(100), y(100 / 2e8) - 6, 'Light in fibre (2×10⁸ m/s)', 'end');
       g += '<path class="flat" d="M' + f1(x(1e-6)) + ' ' + f1(y(1e-6 / 100)) + ' L' + f1(x(30)) + ' ' + f1(y(30 / 100)) + '"/>';
       g += T('tk', x(8), y(8 / 100) - 6, 'Myelinated nerve (100 m/s)', 'end');
       A.forEach(r => {
@@ -138,7 +138,7 @@
     return {
       say: 'Across all 33 benchmarked substrates, operational latency spans 14.8 orders of magnitude from 21 picoseconds to 3.8 hours.',
       sub: 'Every row of Table 1 plotted by physical size (horizontal) and total operation latency (vertical). Pink: biological cells and circuits. Blue: room-temperature silicon. Dark: photonic, quantum and 4.2 K superconducting hardware. Hover any dot for exact values.',
-      aria: 'Log-log map of all 33 substrates spanning 1 nanometre to 30 metres and 2.13×10⁻¹¹ seconds to 1.36×10⁴ seconds, bounded below by optical and axonal propagation speeds.',
+      aria: 'Log-log map of all 33 substrates spanning 1 nanometre to 1 kilometre and 2.13×10⁻¹¹ seconds to 1.36×10⁴ seconds, bounded below by optical and axonal propagation speeds.',
       draw,
       notes: [],
       src: 'all 33 rows of cleaned_hardware_benchmarks.csv.',
@@ -604,19 +604,557 @@
     };
   }
 
+  /* ---------- paper 6: genomic bottleneck & childhood ---------- */
+  function p6Crossover() {
+    const B = D.brains10d || [];
+    const pick = slug => B.find(r => r.slug === slug);
+    const dnaLim = 2.0e8;
+    const items = [
+      { label: 'Roundworm connectome (302 neurons, innate)', r: pick('nematode-302-connectome'), cls: 'nerve' },
+      { label: 'Sea hare ganglion (Aplysia, Hebbian learning)', r: pick('aplysia-hebbian-ganglion'), cls: 'nerve' },
+      { label: 'Constrained animal DNA ceiling (~200 million bits)', v: dnaLim, hollow: true },
+      { label: 'Fruit fly whole-brain connectome (1.25× DNA ceiling)', r: pick('fruit-fly-connectome'), cls: 'nerve' },
+      { label: 'Honeybee mushroom-body navigator', r: pick('honeybee-miniature-navigator'), cls: 'nerve' },
+      { label: 'Common octopus (RNA recoding, ~1.5 yr maturation)', r: pick('octopus-distributed-mind'), cls: 'nerve' },
+      { label: 'Common raven pallial brain', r: pick('raven-corvid-pallium'), cls: 'nerve' },
+      { label: 'Adult human brain (~22 yr maturation)', r: pick('homo-sapiens-globular-language'), cls: 'nerve' },
+      { label: 'Human child age 4–5 synaptic peak (52% body power)', r: pick('human-child-peak-plasticity'), cls: 'nerve' },
+      { label: 'African elephant brain (257B neurons)', r: pick('african-elephant-257b'), cls: 'nerve' }
+    ].filter(x => x.v || (x.r && x.r.synBits > 0));
+    const rows = items.map(x => x.v ? { name: x.label, v: x.v, hollow: true, val: X.sci(x.v) + ' bits' } : { name: x.label, v: x.r.synBits, cls: x.cls, val: X.sci(x.r.synBits) + ' bits', raw: x.r });
+    const table = '<thead><tr><th scope="col">System</th><th scope="col">Synaptic or DNA bits</th><th scope="col">Ratio to 2×10⁸-bit DNA ceiling</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.v) + '</td><td class="n">' + X.sci(r.v / dnaLim) + '×</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Animal brain connection storage crosses the ~200-million-bit constrained DNA ceiling right at the fruit fly — and climbs to 3.5 million times DNA in humans.',
+      sub: 'Hollow ring: selectively maintained animal protein-coding DNA (~2.0×10⁸ bits across 14,000–31,000 genes). Pink dots: total synaptic storage bits across key nervous systems.',
+      aria: 'Synaptic storage bits from roundworm (3.5×10⁴) through the 2.0×10⁸-bit genomic bottleneck at the fruit fly (2.5×10⁸) up to adult human (7.0×10¹⁴) and African elephant (1.8×10¹⁵).',
+      draw: W => dotRows(W, { lo: 4, hi: 16, rows, step: 2, stepNarrow: 3 }),
+      notes: ['At age 4–5, a human child’s brain peaks at 1.0×10¹⁵ synaptic bits and draws 26 W (52% of resting body power) before pruning to 7.0×10¹⁴ bits in adulthood.'],
+      src: 'brain_evolution_10d.csv and genome_evolution.csv.',
+      table
+    };
+  }
+
+  function p6Childhood() {
+    const pts = (D.brains10d || []).filter(r => r.synBits > 0 && r.matYr > 0 && !/Silicon|Organoid|Aneural|Pre-neural/i.test(r.grp));
+    const draw = W => {
+      const Lm = 52, R = 18, top = 20, h = 220, PW = W - Lm - R;
+      const x = b => Lm + (lg(b) - 4) / (16 - 4) * PW;
+      const y = yr => top + (2 - lg(yr)) / (2 - (-3)) * h;
+      let g = '';
+      [[-2, '4 d'], [-1, '36 d'], [0, '1 yr'], [1, '10 yr'], [2, '100 yr']].forEach(([p, lbl]) => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [4, 8, 12, 16].forEach(p => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, '10' + X.sup(p) + ' b', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      const xb = x(2e8);
+      g += '<line class="flat" x1="' + f1(xb) + '" y1="' + top + '" x2="' + f1(xb) + '" y2="' + (top + h) + '"/>';
+      g += T('tk', xb + 5, top + 12, '1:1 DNA ceiling');
+      g += '<path class="neuline" d="M' + f1(x(1e5)) + ' ' + f1(y(Math.pow(10, -3.6270 + 0.3133 * 5))) + ' L' + f1(x(2e15)) + ' ' + f1(y(Math.pow(10, -3.6270 + 0.3133 * lg(2e15)))) + '"/>';
+      pts.forEach(r => {
+        const isCeph = /Cephalopod|Octopus|Squid/i.test(r.who + ' ' + r.name);
+        g += '<circle class="' + (isCeph ? 'sil' : 'nerve') + '" cx="' + f1(x(r.synBits)) + '" cy="' + f1(y(r.matYr)) + '" r="4.8"><title>' + esc(r.who + ': ' + X.sci(r.synBits) + ' bits, ' + sig(r.matYr, 3) + ' yr') + '</title></circle>';
+      });
+      g += T('t', W - R - 4, y(Math.pow(10, -3.6270 + 0.3133 * 15)) - 10, 'OLS slope 0.313 (R² = 0.80)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Species or stage</th><th scope="col">Synaptic storage (bits)</th><th scope="col">Maturation time (yr)</th><th scope="col">Body mass (g)</th></tr></thead><tbody>' +
+      pts.slice(0, 18).map(r => '<tr><td>' + esc(r.who) + '</td><td class="n">' + X.sci(r.synBits) + '</td><td class="n">' + sig(r.matYr, 3) + '</td><td class="n">' + X.sci(r.body) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Above the genomic bottleneck, maturation time stretches as synaptic bits⁰·³¹³ (R² = 0.80) — and stays significant after removing body mass (partial r = +0.52).',
+      sub: 'Log-log scatter of synaptic storage bits versus maturation years across biological nervous systems in the 10D brain ledger. Blue dots mark coleoid cephalopods (octopus and squid), which mature in ~1 year via RNA recoding.',
+      aria: 'Maturation time plotted against synaptic bits showing slope 0.313 across 34 biological species.',
+      draw,
+      notes: [],
+      src: 'brain_evolution_10d.csv.',
+      table
+    };
+  }
+
+  function p6TrainingGap() {
+    const rows = [
+      { name: 'Human brain cumulative childhood energy per adult synaptic bit', v: 2.40e-5, cls: 'nerve' },
+      { name: 'Whole-body 13-million-kcal child provisioning per synaptic bit', v: 7.77e-5, cls: 'nerve' },
+      { gap: [2.40e-5, 41.6], label: '1.73×10⁶× more energy per bit to pretrain frontier AI' },
+      { name: 'Frontier AI pretraining (70–100 MW over 0.25 yr, 1.8T FP8 params)', v: 41.6, cls: 'sil' }
+    ];
+    rows.forEach(r => { if (!r.gap) r.val = X.sci(r.v) + ' J/bit'; });
+    const table = '<thead><tr><th scope="col">Developmental or pretraining regime</th><th scope="col">Total energy</th><th scope="col">Calibrated bits</th><th scope="col">Joules per bit</th></tr></thead><tbody>' +
+      '<tr><td>Human brain cumulative childhood budget</td><td class="n">1.68×10¹⁰ J</td><td class="n">7.00×10¹⁴</td><td class="n">2.40×10⁻⁵</td></tr>' +
+      '<tr><td>Whole-childhood provisioning (13 million kcal)</td><td class="n">5.44×10¹⁰ J</td><td class="n">7.00×10¹⁴</td><td class="n">7.77×10⁻⁵</td></tr>' +
+      '<tr><td>Frontier LLM pretraining (76 MW × 0.25 yr)</td><td class="n">6.00×10¹⁴ J</td><td class="n">1.44×10¹³</td><td class="n">41.6</td></tr></tbody>';
+    return {
+      say: 'While forward GPU maths sits within 71× of a synapse, pretraining a frontier AI model spends 1.7 million times more energy per bit than growing a human connectome.',
+      sub: 'Joules spent per calibrated synaptic or parameter bit across human childhood and 3-month datacentre pretraining.',
+      aria: 'Comparison from 2.4×10⁻⁵ J/bit in human brain development to 41.6 J/bit in frontier LLM pretraining (1.73×10⁶× gap).',
+      draw: W => dotRows(W, { lo: -5, hi: 2, rows, step: 1, stepNarrow: 2, tick: p => '10' + X.sup(p) + ' J' }),
+      notes: [],
+      src: 'sexual_reproduction_evolution.csv and brain_evolution_10d.csv.',
+      table
+    };
+  }
+
+  /* ---------- paper 7: sensory compression & executive funnel ---------- */
+  function p7Compression() {
+    const E = (D.eyes10d || []).filter(r => r.rec > 0 && r.comp > 0);
+    const draw = W => {
+      const Lm = 48, R = 18, top = 20, h = 220, PW = W - Lm - R;
+      const x = rec => Lm + lg(rec) / 9.5 * PW;
+      const y = c => top + (3 - lg(c)) / 3 * h;
+      let g = '';
+      [[0, '1×'], [1, '10×'], [2, '100×'], [3, '1,000×']].forEach(([p, lbl]) => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [0, 3, 6, 9].forEach(p => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, '10' + X.sup(p), 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      g += '<path class="neuline" d="M' + f1(x(1)) + ' ' + f1(y(Math.pow(10, 0.0471))) + ' L' + f1(x(1e9)) + ' ' + f1(y(Math.pow(10, 0.0471 + 0.2427 * 9))) + '"/>';
+      E.forEach(r => {
+        const isSil = /Silicon|Space|Prosthetic|CMOS|Neuromorphic|Bionic|JWST/i.test(r.grp + ' ' + r.name);
+        g += '<circle class="' + (isSil ? 'sil' : 'nerve') + '" cx="' + f1(x(r.rec)) + '" cy="' + f1(y(r.comp)) + '" r="4.8"><title>' + esc(r.who + ': ' + X.sci(r.rec) + ' receptors, ' + sig(r.comp, 3) + '× compression') + '</title></circle>';
+      });
+      g += T('t', W - R - 4, y(Math.pow(10, 0.0471 + 0.2427 * 8.6)) + 18, 'Biological slope 0.243 (R² = 0.91)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Visual system</th><th scope="col">Photoreceptors / pixels</th><th scope="col">Raw bits/s</th><th scope="col">Output bits/s</th><th scope="col">Compression</th></tr></thead><tbody>' +
+      E.slice(-16).map(r => '<tr><td>' + esc(r.who) + '</td><td class="n">' + X.sci(r.rec) + '</td><td class="n">' + X.sci(r.raw) + '</td><td class="n">' + X.sci(r.out) + '</td><td class="n">' + sig(r.comp, 3) + '×</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Across all 31 active animal eyes, peripheral retinal compression rises as photoreceptors⁰·²⁴³ (R² = 0.91), reaching 114× in humans and 222× in eagles.',
+      sub: 'Photoreceptor or pixel count versus peripheral edge-compression ratio across biological eyes (pink) and engineered sensors (blue: stacked CMOS 475×, neuromorphic DVS 500×).',
+      aria: 'Log-log plot of retinal compression ratio against photoreceptor count rising with slope 0.243.',
+      draw,
+      notes: ['Across active biological eyes, ocular metabolic power rises superlinearly with raw bitrate at slope 1.234 ± 0.051 (R² = 0.953), peaking at 1,500 mW in the swordfish heated eye.'],
+      src: 'eye_evolution_10d.csv (36 visual systems).',
+      table
+    };
+  }
+
+  function p7Funnel() {
+    const F = (D.funnel || []).filter(r => r.neu > 0 && r.raw > 0 && r.wm > 0);
+    const draw = W => {
+      const Lm = 54, R = 18, top = 20, h = 225, PW = W - Lm - R;
+      const x = n => Lm + (lg(n) - 2) / (21.5 - 2) * PW;
+      const y = b => top + (18.5 - lg(b)) / (18.5 - 0.8) * h;
+      let g = '';
+      [2, 7, 12, 17].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + '/s', 'end');
+      });
+      [2, 8, 14, 20].forEach(p => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, '10' + X.sup(p) + ' neu', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      const ln = (a, b, cls) => '<path class="' + cls + '" d="M' + f1(x(100)) + ' ' + f1(y(Math.pow(10, a + b * 2))) + ' L' + f1(x(1e21)) + ' ' + f1(y(Math.pow(10, a + b * 21))) + '"/>';
+      g += ln(2.3549, 0.7589, 'neuline') + ln(1.0783, 0.6847, 'digline') + ln(1.3847, 0.0250, 'flat');
+      F.forEach(r => {
+        g += '<circle class="nerve" cx="' + f1(x(r.neu)) + '" cy="' + f1(y(r.raw)) + '" r="3.8"/>';
+        g += '<circle class="sil" cx="' + f1(x(r.neu)) + '" cy="' + f1(y(r.aff)) + '" r="3.4"/>';
+        g += '<circle class="hollow" cx="' + f1(x(r.neu)) + '" cy="' + f1(y(r.wm)) + '" r="3.8"/>';
+      });
+      g += T('t', Lm + 8, y(1e16), 'Raw sensory (slope 0.76)');
+      g += T('s', Lm + 8, y(1e13), 'Cranial / backbone nerves (0.68)');
+      g += T('t', W - R - 4, y(48) - 8, W < 440 ? 'Working memory: 11–50 b/s' : 'Working memory: 11–50 bits/s (slope 0.025)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Milestone</th><th scope="col">Neurons</th><th scope="col">Raw sensory (bits/s)</th><th scope="col">Afferent nerves (bits/s)</th><th scope="col">Working memory (bits/s)</th></tr></thead><tbody>' +
+      F.slice(-14).map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.neu) + '</td><td class="n">' + X.sci(r.raw) + '</td><td class="n">' + X.sci(r.aff) + '</td><td class="n">' + sig(r.wm, 3) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Over 600 million years, raw sensory bitrate climbed seven orders of magnitude while conscious working-memory ingest stayed flat near 11 to 50 bits per second.',
+      sub: 'Three-tier sensory funnel across 29 neural milestones: raw sensory receptors (pink), compressed cranial nerves (blue) and executive working-memory ingest (hollow rings), reaching a 2.4×10⁸× funnel in hominins.',
+      aria: 'Three-tier log-log chart showing raw sensory bitrate rising steeply with neurons while working memory stays flat between 11 and 50 bits per second.',
+      draw,
+      notes: [],
+      src: 'neural_sensory_evolution_timeseries.csv (30 milestones).',
+      table
+    };
+  }
+
+  function p7SensorEnergy() {
+    const E = D.eyes10d || [];
+    const pick = slug => E.find(r => r.slug === slug);
+    const jpb = r => (r.mw * 1e-3) / r.out;
+    const list = [
+      ['Prophesee neuromorphic event camera (500× DVS)', 'neuromorphic-event-camera', 'sil'],
+      ['Veiled chameleon turret eye (100×)', 'chameleon-negative-lens-turret', 'nerve'],
+      ['Songbird 4-colour eye (133×)', 'songbird-4color-compass-eye', 'nerve'],
+      ['Wedge-tailed eagle 140-cpd dual-fovea eye (222×)', 'eagle-140cpd-dual-fovea', 'nerve'],
+      ['Human 5-layer foveal retina (114×)', 'human-foveal-edge-retina', 'nerve'],
+      ['Smartphone stacked BSI-CMOS + 3 nm ISP (475×)', 'smartphone-stacked-cmos', 'sil'],
+      ['Barn owl nocturnal tubular eye (125×)', 'barn-owl-tubular-night-eye', 'nerve'],
+      ['Swordfish retro-orbitally heated eye (+14 °C)', 'swordfish-heated-eye', 'nerve'],
+      ['PRIMA wireless subretinal bionic implant', 'bionic-retinal-cortical-implant', 'sil'],
+      ['James Webb Space Telescope at Sun–Earth L2', 'jwst-cryo-infrared-eye', 'cold']
+    ].map(([lbl, s, cls]) => ({ lbl, r: pick(s), cls })).filter(x => x.r && x.r.out > 0);
+    const rows = list.map(x => { const v = jpb(x.r); return { name: x.lbl, v, cls: x.cls, val: v < 1e-6 ? sig(v * 1e9, 3) + ' nJ/bit' : X.sci(v) + ' J/bit', raw: x.r }; });
+    const table = '<thead><tr><th scope="col">Eye or sensor</th><th scope="col">Power (mW)</th><th scope="col">Compressed output (bits/s)</th><th scope="col">Energy per output bit</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.raw.mw) + '</td><td class="n">' + X.sci(r.raw.out) + '</td><td class="n">' + esc(r.val) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Asynchronous neuromorphic event cameras spend 1.25 nanojoules per output bit — beating the human retina (5.14 nJ/bit) by 4.1× and frame CMOS (7.08 nJ/bit) by 5.7×.',
+      sub: 'Joules dissipated per compressed output bit sent downstream across vertebrate retinas, neuromorphic DVS, stacked smartphone CMOS, retinal implants and space telescopes.',
+      aria: 'Energy per compressed output bit from 1.25 nJ/bit in neuromorphic DVS through 2–8 nJ/bit in vertebrate retinas up to 7.14×10⁻⁵ J/bit on JWST.',
+      draw: W => dotRows(W, { lo: -9, hi: -4, rows, step: 1, stepNarrow: 2, tick: p => '10' + X.sup(p) + ' J' }),
+      notes: [],
+      src: 'eye_evolution_10d.csv.',
+      table
+    };
+  }
+
+  /* ---------- paper 8: geochemical & thermal brain envelope ---------- */
+  function p8ThreePhase() {
+    const P = (D.paleoBrain || []).filter(r => r.t <= 700).slice().sort((a, b) => b.t - a.t);
+    const draw = W => {
+      const Lm = 52, R = 16, PW = W - Lm - R, t1 = 22, h1 = 105, t2 = 162, h2 = 135;
+      const x = t => Lm + (700 - t) / 700 * PW;
+      const y1 = o2 => t1 + h1 - Math.min(o2, 28) / 28 * h1;
+      const y2 = n => t2 + h2 - (lg(Math.max(n, 1e3)) - 3) / (12 - 3) * h2;
+      let g = T('t', Lm, t1 - 6, 'Primary reconstructed atmospheric O₂ (% volume)') + T('t', Lm, t2 - 6, 'Largest animal brain alive (neurons)');
+      [0, 10, 20].forEach(v => { g += L('grid', Lm, y1(v), W - R, y1(v)) + T('tk', Lm - 6, y1(v) + 4, v + '%', 'end'); });
+      [4, 6, 8, 10, 12].forEach(p => { g += L('grid', Lm, y2(Math.pow(10, p)), W - R, y2(Math.pow(10, p))) + T('tk', Lm - 6, y2(Math.pow(10, p)) + 4, '10' + X.sup(p), 'end'); });
+      (W < 460 ? [700, 541, 400, 252, 0] : [700, 541, 400, 252, 66, 0]).forEach(t => {
+        const xx = x(t);
+        g += L('grid', xx, t1, xx, t1 + h1) + L('grid', xx, t2, xx, t2 + h2) + T('tk', xx, t2 + h2 + 16, t === 0 ? '2026' : t + ' Ma', t === 0 ? 'end' : 'middle');
+      });
+      g += L('ax', Lm, t1 + h1, W - R, t1 + h1) + L('ax', Lm, t2 + h2, W - R, t2 + h2);
+      g += '<path class="digline" d="' + P.map((r, i) => (i ? 'L' : 'M') + f1(x(r.t)) + ' ' + f1(y1(r.o2))).join(' ') + '"/>';
+      const Pn = P.filter(r => r.nmax > 0);
+      g += '<path class="neuline" d="' + Pn.map((r, i) => (i ? 'L' : 'M') + f1(x(r.t)) + ' ' + f1(y2(r.nmax))).join(' ') + '"/>';
+      Pn.forEach(r => { g += '<circle class="nerve" cx="' + f1(x(r.t)) + '" cy="' + f1(y2(r.nmax)) + '" r="3.4"><title>' + esc(r.t + ' Ma (' + r.animal + '): ' + X.sci(r.nmax) + ' neurons at ' + sig(r.o2, 3) + '% O₂') + '</title></circle>'; });
+      g += T('s', x(518) + 6, y1(1.76) - 8, '518 Ma: 1.76% O₂ (gill perfusion)');
+      return { h: t2 + h2 + 24, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Time (Ma)</th><th scope="col">Period</th><th scope="col">Reconstructed O₂ (%)</th><th scope="col">Mean temp (°C)</th><th scope="col">Frontier brain</th><th scope="col">Max neurons</th></tr></thead><tbody>' +
+      P.filter((_, i) => i % 3 === 0 || _ === P[P.length - 1]).map(r => '<tr><td class="n">' + r.t + '</td><td>' + esc(r.period) + '</td><td class="n">' + sig(r.o2, 3) + '%</td><td class="n">' + sig(r.temp, 3) + '</td><td>' + esc(r.animal) + '</td><td class="n">' + (r.nmax ? X.sci(r.nmax) : '0') + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Cambrian predators built 500,000-neuron brains at just 1.76% atmospheric O₂ via gill perfusion before Silurian–Devonian oxygenation and Cenozoic cooling unlocked 257-billion-neuron brains.',
+      sub: 'Top: primary geochemical O₂ curve (Krause et al. 2022 NEOCARBSULF + ice cores). Bottom: maximum single-brain neuron count across the last 700 million years.',
+      aria: 'Two-panel history of atmospheric oxygen and largest animal brain across 700 million years.',
+      draw,
+      notes: [],
+      src: 'paleoclimate_by_moment.csv and largest_brain_by_moment.csv (68 moments).',
+      table
+    };
+  }
+
+  function p8Cooling() {
+    const P = (D.paleoBrain || []).filter(r => r.t <= 100 && r.t >= 0.05 && r.nmax > 0);
+    const draw = W => {
+      const Lm = 52, R = 18, top = 20, h = 215, PW = W - Lm - R;
+      const x = temp => Lm + (temp - 8) / (34 - 8) * PW;
+      const y = n => top + (11.6 - lg(n)) / (11.6 - 8.0) * h;
+      let g = '';
+      [8, 9, 10, 11].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p), 'end');
+      });
+      [10, 15, 20, 25, 30].forEach(tp => {
+        const xx = x(tp);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, tp + ' °C', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      g += '<path class="neuline" d="M' + f1(x(9)) + ' ' + f1(y(Math.pow(10, 12.8925 - 0.1335 * 9))) + ' L' + f1(x(33)) + ' ' + f1(y(Math.pow(10, 12.8925 - 0.1335 * 33))) + '"/>';
+      P.forEach(r => {
+        g += '<circle class="nerve" cx="' + f1(x(r.temp)) + '" cy="' + f1(y(r.nmax)) + '" r="5.2"><title>' + esc(r.t + ' Ma: ' + sig(r.temp, 3) + ' °C, ' + X.sci(r.nmax) + ' neurons (' + r.animal + ')') + '</title></circle>';
+      });
+      g += T('t', x(32), y(Math.pow(10, 12.8925 - 0.1335 * 32)) - 12, '50 Ma hothouse (32.3 °C)', 'end');
+      g += T('t', W - R - 4, top + 14, W < 440 ? 'Cooling unlock (R² = 0.81)' : 'Cenozoic cooling unlock (headroom R² = 0.81)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Time (Ma)</th><th scope="col">Mean surface temp (°C)</th><th scope="col">Headroom below 41 °C</th><th scope="col">Frontier brain</th><th scope="col">Max neurons</th></tr></thead><tbody>' +
+      P.map(r => '<tr><td class="n">' + r.t + '</td><td class="n">' + sig(r.temp, 3) + ' °C</td><td class="n">' + sig(41 - r.temp, 3) + ' °C</td><td>' + esc(r.animal) + '</td><td class="n">' + X.sci(r.nmax) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'As Earth cooled from the 32.3 °C Early Eocene hothouse to the Late Cenozoic icehouse, frontier mammal brains jumped 333-fold (thermal headroom R² = 0.81; first-difference p = 0.028).',
+      sub: 'Global mean surface temperature (°C) versus maximum brain neuron count across 100 to 0.05 million years ago.',
+      aria: 'Scatter plot showing inverse relationship between global surface temperature and maximum brain neurons from 100 to 0.05 Ma.',
+      draw,
+      notes: [],
+      src: 'paleoclimate_by_moment.csv and largest_brain_by_moment.csv.',
+      table
+    };
+  }
+
+  function p8Extinctions() {
+    const items = [
+      ['End-Ordovician (445 Ma)', 90.0, 0.0, '86% sea species'],
+      ['Late Devonian (375 Ma)', 70.0, 0.0, '75% sea species'],
+      ['End-Permian Great Dying (251.9 Ma)', 94.0, 0.0, '81% sea species'],
+      ['End-Triassic (201 Ma)', 66.7, 0.0, '80% sea species'],
+      ['End-Cretaceous asteroid (66 Ma)', 92.5, 70.0, '76% sea species (followed by 857× mammal rebound)']
+    ];
+    const draw = W => {
+      const narrow = W < 480, VR = narrow ? 120 : 190, PW = W - VR; let g = '', y = 10;
+      items.forEach(([name, abundDrop, maxDrop, note]) => {
+        g += T('t', 0, y + 14, name) + T('s', 0, y + 30, note);
+        const w1 = abundDrop / 100 * PW, w2 = Math.max(maxDrop / 100 * PW, 2);
+        const lbl1 = narrow ? '−' + abundDrop + '% signals' : '−' + abundDrop + '% global nerve signals';
+        const lbl2 = maxDrop === 0
+          ? (narrow ? '0% peak loss' : '0% loss in peak brain (1.00×)')
+          : (narrow ? '−' + maxDrop + '% peak (0.30×)' : '−' + maxDrop + '% peak brain (0.30×)');
+        g += '<rect class="hl" x="0" y="' + (y + 38) + '" width="' + f1(w1) + '" height="13" rx="2"/>' + T('s', w1 + 8, y + 49, lbl1);
+        g += '<rect class="nerve" x="0" y="' + (y + 55) + '" width="' + f1(w2) + '" height="13" rx="2"/>' + T('s', w2 + 8, y + 66, lbl2);
+        y += 82;
+      });
+      return { h: y - 4, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Mass extinction</th><th scope="col">Global nerve firing lost</th><th scope="col">Peak single-brain neurons lost</th><th scope="col">Species lost</th></tr></thead><tbody>' +
+      items.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="n">−' + r[1] + '%</td><td class="n">' + (r[2] === 0 ? '0% (1.00× kept)' : '−' + r[2] + '% (0.30× kept)') + '</td><td>' + esc(r[3]) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Every mass extinction wiped out 67% to 94% of global nerve firing while leaving Earth’s top brain blueprint intact in four of five crises.',
+      sub: 'Red bar: percentage drop in total planetary synaptic signalling. Pink bar: percentage drop in the neuron count of the largest individual brain alive.',
+      aria: 'Comparison of global neural abundance loss versus peak single-brain loss across all five Phanerozoic mass extinctions.',
+      draw,
+      notes: [],
+      src: 'planetary_intelligence_timeseries.csv, crises.csv and largest_brain_by_moment.csv.',
+      table
+    };
+  }
+
+  /* ---------- paper 9: universal constructor thermodynamics ---------- */
+  const isBioConstructor = r => /^[12]\./.test(r.cat) || /Domestication|Synthesized Living Cell/i.test(r.name);
+
+  function p9EigenLaw() {
+    const M = (D.making || []).filter(r => r.bits > 0 && r.err > 0);
+    const draw = W => {
+      const Lm = 54, R = 18, top = 20, h = 225, PW = W - Lm - R;
+      const x = b => Lm + (lg(b) - 2) / (14.5 - 2) * PW;
+      const y = e => top + ((-1) - lg(e)) / ((-1) - (-13.5)) * h;
+      let g = '';
+      [-2, -5, -8, -11, -13].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p), 'end');
+      });
+      [2, 5, 8, 11, 14].forEach(p => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, '10' + X.sup(p) + ' b', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      g += '<path class="neuline" d="M' + f1(x(200)) + ' ' + f1(y(Math.pow(10, -1.3204 - 0.9750 * lg(200)))) + ' L' + f1(x(1e10)) + ' ' + f1(y(Math.pow(10, -1.3204 - 0.9750 * 10))) + '"/>';
+      g += '<path class="digline" d="M' + f1(x(5e4)) + ' ' + f1(y(Math.pow(10, 3.4843 - 1.2007 * lg(5e4)))) + ' L' + f1(x(1e14)) + ' ' + f1(y(Math.pow(10, 3.4843 - 1.2007 * 14))) + '"/>';
+      M.forEach(r => {
+        const isBio = isBioConstructor(r);
+        g += '<circle class="' + (isBio ? 'nerve' : 'sil') + '" cx="' + f1(x(r.bits)) + '" cy="' + f1(y(r.err)) + '" r="4.8"><title>' + esc(r.name + ': ' + X.sci(r.bits) + ' bits, error ' + X.sci(r.err) + '/bit') + '</title></circle>';
+      });
+      g += T('s', x(2e9), y(1e-11) + 14, 'Biological Eigen corridor (slope −0.98)', 'middle');
+      g += T('t', W - R - 4, y(2e-13) - 10, 'Print-to-EUV yield law (slope −1.20, R² = 0.96)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Constructor milestone</th><th scope="col">Blueprint (bits)</th><th scope="col">Error per bit</th><th scope="col">Expected errors (B·ε)</th></tr></thead><tbody>' +
+      M.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.bits) + '</td><td class="n">' + X.sci(r.err) + '</td><td class="n">' + sig(r.bits * r.err, 3) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Across four billion years of cells, printing presses and chip fabs, copying error per bit drops inversely with blueprint length — steepening past −1.2 in wafer lithography.',
+      sub: 'Blueprint complexity (bits) versus per-bit copying error across all 24 constructor milestones (pink: biological and synthetic cells; blue: craft, print, mechanical and optical/EUV fabs).',
+      aria: 'Log-log plot of copying error per bit versus blueprint bits across 24 biological and technological constructors.',
+      draw,
+      notes: [],
+      src: 'replication_manufacturing_evolution.csv (24 milestones).',
+      table
+    };
+  }
+
+  function p9EnergySpeed() {
+    const M = (D.making || []).filter(r => r.bits > 0 && r.cyc > 0 && r.j > 0);
+    const draw = W => {
+      const Lm = 54, R = 18, top = 20, h = 225, PW = W - Lm - R;
+      const x = jpb => Lm + (lg(jpb) - (-19)) / (3 - (-19)) * PW;
+      const y = bps => top + (13 - lg(bps)) / (13 - (-2)) * h;
+      let g = '';
+      [-1, 3, 7, 11].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + '/s', 'end');
+      });
+      [-18, -12, -6, 0].forEach(p => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, '10' + X.sup(p) + ' J/b', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      M.forEach(r => {
+        const jpb = r.j / r.bits, bps = r.bits / r.cyc;
+        const isBio = isBioConstructor(r);
+        g += '<circle class="' + (isBio ? 'nerve' : 'sil') + '" cx="' + f1(x(jpb)) + '" cy="' + f1(y(bps)) + '" r="5"><title>' + esc(r.name + ': ' + X.sci(bps) + ' bits/s at ' + X.sci(jpb) + ' J/bit') + '</title></circle>';
+      });
+      g += T('t', x(3.33e-18) + 8, y(5e3) - 8, 'Bacteria: 3.3×10⁻¹⁸ J/bit (100% self-closed)');
+      g += T('t', W - R - 4, y(2.5e11) - 10, '13.5-nm EUV: 5×10⁷× faster, 6×10¹²× J/bit (0% closed)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Constructor</th><th scope="col">Speed (bits/s)</th><th scope="col">Energy per bit (J/bit)</th><th scope="col">Self-closure</th></tr></thead><tbody>' +
+      M.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.bits / r.cyc) + '</td><td class="n">' + X.sci(r.j / r.bits) + '</td><td>' + esc(r.auto) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'An ASML 13.5-nm EUV scanner prints 50 million times faster than a dividing bacterium, but spends 6 trillion times more energy per bit and builds 0% of its own parts.',
+      sub: 'Energy per copied bit (horizontal) versus replication bitrate (vertical) across all 24 constructors.',
+      aria: 'Scatter of replication bitrate versus energy per bit contrasting bacteria at 3.33×10⁻¹⁸ J/bit against EUV fabs at 2.0×10⁻⁵ J/bit.',
+      draw,
+      notes: [],
+      src: 'replication_manufacturing_evolution.csv.',
+      table
+    };
+  }
+
+  function p9Automata() {
+    const A = D.automata || [];
+    const pick = re => A.find(r => re.test(r.name + ' ' + r.sys));
+    const list = [
+      ['Adleman combinatorial DNA pool', pick(/Adleman/i), 'nerve'],
+      ['Tandem riboswitch mRNA Boolean gate', pick(/Riboswitch/i), 'nerve'],
+      ['E. coli DNA Polymerase III kinetic proofreading', pick(/Polymerase III/i), 'nerve'],
+      ['Woods 355-tile Rule-110 DNA nanotubes', pick(/355-Tile/i), 'nerve'],
+      ['70S Ribosome protein tape constructor', pick(/70S Ribosome/i), 'nerve'],
+      ['Lv 24-gate DNA programmable gate array (DPGA)', pick(/Programmable Gate/i), 'nerve'],
+      ['Jawed-vertebrate somatic V(D)J immune search', pick(/V\(D\)J/i), 'nerve'],
+      ['Wolfram–Cook universal Rule 110 on silicon', pick(/Rule 110/i), 'sil'],
+      ['Von Neumann 29-state constructor automaton (silicon)', pick(/29-State/i), 'sil'],
+      ['Ocellated lizard living 2D skin-scale automaton', pick(/Skin-Scale/i), 'cold']
+    ].filter(x => x[1] && x[1].land > 0);
+    const rows = list.map(([lbl, r, cls]) => ({ name: lbl, v: r.land, cls, val: X.sci(r.land) + '× Landauer', raw: r }));
+    const table = '<thead><tr><th scope="col">Molecular or cellular automaton</th><th scope="col">Energy per op (J)</th><th scope="col">Multiple of 300 K Landauer</th><th scope="col">Aggregate ops/s</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.raw.j) + '</td><td class="n">' + X.sci(r.v) + '×</td><td class="n">' + X.sci(r.raw.ops) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Natural polymerases, ribosomes and lab-built DNA tile circuits compute within 10 to 140 times the 300 K Landauer limit — six orders leaner than silicon cellular automata.',
+      sub: 'Multiples of the 300 K Landauer bit-erasure floor (2.87×10⁻²¹ J) across molecular enzymes, DNA circuits, silicon cellular automata and living tissue lattices.',
+      aria: 'Landauer multiples from 10.4× in Adleman DNA and 19.9× in DNA Pol III up to 6.97×10⁷× in silicon Rule 110 and 3.48×10¹¹× in lizard skin scales.',
+      draw: W => dotRows(W, { lo: 1, hi: 12, rows, step: 2, stepNarrow: 3, tick: p => '10' + X.sup(p) + '×' }),
+      notes: [],
+      src: 'molecular_and_automata_computing.csv (22 benchmarks).',
+      table
+    };
+  }
+
+  /* ---------- paper 10: off-world computing horizon ---------- */
+  function p10Zones() {
+    const Z = (D.offworldZones || []).filter(r => !/^TOTAL/i.test(r.zone));
+    const rows = [
+      { name: 'Interstellar space (Voyager 1 & 2 beyond 140 AU; 2 probes)', v: Z[5] ? Z[5].ops : 2.4e4, cls: 'nerve' },
+      { name: 'Outer planets & Kuiper Belt (4 active probes)', v: Z[4] ? Z[4].ops : 1.2e9, cls: 'nerve' },
+      { name: 'Inner Solar System & asteroid belt cruise (8 probes)', v: Z[2] ? Z[2].ops : 2.5e9, cls: 'nerve' },
+      { name: 'Mars surface rovers & relay orbiters (9 craft)', v: Z[3] ? Z[3].ops : 3.5e9, cls: 'nerve' },
+      { name: 'Cislunar space & Sun–Earth L1/L2 (18 craft)', v: Z[1] ? Z[1].ops : 4.0e9, cls: 'nerve' },
+      { name: 'ALL 41 deep-space probes combined (Zones 2–6)', v: 1.1200024e10, cls: 'cold' },
+      { gap: [1.1200024e10, 3.80e13], label: '3,393× less than one 5 W Apple M4 Neural Engine peak' },
+      { name: 'One terrestrial smartphone NPU peak (Apple M4, 5 W)', v: 3.80e13, hollow: true },
+      { name: 'Earth orbit inside magnetosphere (17,500 satellites = 99.99941%)', v: Z[0] ? Z[0].ops : 1.9e15, cls: 'sil' }
+    ];
+    rows.forEach(r => { if (!r.gap) r.val = X.sci(r.v) + ' ops/s'; });
+    const fmtShare = s => s >= 99.999 && s < 100 ? s.toFixed(5) + '%' : s === 100 ? '100%' : sig(s, 3) + '%';
+    const table = '<thead><tr><th scope="col">Heliocentric zone</th><th scope="col">Active craft</th><th scope="col">Executed ops/s</th><th scope="col">Electrical power (W)</th><th scope="col">Off-world share</th></tr></thead><tbody>' +
+      (D.offworldZones || []).map(z => '<tr><td>' + esc(z.zone) + '</td><td class="n">' + z.craft.toLocaleString('en-US') + '</td><td class="n">' + X.sci(z.ops) + '</td><td class="n">' + X.sci(z.w) + '</td><td class="n">' + fmtShare(z.share) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Earth orbit holds 99.99941% of off-world computing — while all 41 deep-space probes combined run 3,393 times slower than one smartphone neural engine at peak.',
+      sub: 'Executed operations per second across all six 2026 heliocentric zones versus a single 5 W Apple M4 Neural Engine rail.',
+      aria: 'Executed operations per second from Voyager 1 & 2 (2.4×10⁴) and all 41 deep-space probes (1.12×10¹⁰) to one Apple M4 NPU (3.8×10¹³) and Earth orbit (1.9×10¹⁵).',
+      draw: W => dotRows(W, { lo: 4, hi: 16, rows, step: 2, stepNarrow: 3 }),
+      notes: ['All 17,541 active spacecraft together execute 1.90×10¹⁵ ops/s on 42.1 MW — equal to 1.01×10⁻⁷ of Earth’s 1.89×10²² ops/s chip fleet (~3.2 executed datacentre GPUs).'],
+      src: 'offworld_inventory_2026.csv and cleaned_hardware_benchmarks.csv.',
+      table
+    };
+  }
+
+  function p10LightTime() {
+    const M = (D.offworldMissions || []).filter(r => !/Total Active/i.test(r.name));
+    const draw = W => {
+      const Lm = 52, R = 18, top = 20, h = 215, PW = W - Lm - R;
+      const x = yr => Lm + (yr - 1956) / (2028 - 1956) * PW;
+      const y = ops => top + (11 - lg(ops)) / (11 - 1.5) * h;
+      let g = '';
+      [2, 5, 8, 10].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + '/s', 'end');
+      });
+      [1960, 1980, 2000, 2020].forEach(yr => {
+        const xx = x(yr);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, String(yr), 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      g += '<path class="digline" d="M' + f1(x(1958)) + ' ' + f1(y(Math.pow(10, -190.50 + 0.0987 * 1958))) + ' L' + f1(x(2022)) + ' ' + f1(y(Math.pow(10, -190.50 + 0.0987 * 2022))) + '"/>';
+      M.forEach(r => {
+        const isDeep = r.km > 5e5;
+        g += '<circle class="' + (isDeep ? 'nerve' : 'sil') + '" cx="' + f1(x(r.yr)) + '" cy="' + f1(y(r.ops)) + '" r="5"><title>' + esc(r.yr + ' ' + r.name + ': ' + X.sci(r.ops) + ' ops/s, RTT ' + sig(2 * r.lt, 3) + ' s') + '</title></circle>';
+      });
+      g += T('t', x(2016), y(3e9) - 10, '3.05-yr doubling (R² = 0.91)', 'end');
+      g += T('s', x(2026) - 6, y(1.2e4) - 10, 'Voyager 1 at 1 light-day', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Year</th><th scope="col">Spacecraft</th><th scope="col">Round-trip light time</th><th scope="col">Compute (ops/s)</th><th scope="col">Bus ops/J</th></tr></thead><tbody>' +
+      M.map(r => '<tr><td class="n">' + r.yr + '</td><td>' + esc(r.name) + '</td><td class="n">' + sig(2 * r.lt, 3) + ' s</td><td class="n">' + X.sci(r.ops) + '</td><td class="n">' + X.sci(r.ops / r.w) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Launch-era spacecraft computing doubled every 3.05 years from Explorer 1 to DART, yet cosmic-ray hardening imposes a 122,000× to 659,000× energy-efficiency tax relative to terrestrial NPUs.',
+      sub: 'Onboard operations per second by milestone year (blue: Earth-orbit/lunar; pink: deep-space probes; Voyager 1 plotted at 1977 launch and 2026 one-light-day milestone).',
+      aria: 'Timeline of spacecraft compute from 100 ops/s on Explorer 1 in 1958 to 1.5×10⁹ ops/s on Perseverance, with 3.05-year doubling trend.',
+      draw,
+      notes: [],
+      src: 'offworld_computing_evolution.csv (18 milestones).',
+      table
+    };
+  }
+
+  function p10Compression() {
+    const baseM = (D.offworldMissions || []).filter(r => !/Total Active/i.test(r.name) && r.km > 0 && r.dl > 0 && r.ops > 0);
+    const M = baseM.concat([{ name: 'LEO laser-mesh constellation (17,500 Earth-orbiting craft)', km: 550, dl: 2.5e14, ops: 1.9e15 }]);
+    const draw = W => {
+      const Lm = 54, R = 18, top = 20, h = 215, PW = W - Lm - R;
+      const x = km => Lm + (lg(km) - 2) / (10.6 - 2) * PW;
+      const y = dl => top + (15 - lg(dl)) / (15 - 0.5) * h;
+      let g = '';
+      [1, 5, 9, 13].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + ' b/s', 'end');
+      });
+      [[3, '1,000 km'], [6, '1M km'], [8, '100M km'], [10, '10B km']].forEach(([p, lbl]) => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      M.forEach(r => {
+        const comp = r.ops / r.dl;
+        const hiComp = comp >= 500;
+        g += '<circle class="' + (hiComp ? 'nerve' : 'sil') + '" cx="' + f1(x(r.km)) + '" cy="' + f1(y(r.dl)) + '" r="' + (hiComp ? 5.6 : 4.6) + '"><title>' + esc(r.name + ': ' + X.sci(r.dl) + ' bps, ' + sig(comp, 3) + ' ops/bit edge compression') + '</title></circle>';
+      });
+      g += T('s', x(550) + 8, y(2.5e14) + 12, 'LEO laser mesh (250 Tbps)');
+      g += T('t', x(3.1e7), y(2.67e8) - 10, 'Psyche DSOC laser (267 Mbps)', 'middle');
+      g += T('t', W - R - 4, y(160) - 10, 'Voyager 1: 160 bps · New Horizons: 15,000 ops/bit', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Mission</th><th scope="col">Distance (km)</th><th scope="col">Downlink (bits/s)</th><th scope="col">Edge compression (ops per bit)</th></tr></thead><tbody>' +
+      M.map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + X.sci(r.km) + '</td><td class="n">' + X.sci(r.dl) + '</td><td class="n">' + sig(r.ops / r.dl, 4) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'As radio bandwidth collapses 1.56 trillion times across the Solar System, deep-space probes compress up to 15,000 onboard operations into every transmitted bit.',
+      sub: 'Distance from Earth versus downlink bitrate across all 18 off-world milestones. Pink dots highlight extreme edge-compression missions (Perseverance 750, Galileo 1,250, Pathfinder 2,750, New Horizons 15,000 ops/bit).',
+      aria: 'Log-log plot showing 12-order fall in spacecraft downlink bandwidth with distance from Earth.',
+      draw,
+      notes: [],
+      src: 'offworld_computing_evolution.csv.',
+      table
+    };
+  }
+
   const FIGS = {
     1: [p1Ladder, p1Metre, p1SpaceTime],
     2: [p2Parts, p2Density, p2Grades],
     3: [p3Waiting, p3Energy, p3LogOdds],
     4: [p4Mirror, p4Library, p4Density],
-    5: [p5Ladder, p5Superorganisms, p5Whisper]
+    5: [p5Ladder, p5Superorganisms, p5Whisper],
+    6: [p6Crossover, p6Childhood, p6TrainingGap],
+    7: [p7Compression, p7Funnel, p7SensorEnergy],
+    8: [p8ThreePhase, p8Cooling, p8Extinctions],
+    9: [p9EigenLaw, p9EnergySpeed, p9Automata],
+    10: [p10Zones, p10LightTime, p10Compression]
   };
   const INTRO = {
     1: 'Three live figures drawn directly from the 33-substrate hardware benchmark table across 14.8 orders of latency and 14.2 orders of energy efficiency.',
     2: 'Three live figures drawn directly from the 54-species central-nervous-system evolution table.',
     3: 'Three live figures drawn directly from the 17-benchmark deliberation speed-accuracy-energy ledger.',
     4: 'Three live figures drawn directly from the memory persistence ledger, hominin table and 68-moment census.',
-    5: 'Two empirical figures drawn directly from the 22-milestone collective organization ledger, plus the illustrative serial-relay model.'
+    5: 'Two empirical figures drawn directly from the 22-milestone collective organization ledger, plus the illustrative serial-relay model.',
+    6: 'Three live figures drawn directly from the 10D brain, genome and sexual-reproduction ledgers.',
+    7: 'Three live figures drawn directly from the 36-system 10D eye ledger and 30-milestone sensory-executive funnel.',
+    8: 'Three live figures drawn directly from the 68-moment paleoclimate, largest-brain and extinction crisis ledgers.',
+    9: 'Three live figures drawn directly from the 24-row constructor ledger and 22-row molecular and cellular-automaton table.',
+    10: 'Three live figures drawn directly from the 2026 six-zone spacecraft inventory and 18 historical off-world milestones.'
   };
   let built = [], ro = null;
 

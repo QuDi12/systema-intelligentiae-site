@@ -15,6 +15,89 @@
   let viewMode = (new URLSearchParams(location.search).get('view') === 'stairs') ? 'stairs' : 'card';
   let stairsAll = true;
   let stairsBuiltKey = '';
+  const KS = window.SI_KID_STORIES || { TRAILS: [], STOPS: {} };
+  let activeTrailId = new URLSearchParams(location.search).get('trail') || null;
+  if (activeTrailId && !KS.TRAILS.some(t => t.id === activeTrailId)) activeTrailId = null;
+  let storySpeaking = false;
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+  function activeTrailObj() {
+    if (!(X.isKids && X.isKids()) || !activeTrailId) return null;
+    return KS.TRAILS.find(t => t.id === activeTrailId) || null;
+  }
+
+  function stopStorySpeech() {
+    storySpeaking = false;
+    if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } }
+    const btn = document.querySelector('[data-speak-stop]');
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      const lbl = btn.querySelector('.ks-speak-lbl');
+      if (lbl) lbl.textContent = 'Read story to me';
+    }
+    document.querySelectorAll('.kid-story-paras p.speaking').forEach(p => p.classList.remove('speaking'));
+  }
+  window.addEventListener('pagehide', stopStorySpeech);
+
+  function renderKidTrails() {
+    const sec = $('kidTrailsSec');
+    if (!sec || !KS.TRAILS.length) return;
+    sec.innerHTML =
+      '<div class="kid-trails-head">' +
+        '<div><span class="sub">6 themed adventures · Real science photos</span><h2 id="kidTrailsH">Pick a Story Trail</h2></div>' +
+        (activeTrailId ? '<button type="button" class="btn sm ghost" data-clear-trail="1">Show all 68 stops</button>' : '') +
+      '</div>' +
+      '<div class="kid-trails-grid">' +
+        KS.TRAILS.map(t => {
+          const on = activeTrailId === t.id;
+          return '<button type="button" class="kid-trail-card" data-pick-trail="' + esc(t.id) + '" aria-pressed="' + on + '" style="--tc:' + t.color + '">' +
+            '<span class="kt-art"><img src="' + esc(t.photo) + '" alt="" width="160" height="120" loading="lazy"></span>' +
+            '<span class="kt-body">' +
+              '<span class="kt-meta">' + t.stops.length + ' chapters' + (on ? ' · Playing now' : '') + '</span>' +
+              '<b>' + esc(t.title) + '</b>' +
+              '<span class="kt-blurb">' + esc(t.blurb) + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
+  }
+  renderKidTrails();
+  if ($('kidTrailsSec')) {
+    $('kidTrailsSec').addEventListener('click', ev => {
+      if (ev.target.closest('[data-clear-trail]')) {
+        activeTrailId = null;
+        renderKidTrails();
+        select(cur, true, true);
+        return;
+      }
+      const btn = ev.target.closest('[data-pick-trail]');
+      if (!btn) return;
+      const tid = btn.dataset.pickTrail;
+      if (activeTrailId === tid) {
+        activeTrailId = null;
+        renderKidTrails();
+        select(cur, true, true);
+        return;
+      }
+      activeTrailId = tid;
+      tourOnly = false;
+      if ($('tourOnly')) $('tourOnly').checked = false;
+      if (viewMode === 'stairs') setViewMode('card', false);
+      const tr = KS.TRAILS.find(t => t.id === tid);
+      renderKidTrails();
+      if (tr && tr.stops.length) {
+        const curEp = X.E[cur].id;
+        const targetEp = tr.stops.indexOf(curEp) >= 0 ? curEp : tr.stops[0];
+        const targetIdx = X.IDX[targetEp] != null ? X.IDX[targetEp] : 0;
+        select(targetIdx, true, true);
+        const cardEl = $('card');
+        if (cardEl) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          cardEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
 
   document.querySelectorAll('.n-stops').forEach(el => { el.textContent = X.STOPS.length; });
 
@@ -368,7 +451,91 @@
       '</div></div></details>';
   }
 
+  /* Kid-friendly size & landmark explainers for Kids 5–10 mode */
+  const KID_STOPS = {
+    EP01a: ['Warm sea rocks act like tiny batteries!', 'Hot water bubbled up through small holes in sea rocks—starting the very first life on Earth!'],
+    EP01b: ['Every living thing’s great-grandparent!', 'Inside this tiny cell sat a four-letter DNA recipe book—the same code inside YOUR cells today!'],
+    EP02a: ['A four-second food memory!', 'With no eyes and no brain, this tiny germ tastes the water and swims toward sweeter food!'],
+    EP02b: ['Tiny cells tell day from night!', 'Long before clocks, green germs built tiny inner timers so they wake up ready for sunrise.'],
+    EP03b: ['Breathing oxygen gives cells super-energy!', 'Cells learned to use oxygen, getting 16 times more energy from the exact same snack of food!'],
+    EP04a: ['One cell adopts a helper battery!', 'A big cell swallowed a smaller cell and kept it as a friendly power pack—making plants and animals possible!'],
+    EP05a: ['Life mixes family recipe cards!', 'Red seaweed started mixing half the DNA from two parents so babies get fresh combinations.'],
+    EP07b: ['The first tiny worm with nerves!', 'No bigger than a grain of rice, this worm used fast nerve wires to steer through ocean mud toward snacks.'],
+    EP08b: ['Big eyes start a giant game of tag!', 'Once sea hunters grew sharp eyes with thousands of tiny lenses, animals grew shells, fins, and faster brains!'],
+    EP09b: ['Early fish learn from happy surprises!', 'A brain signal fired whenever something went well—the same "Yay!" feeling that helps you learn a game!'],
+    EP11a: ['Wrapped nerves zoom 50 times faster!', 'Fish wrapped their nerve wires like a phone cord so body messages race super fast!'],
+    EP12b: ['Peeking out of water into clear air!', 'Lifting eyes above the water let animals see far across land and plan their next step.'],
+    EP14a: ['Tough burrowers survive Earth’s worst day!', 'Giant volcanoes wiped out most sea life, but pig-sized diggers hid in burrows and survived!'],
+    EP15b: ['Warm furry night-explorers!', 'While dinosaurs ruled the day, mouse-sized furry animals sniffed through dark forests and dreamed in their sleep.'],
+    EP17m: ['Flowers hire bees with sweet snacks!', 'Bright petals and sweet nectar turned flying bees into helpful flower-to-flower messengers.'],
+    EP17b: ['Giant T. rex and million-ant teams!', 'School-bus-sized T. rex hunted above, while tiny ants teamed up by the million underground!'],
+    EP18a: ['A giant space rock changes everything!', 'A mountain-sized rock hit Earth and blocked the Sun. Dinosaurs vanished, and small birds and furry mammals survived!'],
+    EP19b: ['Whales see with sound clicks!', 'Whales and dolphins bounce sound clicks through dark water to spot food, while tiny songbirds pack super-busy brains.'],
+    EP20a: ['Apes guess what friends are thinking!', 'Big front brains helped apes notice what a friend can see—great for sharing and teamwork!'],
+    EP21a: ['A sharp stone saves a lesson!', 'A chipped stone tool shows the next kid how to make one—Earth’s first idea kept outside a body!'],
+    EP22c: ['Our own human family arrives!', 'Parents, kids, and grandparents teamed up around campfires to share food, tools, and stories.'],
+    EP23b: ['Spoken stories and cave paintings!', 'Words let people share plans and jokes, while charcoal cave drawings lasted thousands of years.'],
+    EP25a: ['Writing on baked mud tablets!', 'Pressing marks into soft clay and baking it hard made notebooks that last 5,000 years with zero batteries!'],
+    EP28a: ['Printing presses fill the world with books!', 'Metal letter stamps printed pages fast and cheap, so kids and grown-ups everywhere could read!'],
+    EP30a: ['A room-sized electronic computer!', 'ENIAC weighed as much as five elephants and solved math puzzles at lightning speed!'],
+    EP32b: ['Supercomputers and living cells together!', 'Giant buildings of chips learn from data—yet tiny germs are still 97 out of every 100 cells on Earth!']
+  };
+  function kidSizeText(scale) {
+    if (!scale) return '';
+    const s = scale.toLowerCase();
+    if (s.indexOf('planet') >= 0 || s.indexOf('continent') >= 0) return 'Across the whole Earth!';
+    if (s.indexOf('µm') >= 0) return 'Super tiny (' + scale + ') — dozens fit across one hair!';
+    if (s.indexOf('12 m') >= 0 || s.indexOf('15 m') >= 0) return 'Big as a school bus (' + scale + ')!';
+    if (s.indexOf('mm') >= 0 && s.indexOf('m') === s.indexOf('mm')) return 'Tiny (' + scale + ') — about the size of an ant!';
+    return scale;
+  }
+  function kidStoryCard(i, e, st, news, crisis) {
+    const ks = KS.STOPS[e.id];
+    const pb = X.KID_BOOK && X.KID_BOOK[e.id];
+    const pbLink = pb
+      ? '<a class="kid-pb-peek" href="picture-book.html#page-' + pb.page + '">' +
+        '<img src="' + esc(pb.art) + '" alt="" width="200" height="150">' +
+        '<span><b>Picture Book · Page ' + pb.page + ' of 14</b>' + esc(pb.title) + ' →</span></a>'
+      : '';
+    if (!ks) {
+      const hit = KID_STOPS[e.id];
+      return '<div class="kid-box y-only" style="--kc:' + (crisis ? 'var(--crisis)' : X.actOf(i).color) + ';margin-top:12px">' +
+        '<span class="sub">Kid’s clue</span><b class="kid-lead">' + esc(hit ? hit[0] : (st ? st.who : X.titleOf(i))) + '</b>' +
+        '<p>' + esc(hit ? hit[1] : 'Life keeps practicing and spreading across Earth!') + '</p>' + pbLink + '</div>';
+    }
+    const canSpeak = !!(synth && typeof SpeechSynthesisUtterance !== 'undefined');
+    const speakBtn = canSpeak
+      ? '<button type="button" class="btn sm ghost kid-speak-btn" data-speak-stop="' + esc(e.id) + '" aria-pressed="false">' +
+          '<svg viewBox="0 0 24 24" class="picon" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>' +
+          '<span class="ks-speak-lbl">Read story to me</span>' +
+        '</button>'
+      : '';
+    return '<div class="kid-story-card y-only" style="--kc:' + (crisis ? 'var(--crisis)' : X.actOf(i).color) + '">' +
+      '<div class="kid-story-top">' +
+        '<span class="sub">True science story · Stop ' + (i + 1) + ' of ' + X.N + '</span>' +
+        speakBtn +
+      '</div>' +
+      '<h3 class="kid-story-title">' + esc(ks.title) + '</h3>' +
+      '<div class="kid-story-paras">' + ks.story.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>' +
+      (ks.q && ks.a
+        ? '<details class="kid-mystery">' +
+            '<summary><span class="km-badge">Guess what?</span><span>' + esc(ks.q) + '</span></summary>' +
+            '<div class="kid-mystery-ans"><p>' + esc(ks.a) + '</p></div>' +
+          '</details>'
+        : '') +
+      pbLink +
+    '</div>';
+  }
+  function kidTempFeel(c) {
+    if (c <= 0) return 'Freezing ice-world!';
+    if (c < 12) return 'Chilly jacket weather';
+    if (c <= 20) return 'Comfy sweater weather';
+    if (c <= 27) return 'Warm T-shirt weather';
+    return 'Hot tropical greenhouse!';
+  }
+
   function renderCard() {
+    const kids = X.isKids && X.isKids();
     const i = cur, e = X.E[i], a = X.actOf(i), st = X.STOP[e.id], crisis = X.CRISIS[e.id];
     const pIdx = prevBaseIdx(i);
     const news = X.INV.filter(u => u.i > pIdx && u.i <= i).sort((p, q) => X.ORDER.indexOf(p.part) - X.ORDER.indexOf(q.part));
@@ -379,13 +546,41 @@
     const card = $('card');
     card.className = 'card' + (crisis ? ' is-crisis' : '');
     card.style.setProperty('--ac', a.color);
+    const ka = (X.KID_ACTS || {})[a.n];
 
-    const band = '<div class="card-band"><span class="eyebrow">Act ' + a.n + ' · ' + esc(a.name) + ' · ' + X.fmtTime(e.t) + '</span>' +
-      '<h2>' + esc(st ? st.who : X.titleOf(i)) + '</h2>' +
-      (st ? '<p class="formal k-only"><i>' + esc(st.taxon) + '</i> · ' + esc(st.scale) + '</p>' : '') +
+    const ks = KS.STOPS[e.id];
+    const tr = activeTrailObj();
+    const trPos = tr ? tr.stops.indexOf(e.id) : -1;
+    const trailBanner = tr
+      ? '<div class="kid-trail-bar y-only" style="--tc:' + tr.color + '">' +
+          '<div class="ktb-top">' +
+            '<span class="ktb-name"><i></i>Story Trail: <b>' + esc(tr.title) + '</b>' + (trPos >= 0 ? ' · Chapter ' + (trPos + 1) + ' of ' + tr.stops.length : '') + '</span>' +
+            '<div class="ktb-actions">' +
+              (trPos >= 0 && trPos < tr.stops.length - 1
+                ? '<button type="button" class="btn sm" data-jump="' + X.IDX[tr.stops[trPos + 1]] + '">Next chapter →</button>'
+                : '<button type="button" class="btn sm ghost" data-jump="' + X.IDX[tr.stops[0]] + '">Restart trail ↺</button>') +
+              '<button type="button" class="btn sm ghost" data-exit-trail="1">All 68 stops</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ktb-steps" role="group" aria-label="Chapters in this story trail">' +
+            tr.stops.map((epId, idx) => {
+              const sIdx = X.IDX[epId];
+              const sKs = KS.STOPS[epId];
+              const lbl = sKs ? sKs.who : (X.STOP[epId] ? X.STOP[epId].who : epId);
+              return '<button type="button" class="ktb-step" data-jump="' + sIdx + '"' + (epId === e.id ? ' aria-current="step"' : '') + ' title="Chapter ' + (idx + 1) + ': ' + esc(lbl) + '">' + (idx + 1) + '. ' + esc(lbl) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const heroWho = (kids && ks && ks.who) ? ks.who : (st ? st.who : X.titleOf(i));
+    const sciSub = (kids && st && ks && ks.who && ks.who !== st.who) ? ' · Science name: ' + esc(st.who) : '';
+    const band = trailBanner + '<div class="card-band"><span class="eyebrow">' + (kids ? 'Chapter ' + a.n + ' · ' + esc(ka ? ka.title : a.name) : 'Act ' + a.n + ' · ' + esc(a.name)) + ' · ' + X.fmtTime(e.t) + '</span>' +
+      '<h2>' + esc(heroWho) + '</h2>' +
+      (st ? '<p class="formal k-only">' + (kids ? '<b>Size:</b> ' + esc(kidSizeText(st.scale)) + sciSub : '<i>' + esc(st.taxon) + '</i> · ' + esc(st.scale)) + '</p>' : '') +
       '<p class="formal x-only mono" style="font-size:13px">' + e.id + ' · ' + esc(e.name) + ' · ' + esc(e.period) + '</p>' +
-      '<div class="chips"><span class="chip" title="' + esc(epi.about) + '">' + meter + 'How sure: ' + esc(epi.label) + '</span>' +
-      (st && st.tour ? '<span class="chip">Key milestone</span>' : '') +
+      '<div class="chips"><span class="chip" title="' + esc(epi.about) + '">' + meter + (kids ? 'Clues: ' : 'How sure: ') + esc(epi.label) + '</span>' +
+      (st && st.tour ? '<span class="chip">' + (kids ? 'Star stop' : 'Key milestone') + '</span>' : '') +
       (crisis ? '<span class="chip crisis">Crisis: ' + esc(crisis) + '</span>' : '') +
       '<button type="button" class="btn sm ghost share" data-share="' + e.id + '">Copy link</button></div></div>';
 
@@ -398,30 +593,34 @@
         '<span class="sub">' + (near.next ? 'Next stop' : 'Last stop') + ' · ' + X.fmtShort(X.E[nx.i].t) + '</span><span class="who">' + esc(nx.who) + '</span>' +
         X.plateCredit(nx.epoch) + around + '</figcaption></figure>';
 
-    const newLabel = tourOnly && pIdx < i - 1 ? 'Upgraded since the last milestone' : 'New right now';
-    const lead = '<div class="lead">' + plate + '<div class="lead-story"><p class="hook">' + esc(X.hookOf(i)) + '</p>' +
+    const newLabel = kids
+      ? (tourOnly && pIdx < i - 1 ? 'New superpowers since the last Star Stop' : 'Brand-new right now!')
+      : (tourOnly && pIdx < i - 1 ? 'Upgraded since the last milestone' : 'New right now');
+    const hookTxt = (kids && ks && ks.hook) ? ks.hook : X.hookOf(i);
+    const lead = '<div class="lead">' + plate + '<div class="lead-story"><p class="hook">' + esc(hookTxt) + '</p>' +
+      kidStoryCard(i, e, st, news, crisis) +
       (news.length ? '<div class="new-now"><span class="sub">' + newLabel + '</span><div class="new-list">' + news.map(u => '<a class="part-chip" href="tree.html#' + u.id + '" style="--pc:' + X.PK[u.part].color + '">' + X.icon(u.part) + esc(u.label) + '</a>').join('') + '</div></div>' : '') +
       '</div></div>';
 
-    const board = '<div class="board-col"><span class="sub">The best parts on Earth right now</span><div class="board">' +
+    const board = '<div class="board-col"><span class="sub">' + (kids ? 'Earth’s 10 superpowers at this moment (tap one!)' : 'The best parts on Earth right now') + '</span><div class="board">' +
       X.ORDER.map(k => {
-        const p = X.PK[k], s = X.stateAt(k, i), isNew = s && s.i > pIdx && s.i <= i;
+        const p = X.PK[k], kp = (X.KID_PARTS || {})[k], s = X.stateAt(k, i), isNew = s && s.i > pIdx && s.i <= i;
         return '<button type="button" class="slot' + (s ? '' : ' off') + (isNew ? ' new' : '') + (selPart === k ? ' sel' : '') + '" data-part="' + k + '" aria-pressed="' + (selPart === k) + '" style="--pc:' + p.color + ';--po:' + p.on + '">' +
-          '<span class="sn">' + X.icon(k) + p.name + '</span><span class="sv">' + (s ? esc(s.label) : 'Not yet') + '</span>' + (isNew ? '<span class="pill">New</span>' : '') + '</button>';
+          '<span class="sn">' + X.icon(k) + esc(kids && kp ? kp.nick : p.name) + '</span><span class="sv">' + (s ? esc(s.label) : 'Not yet') + '</span>' + (isNew ? '<span class="pill">New</span>' : '') + '</button>';
       }).join('') + '</div><div class="pp" id="pp"></div></div>';
 
     const ranked = X.GAUGES.map((g, k) => ({ g, k, m: moved(g, i, pIdx) })).sort((p, q) => q.m - p.m || p.k - q.k);
     const top = ranked.slice(0, 3).sort((p, q) => p.k - q.k), rest = ranked.slice(3).sort((p, q) => p.k - q.k);
     const sg = e.gould, pct = Math.max(0, Math.min(100, sg / 18 * 100));
     const sinceTxt = tourOnly && pIdx < i - 1 ? 'biggest changes since the last milestone' : 'biggest changes since the last moment';
-    const planet = '<div class="planet"><span class="sub">Earth at this moment <span class="k-only" style="text-transform:none;letter-spacing:0;font-weight:400">· ' + sinceTxt + '</span></span>' +
+    const planet = '<div class="planet"><span class="sub">' + (kids ? 'Planet scoreboard right now' : 'Earth at this moment') + ' <span class="k-only" style="text-transform:none;letter-spacing:0;font-weight:400">· ' + sinceTxt + '</span></span>' +
       '<div class="gauges">' + top.map(x => gaugeRow(x.g, i, pIdx)).join('') + '</div>' +
       '<details class="more-g"' + (allGauges ? ' open' : '') + '><summary>Show all ' + X.GAUGES.length + ' numbers</summary><div class="gauges">' + rest.map(x => gaugeRow(x.g, i, pIdx)).join('') + '</div></details>' +
-      '<div class="tail"><span class="sub">The long tail</span><div class="tail-track"><span class="tail-dot" style="left:' + pct.toFixed(1) + '%"></span></div>' +
+      '<div class="tail no-kids"><span class="sub">The long tail</span><div class="tail-track"><span class="tail-dot" style="left:' + pct.toFixed(1) + '%"></span></div>' +
       '<div class="tail-scale"><span>typical cell</span><span>10¹⁸× more</span></div>' +
       '<p>Most cells are still simple microbes doing about 850 operations a second. The most capable single thing alive does ' + X.sci(e.cmax) + (sg > 0 ? ', about ' + X.sci(Math.pow(10, sg)) + ' times more.' : ', no more than a typical microbe today.') + '<span class="x-only"> σ_Gould = ' + sg.toFixed(2) + ' dex.</span></p></div>' +
-      '<dl class="world"><div><dt>Surface</dt><dd>' + X.numBtn('surface_temp_c', X.plain(e.temp) + ' °C', i) + '</dd></div><div><dt>Oxygen</dt><dd>' + X.numBtn('atm_o2_pct', X.sci(e.o2) + '%', i) + '</dd></div><div><dt>CO₂</dt><dd>' + X.numBtn('atm_co2_ppm', Math.round(e.co2).toLocaleString('en-US') + ' ppm', i) + '</dd></div>' +
-      '<div class="wide"><dt>The map</dt><dd>' + esc(e.cont) + '</dd></div></dl></div>';
+      '<dl class="world"><div><dt>' + (kids ? 'Weather' : 'Surface') + '</dt><dd>' + X.numBtn('surface_temp_c', X.plain(e.temp) + ' °C', i) + (kids ? ' <small class="muted">(' + esc(kidTempFeel(e.temp)) + ')</small>' : '') + '</dd></div><div><dt>Oxygen</dt><dd>' + X.numBtn('atm_o2_pct', X.sci(e.o2) + '%', i) + '</dd></div><div class="no-kids"><dt>CO₂</dt><dd>' + X.numBtn('atm_co2_ppm', Math.round(e.co2).toLocaleString('en-US') + ' ppm', i) + '</dd></div>' +
+      '<div class="wide"><dt>' + (kids ? 'Continents & seas' : 'The map') + '</dt><dd>' + esc(e.cont) + '</dd></div></dl></div>';
 
     const myths = X.MYTHS.filter(m => m.epochs.indexOf(e.id) >= 0);
     if (openMyth && !myths.some(m => m.id === openMyth)) openMyth = null;
@@ -430,8 +629,8 @@
       citations(e, i) + '<p class="evid-links"><a href="data.html#' + e.id + '">Inspect this row in the Data Lab →</a></p></div></details>';
 
     const story = '<div class="story">' +
-      renderSpotlights(e.id) +
-      X.perspForEpoch(e.id) +
+      '<div class="no-kids">' + renderSpotlights(e.id) + '</div>' +
+      '<div class="no-kids">' + X.perspForEpoch(e.id) + '</div>' +
       (myths.length ? '<div class="know"><span class="sub">Myth busters</span>' + myths.map(m => '<button type="button" class="myth-chip" data-myth="' + m.id + '" aria-expanded="' + (openMyth === m.id) + '">' + esc(m.title) + '</button>').join('') + '</div><div id="mythbox"></div>' : '') +
       renderCompare(i) +
       evid +
@@ -439,8 +638,8 @@
       '<pre class="formula">' + esc(e.formula.split('; ').join('\n')) + '</pre><div id="rawBox">' + rawTable(i) + '</div></div></div>';
 
     const finale = i === X.N - 1
-      ? '<section class="finale" aria-labelledby="finH"><h3 id="finH">You crossed 4.1 billion years across ' + (tourOnly ? X.TOUR.length + ' key milestones' : X.STOPS.length + ' stops') + '.</h3>' +
-        '<p>The same ten parts, then and now. Every box on the right rests on something older on the left.</p>' +
+      ? '<section class="finale" aria-labelledby="finH"><h3 id="finH">You crossed 4.1 billion years across ' + (tourOnly ? X.TOUR.length + (kids ? ' star stops' : ' key milestones') : X.STOPS.length + ' stops') + '!</h3>' +
+        '<p>' + (kids ? 'Look how far Earth’s 10 superpowers came—from a fizzy underwater rock to Moon rockets and learning computers!' : 'The same ten parts, then and now. Every box on the right rests on something older on the left.') + '</p>' +
         '<div class="then-now">' + miniBoard(0, 'Then · ' + X.fmtTime(X.E[0].t)) + miniBoard(i, 'Now · ' + X.fmtTime(e.t)) + '</div>' +
         '<div class="cta"><a class="btn" href="tree.html">Follow a guided path in the tree →</a><a class="btn ghost" href="index.html#today-pie">See today’s pie breakdown</a></div></section>'
       : '';
@@ -473,20 +672,28 @@
   }
 
   function renderPart() {
-    const k = selPart, p = X.PK[k], s = X.stateAt(k, cur);
+    const kids = X.isKids && X.isKids();
+    const k = selPart, p = X.PK[k], kp = (X.KID_PARTS || {})[k], s = X.stateAt(k, cur);
     const pp = $('pp');
     pp.style.setProperty('--pc', p.color);
     const invRefs = s && s.refs && s.refs.length
       ? '<details class="evid-disc sm-disc x-only"><summary>Sources for ' + esc(s.label) + ' (' + s.refs.length + ')</summary><ol class="refs">' + s.refs.map(n => '<li value="' + n + '">' + esc(X.SI.refs[n] || 'Reference ' + n) + '</li>').join('') + '</ol></details>'
       : '';
-    pp.innerHTML = '<div class="pp-head"><strong>' + p.name + '</strong><span>' + p.question + '</span></div>' +
-      '<p class="pp-detail">' + (s ? esc(s.detail) : 'Nothing on Earth has this part yet.') + '</p>' +
+    pp.innerHTML = '<div class="pp-head"><strong>' + esc(kids && kp ? kp.nick + ' (' + p.short + ')' : p.name) + '</strong><span>' + esc(kids && kp ? kp.q : p.question) + '</span></div>' +
+      (kids && kp ? '<p class="muted" style="font-size:15px"><b>What’s it like?</b> ' + esc(kp.like) + '</p>' : '') +
+      '<p class="pp-detail">' + (s ? esc(s.detail) : (kids ? 'Nothing on Earth has unlocked this superpower yet!' : 'Nothing on Earth has this part yet.')) + '</p>' +
       (s ? X.invThumbStrip(s) : '') + X.invMore(s) +
       '<ol class="pp-hist" aria-label="History of this part">' + X.HIST[k].map(u => '<li><button type="button" data-jump="' + u.i + '" class="' + (u.i > cur ? 'future' : '') + (s === u ? ' now' : '') + '"><span class="when">' + X.fmtShort(X.E[u.i].t) + '</span>' + esc(u.label) + '</button></li>').join('') + '</ol>' +
       invRefs +
       (s ? '<a href="tree.html#' + s.id + '">Follow ' + esc(s.label) + ' in the tree →</a>' : '');
     document.querySelectorAll('.slot').forEach(b => { const on = b.dataset.part === k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
   }
+  document.addEventListener('si:mode', () => {
+    stopStorySpeech();
+    renderKidTrails();
+    renderCard();
+    if ($('pos')) $('pos').textContent = posText();
+  });
 
   function renderMyth() {
     const box = $('mythbox'); if (!box) return;
@@ -497,6 +704,11 @@
 
   /* ---------- navigation ---------- */
   function posText() {
+    const tr = activeTrailObj();
+    if (tr) {
+      const k = tr.stops.indexOf(X.E[cur].id);
+      if (k >= 0) return 'Chapter ' + (k + 1) + ' / ' + tr.stops.length;
+    }
     if (tourOnly) {
       const idx = X.TOUR.findIndex(s => s.i === cur);
       return idx >= 0 ? 'Milestone ' + (idx + 1) + ' / ' + X.TOUR.length : 'Stop ' + (cur + 1) + ' / ' + X.N;
@@ -561,11 +773,20 @@
   }
 
   function select(i, keepScroll, push) {
+    stopStorySpeech();
     cur = Math.max(0, Math.min(X.N - 1, i));
     renderCard(); ch.select(cur);
     renderStairsIfNeeded(false);
+    const tr = activeTrailObj();
+    const trPos = tr ? tr.stops.indexOf(X.E[cur].id) : -1;
     $('pos').textContent = posText();
-    $('prev').disabled = cur === 0; $('next').disabled = cur === X.N - 1;
+    if (tr && trPos >= 0) {
+      $('prev').disabled = trPos === 0;
+      $('next').disabled = trPos === tr.stops.length - 1;
+    } else {
+      $('prev').disabled = cur === 0;
+      $('next').disabled = cur === X.N - 1;
+    }
     const a = X.actOf(cur), e = X.E[cur], st = X.STOP[e.id];
     const mTitle = (st ? st.who : X.titleOf(cur)) + ' (' + X.fmtShort(e.t) + ') · The Journey · Systema Intelligentiae';
     const mDesc = X.hookOf(cur);
@@ -602,11 +823,52 @@
     }
   }
   function move(dir) {
+    const tr = activeTrailObj();
+    if (tr) {
+      const k = tr.stops.indexOf(X.E[cur].id);
+      if (k >= 0) {
+        const nextEp = tr.stops[k + dir];
+        if (nextEp && X.IDX[nextEp] !== undefined) select(X.IDX[nextEp]);
+        return;
+      }
+    }
     if (tourOnly) {
       const list = X.TOUR.map(s => s.i);
       const t = dir > 0 ? list.find(x => x > cur) : list.slice().reverse().find(x => x < cur);
       if (t !== undefined) select(t);
     } else select(cur + dir);
+  }
+  function speakCurrentStop(btn) {
+    if (!synth) return;
+    if (storySpeaking) { stopStorySpeech(); return; }
+    const ks = KS.STOPS[X.E[cur].id];
+    if (!ks) return;
+    const pEls = Array.from(document.querySelectorAll('.kid-story-paras p'));
+    const chunks = [ks.title].concat(ks.story);
+    if (ks.q) chunks.push('Guess what? ' + ks.q);
+    storySpeaking = true;
+    btn.setAttribute('aria-pressed', 'true');
+    const lbl = btn.querySelector('.ks-speak-lbl');
+    if (lbl) lbl.textContent = 'Stop reading';
+    let idx = 0;
+    const nextChunk = () => {
+      if (!storySpeaking) return;
+      pEls.forEach(el => el.classList.remove('speaking'));
+      if (idx >= chunks.length) {
+        stopStorySpeech();
+        return;
+      }
+      if (idx > 0 && idx <= pEls.length && pEls[idx - 1]) pEls[idx - 1].classList.add('speaking');
+      const u = new SpeechSynthesisUtterance(chunks[idx]);
+      u.rate = 0.93;
+      u.pitch = 1.03;
+      idx++;
+      u.onend = nextChunk;
+      u.onerror = () => stopStorySpeech();
+      synth.speak(u);
+    };
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+    nextChunk();
   }
   $('prev').addEventListener('click', () => move(-1));
   $('next').addEventListener('click', () => move(1));
@@ -619,6 +881,8 @@
     select(cur, true);
   });
   $('card').addEventListener('click', ev => {
+    const spk = ev.target.closest('[data-speak-stop]'); if (spk) { speakCurrentStop(spk); return; }
+    if (ev.target.closest('[data-exit-trail]')) { activeTrailId = null; renderKidTrails(); select(cur, true, true); return; }
     const slot = ev.target.closest('.slot'); if (slot) { selPart = slot.dataset.part; renderPart(); return; }
     const j = ev.target.closest('[data-jump]'); if (j) { select(Number(j.dataset.jump), true, true); return; }
     const m = ev.target.closest('.myth-chip'); if (m) { openMyth = openMyth === m.dataset.myth ? null : m.dataset.myth; renderMyth(); return; }
@@ -753,6 +1017,8 @@
     r.hidden = false;
     r.querySelector('a').addEventListener('click', ev => { ev.preventDefault(); r.hidden = true; select(last, false, true); });
   }
-  select(X.IDX[h] !== undefined ? X.IDX[h] : 0, true);
+  const initTrail = activeTrailObj();
+  const defaultIdx = (initTrail && initTrail.stops.length && X.IDX[initTrail.stops[0]] !== undefined) ? X.IDX[initTrail.stops[0]] : 0;
+  select(X.IDX[h] !== undefined ? X.IDX[h] : defaultIdx, true);
   setViewMode(viewMode, false);
 })();

@@ -3,61 +3,61 @@
   "title": "The Evolution of Collective Organization and Multi-Agent Superorganisms: From Eusocial Insect Castes, Termite Cathedral Mounds, and Scale-Free Vertebrate Flocks to the 8.1-Billion-Human Planetary Superorganism",
   "plain_title": "How living things team up into giant group minds",
   "thesis": "Groups of organisms, from bacterial films and ant colonies to bird flocks and human civilization, beat the limits of a single brain by coordinating many brains, and humans did it by stacking layers of organization on top of ever-larger outside memory such as writing and computers.",
-  "summary": "The paper traces 22 collective organization milestones across 3.48 billion years (within Earth's 68-moment, 4.10-billion-year census), comparing group size, total neurons, communication channels, memory and computing rates. It shows how sterile insect castes and stigmergic trails build superorganisms whose combined neurons exceed many mammal brains, how vertebrate flocks and schools maintain scale-free cohesion by tracking roughly seven neighbours, and how human polities scaled to 8.1 billion people across 10 to 11 coordination tiers sustained by an approximately 127-fold expansion in external memory for every tenfold rise in population.",
+  "summary": "The paper traces 22 collective organization milestones across 3.48 billion years (within Earth's 68-moment, 4.10-billion-year census), comparing group size, total neurons, communication channels, memory and computing rates. It shows how sterile insect castes and stigmergic trails build superorganisms whose combined neurons exceed many mammal brains, how vertebrate flocks and schools maintain scale-free cohesion by tracking roughly seven neighbours, and how human polities scaled to 8.1 billion people across 10 to 11 coordination tiers (effective depth 10.15) sustained by an approximately 127-fold expansion in single-polity external memory for every tenfold rise in population.",
   "claims": [
     {
-      "claim": "Across human societal stages, stored outside memory scales as the 2.10 power of polity population — roughly 127 times more external storage for every tenfold growth in group size.",
-      "section": "Abstract; Section 2.4; Section 4.3; Figure 3B",
-      "paper_value": "log10(outside memory) = −1.38 + (2.10 ± 0.28) × log10(population), R² = 0.901 (~127-fold external memory per tenfold population), contrasted with slope 0.920 ± 0.039 (R² = 0.990) when biological synaptic and genetic memory are pooled with outside storage",
-      "data_value": "OLS fit across the human outside-memory stages gives slope 2.10 ± 0.28, intercept −1.38, R² = 0.901 (10^2.10 = 126.9); pooling biological plus outside memory in collective_organization_evolution.csv gives slope 0.920 ± 0.039, R² = 0.990",
-      "source": "outside_memory_by_moment.csv and collective_organization_evolution.csv human polity rows",
+      "claim": "Across single-polity societal stages, stored outside memory scales as the 2.10 power of polity population — roughly 127 times more external storage for every tenfold growth in polity size.",
+      "section": "Abstract; Section 4.3; Table 2; Figure 3B",
+      "paper_value": "log10(single-polity outside memory) = −1.38 + (2.10 ± 0.28) × log10(polity population), R² = 0.901 (~127-fold external memory per tenfold polity size), contrasted with slope 1.47 ± 0.36 (R² = 0.735) across global species-wide outside-memory stock and slope 0.920 ± 0.039 (R² = 0.990) when biological synaptic memory is pooled with outside storage",
+      "data_value": "OLS fit across the eight Table 2 single-polity benchmarks gives slope 2.10 ± 0.28, intercept −1.38, R² = 0.901 (10^2.10 = 126.9); global species-wide outside-memory stock across the time series gives slope 1.47 ± 0.36, R² = 0.735; pooling biological plus outside memory across the eight human stages in the collective ledger gives slope 0.920 ± 0.039, R² = 0.9895 (≈0.990)",
+      "source": "Table 2 single-polity benchmarks; outside_memory_by_moment.csv; paper_reconciliations.csv; collective_organization_evolution.csv human polity rows",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: the manuscript and Figure 3B now report the exact ordinary-least-squares fit and explicitly separate external cultural storage from biological brain memory."
+      "note": "The manuscript and Figure 3B explicitly distinguish single-polity archival scaling (slope 2.10) from global species-wide outside-memory stock scaling (slope 1.47) and pooled biological-plus-external memory scaling (slope 0.920)."
     },
     {
       "claim": "A mature leafcutter ant colony holds two trillion neurons — about 23 human brains, 314 macaque brains, or 2,630 domestic cat brains.",
       "section": "Abstract; Table 1 (Section 3.2); Figure 2A",
-      "paper_value": "2.00×10¹² collective neurons (8.0×10⁶ workers × 2.5×10⁵ neurons), equal to 23.3 human brains, 314 macaque brains, or 2,630 cat brains, running at 2.00×10¹⁵ synaptic operations per second",
-      "data_value": "8.0×10⁶ × 2.5×10⁵ = 2.00×10¹² neurons and 2.00×10¹⁵ operations per second in collective_organization_evolution.csv; dividing by 8.60×10¹⁰ (human), 6.37×10⁹ (macaque) and 7.60×10⁸ (cat in cns_structural_evolution.csv) gives 23.3, 314 and 2,632",
-      "source": "collective_organization_evolution.csv (leafcutter row) and cns_structural_evolution.csv (human, macaque, cat rows)",
+      "paper_value": "2.00×10¹² collective neurons (8.0×10⁶ workers × 2.5×10⁵ neurons), equal to 23.3 human brains, 314 macaque brains, or 2,630 cat brains (from Jardim-Messeder et al. 2017), running at 2.00×10¹⁵ synaptic operations per second",
+      "data_value": "8.0×10⁶ × 2.5×10⁵ = 2.00×10¹² neurons and 2.00×10¹⁵ operations per second in the collective ledger; dividing by 8.606×10¹⁰ (human in the CNS ledger), 6.37×10⁹ (macaque in the CNS ledger) and 7.60×10⁸ (domestic cat in Jardim-Messeder et al. 2017) gives 23.2, 314 and 2,632",
+      "source": "collective_organization_evolution.csv (leafcutter row); cns_structural_evolution.csv (human and macaque rows); Jardim-Messeder et al. 2017, Frontiers in Neuroanatomy 11: 118 (Felis catus)",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: the thousandfold unit error in the mammal-brain comparisons and the tenfold Table 1 compute offset have been corrected."
+      "note": "Revised on 24 November 2026 and 3 December 2026: mammal-brain ratios match the CNS ledger for human and macaque and cite Jardim-Messeder et al. 2017 directly for the domestic cat."
     },
     {
-      "claim": "A cathedral termite mound holds 500 billion neurons (5.8 human brains or 78.5 macaque brains) and a honeybee hive holds 48 billion neurons (56 percent of a human brain or 75.5 marmoset brains).",
+      "claim": "A cathedral termite mound holds 500 billion neurons (5.8 human brains or 78.5 macaque brains) and a honeybee hive holds 48 billion neurons (56 percent of a human brain or 75.5 to 76.2 marmoset brains).",
       "section": "Table 1 (Section 3.2); Section 3.2",
-      "paper_value": "termites: 5.00×10¹¹ neurons (5.8 human, 78.5 macaque) and 5.00×10¹⁴ operations per second; honeybees: 4.80×10¹⁰ neurons (0.56 human, 75.5 marmoset) and 4.80×10¹³ operations per second; Argentine ant supercolony: 7.50×10¹³ to 2.50×10¹⁴ neurons (872 to 2,910 human brains)",
-      "data_value": "5.00×10¹¹ neurons and 5.00×10¹⁴ operations per second for termites; 4.80×10¹⁰ neurons and 4.80×10¹³ operations per second for honeybees in collective_organization_evolution.csv; ratios match cns_structural_evolution.csv",
-      "source": "collective_organization_evolution.csv and cns_structural_evolution.csv",
+      "paper_value": "termites: 5.00×10¹¹ neurons (5.8 human, 78.5 macaque, 658 cat) and 5.00×10¹⁴ operations per second; honeybees: 4.80×10¹⁰ neurons (0.56 human, 75.5 to 76.2 marmoset) and 4.80×10¹³ operations per second; Argentine ant supercolony: 7.50×10¹³ to 2.50×10¹⁴ neurons (872 to 2,910 human brains)",
+      "data_value": "5.00×10¹¹ neurons and 5.00×10¹⁴ operations per second for termites; 4.80×10¹⁰ neurons and 4.80×10¹³ operations per second for honeybees in the collective ledger; marmoset count of 6.30×10⁸ in the CNS ledger gives 76.2× and 6.36×10⁸ in Herculano-Houzel et al. 2007 gives 75.5×",
+      "source": "collective_organization_evolution.csv; cns_structural_evolution.csv (common marmoset row); Herculano-Houzel et al. 2007, PNAS 104: 3562–3567",
       "verdict": "matches",
-      "note": "Every insect colony row in Table 1 now matches both the collective ledger's neuron products and its synaptic operation rates."
+      "note": "Every insect colony row in Table 1 and Figure 2A matches the collective ledger's neuron products and synaptic operation rates."
     },
     {
       "claim": "Vertebrate schools, flocks and migratory herds aggregate tens of trillions to quadrillions of neurons without a central leader.",
       "section": "Section 3.3; Figure 2A",
-      "paper_value": "starling murmuration (100,000 birds): 1.90×10¹³ neurons; Atlantic herring school (10⁸ fish): 1.00×10¹⁴ neurons; Serengeti wildebeest herd (1.5×10⁶ animals): 3.75×10¹⁵ neurons",
-      "data_value": "1.90×10¹³, 1.00×10¹⁴ and 3.75×10¹⁵ collective neurons in collective_organization_evolution.csv",
+      "paper_value": "starling murmuration (100,000 birds): 1.90×10¹³ neurons; Atlantic herring school (10⁷ fish × 10⁷ neurons): 1.00×10¹⁴ neurons; Serengeti wildebeest herd (1.5×10⁶ animals): 3.75×10¹⁵ neurons",
+      "data_value": "1.90×10¹³, 1.00×10¹⁴ (1.00×10⁷ fish × 1.00×10⁷ neurons) and 3.75×10¹⁵ collective neurons in the collective organization ledger",
       "source": "collective_organization_evolution.csv vertebrate swarm rows",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: prose and Figure 2A neuron totals now match every swarm row in the data file."
+      "note": "Prose and Figure 2A neuron totals match every swarm row in the canonical collective dataset."
     },
     {
       "claim": "Today's planetary collective combines 8.1 billion human brains (6.97×10²⁰ neurons), 15 zettabytes of outside storage (1.20×10²³ bits) and 1.89×10²² executed silicon operations per second.",
       "section": "Abstract; Section 3.4; Table 2",
-      "paper_value": "6.97×10²⁰ human neurons; 1.20×10²³ bits installed digital storage (within 1.21×10²³ total human+exosomatic collective memory); 1.89×10²² executed chip operations per second alongside 1.215×10²⁴ human synaptic operations per second (and 7.16×10²² in the CSV's 100-ops/neuron convention)",
-      "data_value": "6.97×10²⁰ neurons, 1.21×10²³ collective memory bits and 7.16×10²² operations per second in collective_organization_evolution.csv; 1.20×10²³ outside bits and 1.89×10²² digital operations per second in planetary_intelligence_timeseries.csv",
-      "source": "collective_organization_evolution.csv (2026 row) and planetary_intelligence_timeseries.csv (2026 row)",
+      "paper_value": "6.97×10²⁰ human neurons; 1.20×10²³ bits installed digital storage (matching 1.20×10²³ collective memory bits in the 2026 collective row); 1.89×10²² executed chip operations per second alongside 1.215×10²⁴ human synaptic operations per second (and 7.16×10²² in the ledger's 100-ops/neuron convention)",
+      "data_value": "6.97×10²⁰ neurons, 1.20×10²³ collective memory bits and 7.16×10²² operations per second in the 2026 collective organization row; 1.20×10²³ outside bits and 1.89×10²² digital operations per second in the 2026 planetary time-series row",
+      "source": "collective_organization_evolution.csv (2026 planetary row) and planetary_intelligence_timeseries.csv (2026 row)",
       "verdict": "matches",
-      "note": "Table 2 now reports the exact CSV column values while noting the 100-spike/s CSV convention versus Paper 0's 1,743-synapse/s convention."
+      "note": "Table 2 reports the exact ledger column values while noting the 100-ops/neuron collective convention alongside Paper 0's 1,743-synapse/s convention."
     },
     {
-      "claim": "With a base Dunbar band of 150 and a branching factor of 7, reaching 8.1 billion people requires 10 to 11 nested coordination levels.",
-      "section": "Section 4.2; Figure 3A",
-      "paper_value": "N_max(L) = 150 × 7^(L − 1), giving 150 at L = 1, 1.24×10⁸ at L = 8, 6.05×10⁹ at L = 10, and 4.24×10¹⁰ at L = 11 (effective L = 10.15 for 8.1 billion people)",
+      "claim": "With a base Dunbar clan of 150 and a branching factor of 7, reaching 8.1 billion people requires an effective coordination depth of 10.15 (10 to 11 nested levels).",
+      "section": "Section 4.2; Table 2; Figure 3A",
+      "paper_value": "N_max(L) = 150 × 7^(L − 1), with residential bands (N = 35) clamped at the base tier L_eff = 1.0, giving 150 at L = 1, 1.24×10⁸ at L = 8, 6.05×10⁹ at L = 10, and 4.24×10¹⁰ at L = 11 (exact L_eff = 10.15, or 10.1 at one decimal place, for 8.1 billion people)",
       "data_value": "arithmetic check: 150 × 7⁰ = 150; 150 × 7⁷ = 1.235×10⁸; 150 × 7⁹ = 6.053×10⁹; 150 × 7¹⁰ = 4.237×10¹⁰; 1 + log(8.1×10⁹ ÷ 150) ÷ log(7) = 10.15",
       "source": "Exact evaluation of N_0 × b^(L − 1)",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: extending hierarchical depth from L = 8 to L = 10–11 makes the branching law close cleanly at planetary scale."
+      "note": "Table 2, Section 4.2, and Figure 3A are unified at exact L_eff = 10.15 (10 to 11 tiers), with sub-Dunbar foraging bands (N = 35) explicitly clamped at L_eff = 1.0."
     },
     {
       "claim": "Dunbar's neocortex ratio equation predicts cohesive human face-to-face groups of about 148 individuals.",
@@ -66,20 +66,20 @@
       "data_value": "10^(0.093 + 3.389 × log10(4.1)) = 10^2.1697 = 147.8",
       "source": "Dunbar 1992, Journal of Human Evolution 22: 469–493",
       "verdict": "prose_only",
-      "note": "Revised on 24 November 2026: the inverted coefficients were replaced with Dunbar's published equation, which evaluates to 147.8."
+      "note": "Revised on 24 November 2026: Dunbar's published equation evaluates directly to 147.8."
     },
     {
       "claim": "A cathedral termite mound plus its symbiotic fungus garden consumes about 1,000 litres of oxygen a day (~233 W total heat), while the two million termites themselves use ~15 to 40 W (25 W in the ledger).",
       "section": "Section 2.2; Section 3.2",
       "paper_value": "233 W whole-mound respiration (termites plus Termitomyces fungus comb at ~1,000 L O₂ per day), of which the insect caste biomass accounts for ~15 to 40 W (25.0 W ledger value)",
-      "data_value": "25.0 W collective insect power in collective_organization_evolution.csv; 1,000 L O₂ ÷ 86,400 s × 20.1 J per mL = 232.6 W total mound+fungus respiration",
+      "data_value": "25.0 W collective insect power in the collective ledger; 1,000 L O₂ ÷ 86,400 s × 20.1 J per mL = 232.6 W total mound+fungus respiration",
       "source": "collective_organization_evolution.csv; Lüscher 1961 and Darlington et al. 1997",
       "verdict": "matches",
       "note": "Separating fungal-comb respiration (~200 W) from insect metabolism (25 W) reconciles the gas-exchange literature with the ledger."
     },
     {
       "claim": "Unchecked oral relays lose 73.8 percent of message fidelity across six serial hops at 20 percent error per hop, whereas 150 people already generate 11,175 social dyads.",
-      "section": "Section 2.4; Section 4.1",
+      "section": "Section 4.1; Section 4.3",
       "paper_value": "(0.80)⁶ = 0.262 surviving fidelity (73.8 percent loss); 150 × 149 ÷ 2 = 11,175 dyads",
       "data_value": "not in the project data; arithmetic reproduces exactly",
       "source": "Illustrative serial-reproduction model (Bartlett 1932) and combinatorics",
@@ -100,22 +100,22 @@
     {
       "step": "Individual brains pay ~2.3×10⁻¹⁰ watts per mammalian neuron plus pelvic and wiring penalties, so scaling cognition beyond single skulls requires multi-agent coordination.",
       "assessment": "holds",
-      "note": "Per-neuron mammalian cost (20 W ÷ 8.6×10¹⁰ = 2.3×10⁻¹⁰ W) now agrees across the text and companion papers."
+      "note": "Per-neuron mammalian cost (20 W ÷ 8.6×10¹⁰ = 2.3×10⁻¹⁰ W) agrees across the text and companion papers."
     },
     {
       "step": "Eusocial insects achieved superorganism integration via sterile castes and chemical stigmergy, assembling colony neuron budgets up to 23 times a human brain.",
       "assessment": "holds",
-      "note": "All colony neuron sums, synaptic rates and mammal-brain ratios now match the project's collective and CNS data files."
+      "note": "All colony neuron sums, synaptic rates and mammal-brain ratios match the project's collective and CNS data files and primary neuroanatomical sources."
     },
     {
-      "step": "Vertebrate schools and flocks achieve rapid consensus without leaders via local topological coupling (~7 neighbours), propagating directional waves across up to 10⁸ individuals.",
+      "step": "Vertebrate schools and flocks achieve rapid consensus without leaders via local topological coupling (~7 neighbours), propagating directional waves across up to 10⁷–10⁸ individuals.",
       "assessment": "holds",
-      "note": "The empirical topological mechanism is solidly cited from field physics and the swarm neuron totals match the ledger."
+      "note": "The empirical topological mechanism is solidly cited from field physics and the swarm neuron totals match the collective ledger."
     },
     {
-      "step": "Human societies scaled from bands of 150 to 8.1 billion across 10 to 11 nested hierarchy tiers, stabilised by external memory growing as the 2.10 power of group size.",
+      "step": "Human societies scaled from bands of 35–150 to 8.1 billion across 10 to 11 nested hierarchy tiers (L_eff = 10.15), stabilised by single-polity external memory growing as the 2.10 power of polity size.",
       "assessment": "holds",
-      "note": "With Dunbar's equation corrected, hierarchy depth extended to L = 10–11, and external memory regressed directly against polity size (slope 2.10, R² = 0.901), every mathematical step closes."
+      "note": "With Dunbar's equation corrected, hierarchy depth unified at L_eff = 10.15, and single-polity external memory regressed directly against polity size (slope 2.10, R² = 0.901), every mathematical step closes."
     }
   ],
   "conclusions": [
@@ -127,20 +127,20 @@
     {
       "conclusion": "Egalitarian vertebrate swarms coordinate trillions to quadrillions of neurons over hundreds of metres through scale-free nearest-neighbour rules rather than central command.",
       "assessment": "supported",
-      "note": "Supported by cited 3D field tracking and exact swarm row totals in collective_organization_evolution.csv."
+      "note": "Supported by cited 3D field tracking and exact swarm row totals in the collective organization ledger."
     },
     {
-      "conclusion": "Every tenfold expansion in human polity scale required roughly a 127-fold (population^2.10) expansion in durable external memory.",
+      "conclusion": "Every tenfold expansion in single-polity human scale required roughly a 127-fold (population^2.10) expansion in durable external memory.",
       "assessment": "supported",
-      "note": "Directly reproduced by ordinary least squares on the project's outside-memory stages (R² = 0.901)."
+      "note": "Directly reproduced by ordinary least squares across the eight single-polity archival benchmarks in Table 2 (R² = 0.901)."
     },
     {
       "conclusion": "Today's 8.1 billion humans and global silicon infrastructure form a planetary-scale collective holding 6.97×10²⁰ neurons and 1.20×10²³ bits of external storage.",
       "assessment": "supported",
-      "note": "Every 2026 component agrees between Paper 5, Paper 0 and the canonical CSV ledgers."
+      "note": "Every 2026 component agrees between Paper 5, Paper 0 and the canonical project ledgers."
     }
   ],
   "inconsistencies": [],
-  "bottom_line": "Following the 24 November 2026 revision, all 22 collective milestones across 3.48 billion years, insect-to-mammal brain ratios, swarm neuron totals, Dunbar's equation (147.8), 10-to-11-tier hierarchy scaling, mound energetics (233 W total versus 25 W insects), and the population^2.10 outside-memory scaling law (~127-fold per tenfold population, R² = 0.901) reproduce cleanly from the project's data files.",
-  "revised": "On 24 November 2026, Dunbar's 1992 coefficients, hierarchical branching depth (L = 10–11), the outside-memory regression (slope 2.10 ± 0.28, R² = 0.901), Table 1 and Table 2 compute and memory columns, insect colony mammal-brain ratios, vertebrate swarm neuron counts, emergence dates, mammalian per-neuron power (2.3×10⁻¹⁰ W), termite mound respiration (233 W whole-mound vs 25 W insects), and all three figures were synchronized with collective_organization_evolution.csv and outside_memory_by_moment.csv."
+  "bottom_line": "Following the 3 December 2026 remediation, all 22 collective milestones across 3.48 billion years, insect-to-mammal brain ratios (including exact harvester ant and marmoset/cat neuroanatomical benchmarks), swarm neuron totals, Dunbar's equation (147.8), 10-to-11-tier hierarchy scaling (L_eff = 10.15), mound energetics (233 W total versus 25 W insects), and the single-polity population^2.10 outside-memory scaling law (~127-fold per tenfold polity size, R² = 0.901, contrasted with global stock slope 1.47) reproduce cleanly from the project's canonical datasets.",
+  "revised": "On 24 November 2026, Dunbar's 1992 coefficients, hierarchical branching depth, the outside-memory regression, Table 1 and Table 2 compute and memory columns, insect colony mammal-brain ratios, vertebrate swarm neuron counts, mammalian per-neuron power (2.3×10⁻¹⁰ W) and termite mound respiration (233 W whole-mound vs 25 W insects) were synchronized. On 2–3 December 2026, clade-stem versus direct-fossil emergence horizons and non-neural plant/mycorrhizal and adaptive immune collectives were integrated, hierarchical depth was unified at exact L_eff = 10.15, single-polity versus global outside-memory scaling was clarified, Figure 1B's straight OLS line and Figure 2A's exact harvester ant values were restored, and corrupted source and system tags were stripped."
 }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atlas &amp; Systems Database · Systema Intelligentiae</title>
-<meta name="description" content="Explore all 737 deduplicated systems in Systema Intelligentiae: microbes, molecular motors, plants, animals, automata, colonies, archives, spacecraft, computers and AI models, by when they appeared and how much information one system processes.">
+<meta name="description" content="Explore all 754 deduplicated systems in Systema Intelligentiae: microbes, molecular motors, plants, animals, automata, colonies, archives, spacecraft, computers and AI models, by when they appeared and how much information one system processes.">
 <meta property="og:title" content="Atlas &amp; Systems Database · Systema Intelligentiae">
-<meta property="og:description" content="Explore 737 deduplicated cells, motors, plants, animals, automata, societies, archives, spacecraft, chips and AI models on one complexity map and searchable database.">
+<meta property="og:description" content="Explore 754 deduplicated cells, motors, plants, animals, automata, societies, archives, spacecraft, chips and AI models on one complexity map and searchable database.">
 <meta property="og:image" content="assets/og/default.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Atlas &amp; Systems Database · Systema Intelligentiae">
-<meta name="twitter:description" content="Explore 737 deduplicated cells, motors, plants, animals, automata, societies, archives, spacecraft, chips and AI models on one complexity map and searchable database.">
+<meta name="twitter:description" content="Explore 754 deduplicated cells, motors, plants, animals, automata, societies, archives, spacecraft, chips and AI models on one complexity map and searchable database.">
 <meta name="twitter:image" content="assets/og/default.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -26,15 +26,16 @@
 
 <main id="main" class="wrap">
   <div class="page-head">
-    <span class="eyebrow">Atlas of minds · individual system complexity &amp; catalog</span>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Every system we track, one unit at a time</h1>
-    <p>Planet totals multiply population by speed, so trillions of simple bacteria outweigh brains on raw volume. Here each dot and row measures <b>one individual system</b>—one bacterium, one spruce tree, one honeybee, one human brain, one clay archive or one AI cluster—so you can see how much information a single system processes and browse the full database behind this site.</p>
+    <span class="eyebrow"><span class="no-kids">Atlas of minds · individual system complexity &amp; catalog</span><span class="y-only">Kids mode (ages 5–10) · Who’s who of thinkers</span></span>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem)"><span class="no-kids">Every system we track, one unit at a time</span><span class="y-only">Meet 754 real thinkers—one at a time!</span></h1>
+    <p class="no-kids">Planet totals multiply population by speed, so trillions of simple bacteria outweigh brains on raw volume. Here each dot and row measures <b>one individual system</b>—one bacterium, one spruce tree, one honeybee, one human brain, one clay archive or one AI cluster—so you can see how much information a single system processes and browse the full database behind this site.</p>
+    <p class="y-only">Every dot on this map is <b>just ONE real thing</b>—one tiny germ, one bee, one tree, one octopus, one whale, or one computer! Higher up means faster; further left means older.</p>
   </div>
 
   <section class="sec" style="padding-top:8px" aria-labelledby="mapH">
     <div class="sec-head">
-      <h2 id="mapH">Complexity over deep time</h2>
-      <p>Vertical height shows operations per second inside <b>one unit</b>; horizontal position shows when that kind of system first appeared. Click a category pill to filter both the map and the database below, or click any dot to jump to its row.</p>
+      <h2 id="mapH"><span class="no-kids">Complexity over deep time</span><span class="y-only">Spot animals, plants &amp; machines on the map</span></h2>
+      <p><span class="no-kids">Vertical height shows operations per second inside <b>one unit</b>; horizontal position shows when that kind of system first appeared. Click a category pill to filter both the map and the database below, or click any dot to jump to its row.</span><span class="y-only">Tap a colorful group button below to highlight germs, animals, teams, books, or computers—or tap any dot to jump to its row in the list!</span></p>
     </div>
     <div class="keys" id="atKeys" role="group" aria-label="Kinds of system: select one to filter"></div>
     <div class="stack-wrap"><svg id="atlas" role="img" aria-label="Tracked systems by date of first appearance and single-system operations per second. The searchable table below lists every system."></svg></div>
@@ -42,7 +43,7 @@
     <p class="time-key" data-time-key=""></p>
   </section>
 
-  <section class="sec cv-defer" id="how-ops" aria-labelledby="opsMethodH">
+  <section class="sec cv-defer no-kids" id="how-ops" aria-labelledby="opsMethodH">
     <div class="sec-head">
       <span class="eyebrow">Calculation rules &amp; scaling</span>
       <h2 id="opsMethodH">How one unit’s operations per second is calculated</h2>
@@ -54,8 +55,20 @@
 
   <section class="sec cv-defer" id="systems-db" aria-labelledby="dbH">
     <div class="sec-head">
-      <h2 id="dbH">Tracked systems database</h2>
-      <p>Search by organism, machine, taxon or computing mechanism, click any column header to sort, or click a row to highlight where it sits on the chart above. Chemical reactions, nerve spikes, archive reads and chip operations remain distinct physical events.</p>
+      <h2 id="dbH"><span class="no-kids">Tracked systems database</span><span class="y-only">Search for your favorite creature or machine!</span></h2>
+      <p class="no-kids">Search by organism, machine, taxon or computing mechanism, click any column header to sort, or click a row to highlight where it sits on the chart above. Chemical reactions, nerve spikes, archive reads and chip operations remain distinct physical events.</p>
+      <p class="y-only">Tap one of the quick buttons below—or type an animal, plant, or computer name—to find it and light up its dot on the map!</p>
+    </div>
+    <div class="kid-picks y-only" id="kidAtlasPicks" role="group" aria-label="Quick search ideas">
+      <span class="sub">Quick picks:</span>
+      <button type="button" class="kid-pick" data-q="honeybee">Honeybee</button>
+      <button type="button" class="kid-pick" data-q="octopus">Octopus</button>
+      <button type="button" class="kid-pick" data-q="raven">Raven</button>
+      <button type="button" class="kid-pick" data-q="elephant">Elephant</button>
+      <button type="button" class="kid-pick" data-q="whale">Whale</button>
+      <button type="button" class="kid-pick" data-q="flytrap">Venus flytrap</button>
+      <button type="button" class="kid-pick" data-q="Voyager">Voyager</button>
+      <button type="button" class="kid-pick" data-q="Human">Human</button>
     </div>
     <search class="sys-search-bar">
       <div class="sys-search-field">
@@ -88,7 +101,7 @@
     </div>
   </section>
 
-  <section class="sec cv-defer" id="coverage" aria-labelledby="covH">
+  <section class="sec cv-defer no-kids" id="coverage" aria-labelledby="covH">
     <div class="sec-head"><h2 id="covH">What we have measured, and for whom</h2><p>Each cell counts the systems of that kind with at least one sourced measurement in that dimension. Darker means a larger share of that kind is covered; pale cells mark open research gaps.</p></div>
     <div class="cov-wrap"><table class="cov" id="cov"><caption class="sr-only">Number of catalog systems with a sourced measurement, by dimension and kind</caption></table></div>
     <p class="note">Open all ledgers, uncertainty bands and raw census columns in the <a href="data.html">Data Lab →</a></p>

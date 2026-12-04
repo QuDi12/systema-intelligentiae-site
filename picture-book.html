@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science Picture Book: How Earth Learned to Think · Systema Intelligentiae</title>
+<meta name="description" content="A 14-page real-science picture book for kids (ages 5–10) with real fossils, microscope photos, space hardware, and simple read-aloud words.">
+<meta property="og:title" content="Science Picture Book: How Earth Learned to Think · Systema Intelligentiae">
+<meta property="og:description" content="14 real-science photo pages for kids (ages 5–10)—from deep-sea vents and T. rex to Moon computers and you.">
+<meta property="og:image" content="assets/og/default.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Science Picture Book: How Earth Learned to Think · Systema Intelligentiae">
+<meta name="twitter:description" content="14 real-science photo pages for kids (ages 5–10)—from deep-sea vents and T. rex to Moon computers and you.">
+<meta name="twitter:image" content="assets/og/default.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#15172e">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/picture-book.css">
+</head>
+<body class="pb-page">
+<a class="skip" href="#main">Skip to content</a>
+<header id="siteHead" class="site-head"><div class="wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i style="background:var(--c-power)"></i><i style="background:var(--c-io)"></i><i style="background:var(--c-wire)"></i><i style="background:var(--c-cpu)"></i><i style="background:var(--c-ram)"></i><i style="background:var(--c-prog)"></i><i style="background:var(--c-store)"></i><i style="background:var(--c-backup)"></i><i style="background:var(--c-net)"></i><i style="background:var(--c-make)"></i></span>Systema Intelligentiae</a><nav class="site-nav" aria-label="Main"><a href="picture-book.html" class="y-only" aria-current="page">Picture Book</a><a href="journey.html">Journey</a><a href="tree.html">Tree</a><a href="stories.html">Stories</a><a href="atlas.html">Atlas</a><a href="how.html">How we know</a><a href="data.html">Data Lab</a><a href="theories.html" class="x-only">Theories</a></nav><div class="head-tools"></div></div></header>
+<noscript><p class="nojs wrap">This interactive science picture book needs JavaScript turned on to show its 14 photo pages. The menu above still works.</p></noscript>
+
+<main id="main" class="wrap pb-main">
+  <div class="pb-topbar">
+    <div class="pb-title-group">
+      <span class="pb-badge">Real Science Picture Book · Ages 5–10</span>
+      <h1>How Earth Learned to Think</h1>
+    </div>
+    <div class="pb-toolbar" role="group" aria-label="Book controls">
+      <div class="seg" role="group" aria-label="Book layout">
+        <button type="button" id="pbModeFlip" aria-pressed="true">One page</button>
+        <button type="button" id="pbModeScroll" aria-pressed="false">All 14 pages</button>
+      </div>
+      <button type="button" class="btn sm pb-speak-btn" id="pbSpeakBtn" hidden aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="picon" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span id="pbSpeakLbl">Read to me</span>
+      </button>
+      <label class="pb-auto" id="pbAutoWrap" hidden>
+        <input type="checkbox" id="pbAutoTurn">
+        <span>Auto-turn</span>
+      </label>
+    </div>
+  </div>
+
+  <div id="pbStage" class="pb-stage" aria-live="polite"></div>
+
+  <nav class="pb-nav" id="pbNav" aria-label="Page navigation">
+    <button type="button" class="btn pb-turn prev" id="pbPrev">← Back</button>
+    <div class="pb-dots" id="pbDots" role="group" aria-label="Jump to any page"></div>
+    <button type="button" class="btn pb-turn next" id="pbNext">Next page →</button>
+  </nav>
+
+  <div id="pbAllSpreads" class="pb-all-spreads" hidden></div>
+</main>
+
+<footer id="siteFoot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/picture-book.js"></script>
+</body>
+</html>

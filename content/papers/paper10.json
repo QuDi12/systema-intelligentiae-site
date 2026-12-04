@@ -1,0 +1,109 @@
+{
+  "id": 10,
+  "title": "When Earth's Computers Left the Planet: Light-Time Autonomy Horizons, Cosmic-Ray Silicon Penalties, and the Inverted Cephalization Paradox Across the Solar System",
+  "plain_title": "Why deep-space computers are tiny, tough and autonomous",
+  "thesis": "Nearly all off-world computing hugs Earth's magnetic shield because cosmic rays and dim sunlight punish deep-space chips — forcing all 41 interplanetary probes to think for themselves on less computing power than one smartphone neural engine.",
+  "summary": "The paper audits all 17,541 active spacecraft across six spatial zones in 2026 alongside 18 spaceflight computing milestones from 1958 to Voyager 1 crossing one light-day from Earth, comparing the off-world fleet against Earth's 6.485 billion digital devices and 33 physical hardware substrates. It shows that 99.99941 percent of off-Earth computing sits inside Earth orbit, while per-spacecraft compute stays flat across all four interplanetary radiation-hardened zones so the steep aggregate drop with distance comes from the magnetopause silicon step, launch-mass fleet thinning, and 49-year-old hardware on the Voyagers. Finally, it demonstrates how two-tier 'brainstem plus neocortex' avionics paired with optical lasers break the radiation-hardened silicon bottleneck.",
+  "claims": [
+    {
+      "claim": "All 17,541 active spacecraft in 2026 execute 1.90 quadrillion operations per second — about one ten-millionth of Earth's chip fleet, or roughly three executed datacentre AI GPUs.",
+      "section": "Abstract; Section 2.1, Table 1; Section 2.2; Figure 1",
+      "paper_value": "17,541 spacecraft: 1.9000112×10¹⁵ executed operations/s (1.005×10⁻⁷ of Earth's 1.89×10²² operations/s, or 3.17 executed H100/B200 units at 6.0×10¹⁴ operations/s), 1.1003654×10¹⁶ bits onboard storage, and 42.07423 MW electrical power",
+      "data_value": "exact zone sum 17,541 craft, 1.9000112×10¹⁵ operations/s, 1.1003654×10¹⁶ bits, 42,074,230 W in the 2026 off-world spatial inventory; ÷ 1.89×10²² = 1.0053×10⁻⁷",
+      "source": "2026 six-zone off-world inventory and global digital device inventory ledger",
+      "verdict": "matches",
+      "note": "Every zone column sums identically to the fleet total row across all 17,541 active spacecraft."
+    },
+    {
+      "claim": "Earth orbit holds 99.99941 percent of off-world computing; zone-summed compute decays as distance to the −1.257 power across strict geometric-mean midpoints while per-spacecraft interplanetary compute is flat.",
+      "section": "Abstract; Section 2.1–2.2, Table 1; Section 4.1; Figure 1",
+      "paper_value": "Zone 1 (17,500 Earth-orbit satellites): 1.90×10¹⁵ operations/s = 99.99941%; Zones 2–6 (41 deep-space craft): 1.1200024×10¹⁰ operations/s = 0.00059% (4.75×10⁵× drop from Zone 1 to Zone 2, 1.70×10⁵× drop vs all 41 deep-space craft, and 3,392.8× below one Apple M4 Neural Engine peak rail at 3.80×10¹³ operations/s); strict geometric-mean 6-zone OLS slope −1.257 ± 0.308, intercept 19.026, R² = 0.8064, p = 0.0151, whereas mean per-spacecraft compute across Zones 2–5 is flat at 2.22×10⁸, 3.13×10⁸, 3.89×10⁸, and 3.00×10⁸ operations/s/craft (and active probe rows slope −0.335 ± 0.286, p = 0.285)",
+      "data_value": "Zones 2–6 sum = 1.1200024×10¹⁰ operations/s (0.0005895%); strict geometric-mean Zone 4 = 1.497×10⁸ km gives 6-zone OLS slope −1.2566 ± 0.3079, intercept 19.026, R² = 0.8064, p = 0.0151; Zones 2–5 per-craft means = 2.22×10⁸ to 3.89×10⁸ operations/s/craft (p = 0.34); active milestone rows slope −0.335 ± 0.286 (p = 0.285)",
+      "source": "2026 six-zone off-world inventory, 18-milestone off-world evolution ledger, and 33-substrate hardware benchmark ledger",
+      "verdict": "matches",
+      "note": "Separates the discrete magnetopause silicon gate (1.09×10¹¹ → 2.22×10⁸ operations/s/craft), rocket-mass fleet thinning (17,500 → 2 craft), and 1977 Voyager hardware longevity from continuous interplanetary distance scaling."
+    },
+    {
+      "claim": "Round-trip light time stretches 66.5 million times from low Earth orbit to Voyager 1 at one light-day, severing real-time control from Earth.",
+      "section": "Abstract; Section 3.1, Table 2; Figure 2A",
+      "paper_value": "2.6 ms in 400 km low orbit to 2.56 s at the Moon, 10.0 s at Sun–Earth L2, 206 s at DART's asteroid impact, 372 to 2,676 s at Mars (mean 1,500 s vs 420 s seven-minute landing), 5,190 s at Jupiter, 64,100 s in the Kuiper Belt, and 172,800 s (48.0 hours) at Voyager 1 (25.9 billion km = 173.13 AU = 1.00 light-day): a 6.65×10⁷× jump",
+      "data_value": "all one-way light times in the 18-milestone spaceflight ledger doubled: 172,800 ÷ 0.0026 = 6.646×10⁷× (8.64×10⁷× from Gemini's 2.0 ms)",
+      "source": "18-milestone off-world computing evolution ledger and 2026 six-zone inventory",
+      "verdict": "matches",
+      "note": "Ratio of round-trip light time to local hazard time reaches 3.57 for Mars landing, 2,060 for DART and 750,000 for the Ingenuity rotorcraft."
+    },
+    {
+      "claim": "Radio downlink bandwidth collapses 1.56 trillion times from orbital laser meshes to Voyager 1, forcing onboard edge compression up to 15,000 operations per transmitted bit.",
+      "section": "Abstract; Section 3.2, Table 2; Figure 3A",
+      "paper_value": "2.50×10¹⁴ bits/s in low-orbit optical meshes down to 160 bits/s from Voyager 1 (1.5625×10¹²× drop = 12.19 orders); compute-to-downlink ratio hits 750 ops/bit on Perseverance (2 Mbps relay), 1,250 ops/bit on Galileo's 160 bps low-gain antenna rescue, 2,750 ops/bit on Mars Pathfinder, and 15,000 ops/bit on New Horizons at 1,000 bits/s",
+      "data_value": "2.50×10¹⁴ ÷ 160 = 1.5625×10¹²; Perseverance 1.5×10⁹ ÷ 2.0×10⁶ = 750; Galileo 2.0×10⁵ ÷ 160 = 1,250; Pathfinder 2.2×10⁷ ÷ 8.0×10³ = 2,750; New Horizons 1.5×10⁷ ÷ 1.0×10³ = 15,000",
+      "source": "18-milestone off-world computing evolution ledger",
+      "verdict": "matches",
+      "note": "Every mission's edge-compression ratio is the exact quotient of its compute and downlink columns."
+    },
+    {
+      "claim": "Across launch-era spacecraft from Explorer 1 in 1958 to DART in 2022, onboard computing grew exponentially with a three-year doubling time while lagging terrestrial silicon by five to six orders in energy efficiency.",
+      "section": "Section 4.1–4.3, Table 3; Figure 2B",
+      "paper_value": "16 launch-era milestones (1958–2022): log10(ops/s) = −190.50 + (0.0987 ± 0.0081) × year, R² = 0.914 (doubling every 3.05 years); radiation-hardened RAD750 rovers achieve 3.64×10⁶ ops/J (Curiosity) to 1.15×10⁷ ops/J (Perseverance), lagging Nvidia H100 by 1.22×10⁵× to 3.88×10⁵× and Apple M4 by 6.59×10⁵× to 2.09×10⁶×",
+      "data_value": "OLS on the 16 launch-year rows of the off-world evolution ledger gives slope 0.0987 ± 0.0081, R² = 0.9136 (log10(2) ÷ 0.0987 = 3.05 yr); 1.41×10¹² ÷ 1.1538×10⁷ = 1.222×10⁵×; 7.60×10¹² ÷ 1.1538×10⁷ = 6.587×10⁵×",
+      "source": "18-milestone off-world computing evolution ledger and 33-substrate hardware benchmark ledger",
+      "verdict": "matches",
+      "note": "Quantifies the exact energetic tax of radiation-hardened 150–250 nm lithography plus whole-spacecraft bus power."
+    },
+    {
+      "claim": "Solar flux drops nearly thirty-thousand-fold by Voyager 1's orbit, while 49 years of plutonium-238 decay and thermocouple wear cut Voyager 1's power from 470 watts to 215 watts.",
+      "section": "Abstract; Table 2; Section 4.2",
+      "paper_value": "1,361 W/m² at 1 AU to 586 W/m² at Mars, 50.3 W/m² at Jupiter, 14.8 W/m² at Saturn, 0.330 W/m² at New Horizons (64.2 AU) and 0.0454 W/m² at Voyager 1 (173.13 AU, a 29,974× drop); Table 2 distinguishes the 1977 twin-probe Voyager 1 & 2 launch row (24,000 ops/s combined, 470 W initial RTG, 5.36×10⁸ bits digital tape) from 2026 single-probe Voyager 1 (12,000 ops/s, 215 W remaining RTG = 55.8 ops/J, 2.00×10⁹ bits including its ~1.5×10⁹-bit analog Golden Record)",
+      "data_value": "173.13² = 29,974×; 470 W / 24,000 ops/s in the 1977 twin-probe row and 215 W / 12,000 ops/s (55.81 ops/J) / 2.00×10⁹ bits in the 2026 single-probe Voyager 1 row",
+      "source": "18-milestone off-world computing evolution ledger and inverse-square solar constant",
+      "verdict": "matches",
+      "note": "Table 2's footnote explicitly reconciles the 1977 twin-probe digital-tape benchmark against the 2026 single-probe Voyager 1 plus Golden Record total."
+    },
+    {
+      "claim": "Pairing commercial mobile processors with radiation-tolerant FPGA voting and deep-space optical lasers lifts efficiency 275-fold on Mars and downlink speed 1.67 million-fold over Voyager 1.",
+      "section": "Abstract; Section 5.1; Figure 3",
+      "paper_value": "Mars Ingenuity helicopter burst (2.0×10¹⁰ ops/s at ~20 W on Snapdragon 801 + dual ProASIC3 FPGA voting) reaches 1.00×10⁹ ops/J (275× Curiosity bus); Psyche's 1,550 nm Deep Space Optical Communications link delivers 267 Mbps at 31 million km (1.67×10⁶× Voyager 1's 160 bps and 133.5× Mars 2 Mbps UHF relay)",
+      "data_value": "267×10⁶ bps in the 2022 asteroid/deep-space optical row ÷ 160 bps = 1.669×10⁶×; Ingenuity 2×10¹⁰ ops/s burst noted in the Perseverance/Ingenuity milestone row",
+      "source": "18-milestone off-world computing evolution ledger; Balaram et al. 2021; Biswas et al. 2024",
+      "verdict": "matches",
+      "note": "Shows how bicameral fault-voted avionics and near-infrared lasers reopen the deep-space bottleneck."
+    }
+  ],
+  "rationale": [
+    {
+      "step": "Finite light speed makes real-time human or Earth-cloud control physically impossible whenever round-trip delay exceeds hazard timescales.",
+      "assessment": "holds",
+      "note": "Round-trip delay divided by hazard time exceeds unity from lunar descent (1.28) to Mars rotorcraft flight (750,000)."
+    },
+    {
+      "step": "Crossing the magnetopause imposes a discrete cosmic-ray silicon gate while rocket mass limits thin deep-space fleet size and keep 1977 hardware flying at the heliopause.",
+      "assessment": "holds",
+      "note": "Verified by the 99.99941% Earth-orbit share, flat 2.22×10⁸–3.89×10⁸ operations/s/craft across Zones 2–5, and the five-to-six-order efficiency gap between RAD750 rovers and 3–4 nm commercial NPUs."
+    },
+    {
+      "step": "Bicameral avionics (radiation-hardened watchdog plus commercial NPU/FPGA compute) and optical laser links provide the physical escape route for outer-moon and interstellar probes.",
+      "assessment": "holds",
+      "note": "Demonstrated in flight by Mars Ingenuity, Perseverance's vision FPGA and Psyche's 267 Mbps optical transceiver."
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion": "All off-world computing in 2026 equals roughly one ten-millionth of Earth's chip throughput, with 99.99941 percent concentrated inside Earth's magnetosphere.",
+      "assessment": "supported",
+      "note": "Directly computed from the 2026 six-zone off-world inventory and global digital device inventory ledgers."
+    },
+    {
+      "conclusion": "All 41 active interplanetary and interstellar spacecraft combined execute fewer operations per second than one smartphone neural engine, with per-probe interplanetary compute flat near 0.2–0.4 giga-ops/s and onboard edge compression reaching 15,000 operations per bit.",
+      "assessment": "supported",
+      "note": "Confirmed across all five deep-space zones and all 18 historical mission milestones."
+    },
+    {
+      "conclusion": "Exploring ocean worlds and nearby stars requires pairing fault-voted bicameral processors with nuclear power and long-lived passive archives.",
+      "assessment": "supported",
+      "note": "Follows directly from the autonomy number scaling to 10⁴–10⁵ at Europa/Enceladus and 2.76×10¹¹ at Alpha/Proxima Centauri."
+    }
+  ],
+  "inconsistencies": [],
+  "bottom_line": "Every zone sum, exact magnetospheric share (99.99941%), strict geometric-mean six-zone slope (−1.257 ± 0.308, p = 0.0151), flat interplanetary per-spacecraft compute plateau (2.22×10⁸ to 3.89×10⁸ operations/s/craft), deep-space total (1.12×10¹⁰ operations/s across 41 probes), light-time ratio, downlink collapse factor, edge-compression ratio and radiation efficiency penalty in Paper 10 recomputes directly from the project's underlying inventories and benchmark ledgers. Readers should note that zone-level Earth-orbit figures (17,500 active satellites, 1.90×10¹⁵ operations/s) are bounded fleet estimates rather than per-satellite telemetry.",
+  "revised": "Standardized Zone 4 to its strict geometric-mean distance (updating the 6-zone regression to slope −1.257 ± 0.308, R² = 0.8064, p = 0.0151), decomposed the zone-sum slope into the 4.75×10⁵× magnetopause step, flat Zones 2–5 per-spacecraft compute (2.22×10⁸–3.89×10⁸ ops/s/craft; active-probe slope p = 0.285), fleet-count thinning, and 1977 Voyager longevity, synced the exact 99.99941% Zone 1 share and 17,541-craft totals, added the M7-versus-M17 Voyager footnote, and eliminated all figure callout collisions."
+}

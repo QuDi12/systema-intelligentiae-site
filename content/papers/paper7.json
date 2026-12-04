@@ -1,0 +1,100 @@
+{
+  "id": 7,
+  "title": "The Universal Sensory Edge-Compression Law, 10D Optical Tradeoffs, and the 10^8-Fold Invariant Executive Funnel Across Biological and Neuromorphic Vision",
+  "plain_title": "Why eyes compress vision before it reaches the brain",
+  "thesis": "Photoreceptors burn superlinear power and optic nerves are narrow cables, so eyes must compress raw visual data up to 222-fold at the edge — feeding a conscious working-memory bottleneck that has stayed near 11 to 50 bits per second for 600 million years.",
+  "summary": "The paper links 36 biological, prosthetic, silicon and space visual systems across ten optical dimensions with 42 brain stages and 30 sensory-to-executive milestones over 600 million years within the 750-entity, 68-moment atlas. Across all 31 active animal eyes, eye power rises faster than raw photoreceptor bitrate (slope 1.234) while retinal layers compress output along a 0.243 power law of receptor count. Standardized ten-dimensional principal component analysis shows that brains scale along one unified generalist axis (88.9 percent on the first component) whereas eyes fracture across optical and metabolic trade-offs (69.5 percent across all 36 visual systems, 70.7 percent across 35 active systems, and 76.8 percent across 31 biological eyes), and neuromorphic event cameras achieve 1.25 nanojoules per output bit — four times leaner than the human retina.",
+  "claims": [
+    {
+      "claim": "Across all 31 active biological eyes, ocular metabolic power grows superlinearly with raw photoreceptor bitrate.",
+      "section": "Abstract; Section 2.2; Figure 1A",
+      "paper_value": "log10(eye power in mW) = (−8.992 ± 0.368) + (1.234 ± 0.051) × log10(raw bits/s), r = +0.976, R² = 0.953, p = 9.33×10⁻²¹ (all 35 active biological + silicon sensors: slope +1.214 ± 0.081, R² = 0.872); swordfish warms its 90 mm eye +14 °C at 1,500 mW for 42 Hz pursuit, while blind Pachón cavefish shrinks its eye to 0.02 mW (0/0 undefined compression) to save ~15% juvenile resting energy",
+      "data_value": "OLS on the 31 active biological rows of the 10D eye ledger: slope +1.2344 ± 0.0511, intercept −8.9920 ± 0.3685, r = +0.9760, R² = 0.9526, p = 9.33×10⁻²¹; swordfish 1,500 mW and cavefish 0.02 mW match verbatim",
+      "source": "eye_evolution_10d.csv; ledgers/eyes_funnel.csv; Fritsches et al. 2005; Moran, Softley and Warrant 2015",
+      "verdict": "matches",
+      "note": "Every tenfold rise in raw visual bitrate costs a 17.2-fold rise in peripheral eye power."
+    },
+    {
+      "claim": "Because raw receptor bitrate grows steeper with receptor count than optic-nerve output, peripheral retinal compression obeys a 0.243 power law of photoreceptor count.",
+      "section": "Abstract; Section 2.3; Figure 1B–D",
+      "paper_value": "across 31 active biological eyes: raw bitrate slope +0.802 ± 0.063 (R² = 0.848) minus optic-nerve slope +0.559 ± 0.055 (R² = 0.783) = compression slope +0.243 ± 0.014 (intercept +0.047, r = +0.954, R² = 0.911, p = 9.06×10⁻¹⁷), and layer-depth power +2.57 ± 0.26 (R² = 0.790) — reaching 114× in humans (1.0×10⁹ → 8.75×10⁶ bits/s across 5 layers at 45 mW) and 222× in the wedge-tailed eagle (140 cycles/deg)",
+      "data_value": "0.8022 − 0.5594 = 0.2428; direct OLS of log10 compression ratio against log10 photoreceptor count gives +0.2427 ± 0.0141, R² = 0.9109, p = 9.06×10⁻¹⁷; retinal layer slope +2.5720 ± 0.2598, R² = 0.7904; human 114×, eagle 222×",
+      "source": "eye_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Exact exponent closure links photoreceptor proliferation, optic-foramen cable throttling and retinal edge pooling."
+    },
+    {
+      "claim": "Ten-dimensional brain evolution collapses onto one generalist axis (88.9 percent variance), whereas ten-dimensional eye evolution splits across optical and metabolic trade-offs (69.5 to 76.8 percent across subsets).",
+      "section": "Abstract; Section 3; Tables 1–2; Figure 2",
+      "paper_value": "standardized 10D Brain PCA (N = 42): first component 88.87%, second 6.23%, third 2.85% (all 45/45 pairwise correlations ≥ +0.635, mean +0.874); standardized 10D Eye PCA (N = 36): first component 69.51%, second 11.03%, third 7.94% (active visual systems N = 35: PC1 = 70.74%, PC2 = 9.64%, PC3 = 8.33%; active biological eyes N = 31: PC1 = 76.75%, still 12.1 percentage points below Brain PC1), with energetic efficiency anti-correlating across all nine other visual dimensions (toolkit −0.789 in N = 36 and −0.839 in N = 35; optics −0.582 and −0.808; acuity −0.566 and −0.758)",
+      "data_value": "correlation-matrix eigenvalues on the 42-row 10D brain table give 8.8870 (88.87%), 0.6233 (6.23%), 0.2853 (2.85%); on the 10D eye table give 69.51% (N = 36), 70.74% (N = 35 active), and 76.75% (N = 31 active biological), with all nine off-diagonal efficiency correlations negative in both N = 36 and N = 35",
+      "source": "brain_evolution_10d.csv and eye_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Subset checks confirm that optical Pareto fracturing holds across active biological eyes alone as well as across the full 36-system matrix."
+    },
+    {
+      "claim": "Across all 31 active biological eyes, flicker-fusion frequency equals the exact inverse of integration time and spatial acuity satisfies the Nyquist half-cycle sampling bound.",
+      "section": "Section 3; Figure 2D",
+      "paper_value": "log10(flicker Hz) = 3.000 − 1.000 × log10(integration ms), R² = 1.000 across N = 31 biological eyes (and N = 35 active systems); acuity (cycles/deg) × inter-receptor angle (deg) = 0.500; fast f/0.72–0.85 nocturnal optics (hawkmoth, tarsier, spookfish) trade resolution for photon capture against eagle f/1.7 (140 cpd) and James Webb f/20.2 (36,000 cpd)",
+      "data_value": "slope −1.0001 ± 0.0001, intercept +3.0002, R² = 1.0000; acuity multiplied by inter-receptor angle equals 0.5000 across all active rows of the 10D eye ledger",
+      "source": "eye_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Confirms internal physical consistency across all temporal and angular metrics in the 10D eye dataset."
+    },
+    {
+      "claim": "Over 600 million years of animal evolution, raw sensory input climbed seven orders of magnitude while conscious working-memory ingest stayed nearly flat near 11 to 50 bits per second.",
+      "section": "Abstract; Section 4.1; Table 3; Figure 3A",
+      "paper_value": "across N = 29 positive-neuron milestones (including 139,255 FlyWire fruit-fly neurons, 1.00×10⁹ T. rex neurons, and the 8.1-billion-human mesh at 6.97×10²⁰ neurons and 162 GW cerebral power): raw sensory bitrate scales as neurons^0.759 ± 0.051 (R² = 0.891; N = 24 individual biological nervous systems: neurons^0.676 ± 0.046, R² = 0.908), afferent nerves as neurons^0.685 ± 0.075 (R² = 0.757; N = 24: neurons^0.495 ± 0.057, R² = 0.774), and working-memory ingest as neurons^0.025 ± 0.006 (N = 24: neurons^0.042 ± 0.006; 11.0 to 47.6 bits/s in hominins, 48.1 in octopus and dolphin, ceiling 50.0 bits/s) — a 2.32×10⁸× to 2.42×10⁸× hominin executive funnel",
+      "data_value": "OLS on the 29 positive-neuron rows of the sensory-funnel time series gives raw slope +0.7589 ± 0.0511 (R² = 0.8909), afferent slope +0.6847 ± 0.0747 (R² = 0.7566), working-memory slope +0.0250 ± 0.0060 (R² = 0.3907), and funnel slope +0.7339 ± 0.0481 (R² = 0.8960); N = 24 individual organisms give +0.6756, +0.4952, +0.0424, and funnel +0.6332 (R² = 0.9156); 1.15×10¹⁰ ÷ 47.6 = 2.42×10⁸×",
+      "source": "neural_sensory_evolution_timeseries.csv",
+      "verdict": "matches",
+      "note": "Resolves the 10-to-50 bits/s human behavioral paradox as a universal single-body motor-policy funnel across both individual organisms and hybrid collectives."
+    },
+    {
+      "claim": "Unheated crown vertebrate retinas spend 2 to 8 nanojoules per compressed output bit, while neuromorphic event cameras drop to 1.25 nanojoules per bit.",
+      "section": "Abstract; Section 5, Table 4; Figure 3B",
+      "paper_value": "vertebrate band 2.00 to 8.00 nJ/bit (chameleon 2.00, songbird 2.67, eagle 3.61, macaque 4.38, human 5.14, tarsier 7.20, T. rex 7.92, barn owl 8.00 nJ/bit; median 3.99 nJ/bit); stacked BSI-CMOS + 3 nm ISP (475× at 850 mW): 7.08 nJ/bit; Prophesee neuromorphic DVS (500× at 25 mW): 1.25 nJ/bit (4.1× below human retina, 5.7× below stacked CMOS); PRIMA implant: 500 nJ/bit; swordfish heated eye: 375 nJ/bit; James Webb: 7.14×10⁻⁵ J/bit",
+      "data_value": "dividing sensor power in watts by compressed output bitrate in the 10D eye ledger reproduces 5.143 nJ (human), 3.611 nJ (eagle), 7.083 nJ (BSI-CMOS), 1.250 nJ (DVS), 500.0 nJ (PRIMA), 375.0 nJ (swordfish) and 7.143×10⁻⁵ J (James Webb)",
+      "source": "eye_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Sending asynchronous log-contrast events only when pixels change beats synchronous full-frame readout and matches retinal edge design."
+    }
+  ],
+  "rationale": [
+    {
+      "step": "Maintaining rapid graded potentials and dark currents makes raw photoreception superlinearly expensive in ATP, forcing animals to pool and whiten signals before the optic nerve.",
+      "assessment": "holds",
+      "note": "Verified by both the +1.234 metabolic power exponent across 31 eyes and the 15% juvenile metabolic savings in eyeless cavefish."
+    },
+    {
+      "step": "Diffraction, f-number photon flux and integration time impose hard physical trade-offs on eyes that brains avoid through modular cortical/pallial scaling.",
+      "assessment": "holds",
+      "note": "Captured quantitatively by the 12.1-to-19.4-percentage-point gap between Brain PC1 (88.87%) and Eye PC1 (69.51% overall, 70.74% active, 76.75% biological)."
+    },
+    {
+      "step": "A unitary organism can steer only one body trajectory at a time, keeping central executive decision rates near 10 to 50 bits per second even as unconscious sensory world-modelling climbs past 10 billion bits per second.",
+      "assessment": "holds",
+      "note": "Directly explains the 0.025–0.042 working-memory slope across 600 million years and yields a falsifiable prediction for eight-armed octopuses."
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion": "Retinal edge compression scales predictably as photoreceptor count to the 0.243 power across animal evolution, reaching 114× in humans and 222× in eagles.",
+      "assessment": "supported",
+      "note": "Confirmed across all 31 active biological eyes in the 10D eye dataset (R² = 0.911)."
+    },
+    {
+      "conclusion": "Human consciousness's ~40–50 bits/s speed limit is a 600-million-year bilaterian control invariant rather than a quirk of human cortex, paired with a 10⁸-fold peripheral-to-central compression funnel.",
+      "assessment": "supported",
+      "note": "Supported across both the 29 positive neural milestones and the 24 individual biological nervous systems in the sensory time series."
+    },
+    {
+      "conclusion": "Asynchronous neuromorphic event sensors (1.25 nJ per output bit) already surpass vertebrate retinas (2–8 nJ/bit) and frame-based CMOS cameras (7.1 nJ/bit) in edge-compression efficiency.",
+      "assessment": "supported",
+      "note": "Directly computed from measured sensor power and compressed output bitrates across the 10D visual ledger."
+    }
+  ],
+  "inconsistencies": [],
+  "bottom_line": "All scaling slopes, ten-dimensional principal component eigenvalues (including active N = 35 and biological N = 31 subset checks), pairwise correlation matrices, 600-million-year funnel exponents (across both N = 29 milestones and N = 24 individual organisms) and nanojoule-per-bit sensor benchmarks in Paper 7 recompute directly from the project's canonical visual, brain and sensory-funnel datasets. Readers should keep in mind that raw photoreceptor bitrate is an analog pre-pooling channel-capacity upper bound, distinct from spike-coded optic-nerve mutual information and serial working-memory ingest, as Section 1 explicitly defines.",
+  "revised": "On 2–3 December 2026, Paper 7 was synchronized with the 750-entity deduplicated atlas and updated neural time series: blind cavefish compression was marked undefined (0/0), active (N = 35, PC1 = 70.74%) and biological (N = 31, PC1 = 76.75%) PCA sensitivity checks were added, Table 3 catalog IDs and neuron/power anchors (FlyWire 139,255, T. rex 1.0×10⁹, Corvus 0.22 W, and the 8.1-billion-human mesh at 6.97×10²⁰ neurons and 162 GW) plus recomputed N = 29 and N = 24 funnel regressions were updated, PRIMA (Palanker et al. 2020, 2022) and CMOS/BSI (Fossum & Hondongwa 2014; Fontaine 2019) references were finalized, and Figures 1–3 were regenerated with zero label collisions."
+}

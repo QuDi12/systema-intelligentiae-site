@@ -16,13 +16,23 @@
     '<div class="links">' + m.epochs.map(id => { const i = X.IDX[id], st = X.STOP[id]; return '<a href="journey.html#' + id + '">See it at ' + X.fmtShort(X.E[i].t) + ' (' + esc(st ? st.who : X.titleOf(i)) + ') →</a>'; }).join('') + '</div>' +
     '<p class="src">Sources: ' + esc(m.sources) + '</p></article>').join('');
 
-  $('levels').innerHTML = Object.keys(X.EPI).map(key => {
-    const lv = X.EPI[key];
-    const rows = X.E.filter(e => e.epi === key);
-    const range = rows.length ? X.fmtShort(rows[0].t) + (rows.length > 1 ? ' → ' + X.fmtShort(rows[rows.length - 1].t) : '') + ' · ' + rows.length + (rows.length === 1 ? ' moment' : ' moments') : '';
-    return '<div class="level"><span class="meter" aria-hidden="true">' + [1, 2, 3, 4].map(n => '<i class="' + (n <= lv.lvl ? 'on' : '') + '"></i>').join('') + '</span>' +
-      '<h3>' + lv.label + '</h3><p>' + lv.about + '</p><span class="range">' + range + '</span><code class="x-only mono" style="font-size:12px;color:var(--ink-3)">' + esc(key) + '</code></div>';
-  }).join('');
+  const KID_LVL = {
+    1: ['Smart rock guesses', 'No bones are left from this far back! Scientists use old rock clues to make careful guesses.'],
+    2: ['Fossils & animal cousins', 'Backed up by real dinosaur bones, shell fossils, and living animals!'],
+    3: ['Old tools & writing', 'Backed up by real stone tools, campfire ashes, mud tablets, and old books!'],
+    4: ['Counted today!', 'Measured right now with ships, satellites, and microscopes!']
+  };
+  function renderLevels() {
+    const kids = X.isKids && X.isKids();
+    $('levels').innerHTML = Object.keys(X.EPI).map(key => {
+      const lv = X.EPI[key], kl = KID_LVL[lv.lvl];
+      const rows = X.E.filter(e => e.epi === key);
+      const range = rows.length ? X.fmtShort(rows[0].t) + (rows.length > 1 ? ' → ' + X.fmtShort(rows[rows.length - 1].t) : '') + ' · ' + rows.length + (rows.length === 1 ? ' moment' : ' moments') : '';
+      return '<div class="level"><span class="meter" aria-hidden="true">' + [1, 2, 3, 4].map(n => '<i class="' + (n <= lv.lvl ? 'on' : '') + '"></i>').join('') + '</span>' +
+        '<h3>' + esc(kids && kl ? kl[0] : lv.label) + '</h3><p>' + esc(kids && kl ? kl[1] : lv.about) + '</p><span class="range">' + range + '</span><code class="x-only mono" style="font-size:12px;color:var(--ink-3)">' + esc(key) + '</code></div>';
+    }).join('');
+  }
+  renderLevels();
 
   const GL = {
     cells: 'Every living cell on Earth: bacteria, archaea, plant, fungus and animal cells. Dead wood is not counted.',
@@ -36,14 +46,36 @@
     ptot: 'All power used by life plus all power used by human technology.',
     grp: 'The largest group that coordinates as one: a biofilm, an ant colony, a city, a planet.'
   };
+  const KID_GL = {
+    cells: 'Every living cell on Earth—tiny germs, leaves, mushrooms, worms, whales, and you!',
+    hcopy: 'All DNA recipe books inside all living cells on Earth, counting every single copy!',
+    hdiv: 'Only the DIFFERENT DNA recipes—like counting different book titles in a library, not extra copies!',
+    mact: 'Right-now memory that vanishes if power stops—like what you are thinking about this second!',
+    cbio: 'Tiny helper jobs clicking inside living cells every second.',
+    cneu: 'Fast messages zipping between nerve cells in all bugs, fish, birds, and mammals every second!',
+    cdig: 'Math steps that phones, laptops, and computers are actually doing right now.',
+    mexo: 'Ideas saved outside our heads: stone tools, cave art, mud tablets, books, and hard drives!',
+    ptot: 'All the food, sunlight, and electricity used by living things and machines together.',
+    grp: 'The biggest team working together—from a million-ant home to all 8 billion people on Earth!'
+  };
   const EXTRA_GL = [
-    { label: 'Single-system complexity (1 unit)', color: 'var(--s-entity)', sym: 'C_max,entity · ops/s', col: 'c_max_entity_ops_sec',
-      text: 'How many operations ONE individual cell, tree, animal or supercomputer processes per second (~850/s in one bacterium vs. ~1.5×10¹⁴/s in one human brain vs. 3×10²⁰/s in one frontier AI cluster).' },
-    { label: 'Complexity lead over a microbe', color: 'var(--c-cpu)', sym: 'σ_Gould · digits (log₁₀)', col: 'gould_variance_right_tail',
-      text: 'Orders-of-magnitude gap between the most capable single entity alive and a typical bacterium (~17.5 digits in 2026). Tracks complexity growth while most cells remain bacteria.' }
+    { label: 'Single-system complexity (1 unit)', kidLabel: 'Speed of ONE single thinker', color: 'var(--s-entity)', sym: 'C_max,entity · ops/s', col: 'c_max_entity_ops_sec',
+      text: 'How many operations ONE individual cell, tree, animal or supercomputer processes per second (~850/s in one bacterium vs. ~1.5×10¹⁴/s in one human brain vs. 3×10²⁰/s in one frontier AI cluster).',
+      kidText: 'How fast ONE single thing works by itself: one tiny germ vs. your brain vs. one giant supercomputer!' },
+    { label: 'Complexity lead over a microbe', kidLabel: 'How far ahead of one tiny germ', color: 'var(--c-cpu)', sym: 'σ_Gould · digits (log₁₀)', col: 'gould_variance_right_tail',
+      text: 'Orders-of-magnitude gap between the most capable single entity alive and a typical bacterium (~17.5 digits in 2026). Tracks complexity growth while most cells remain bacteria.',
+      kidText: 'How many times faster the biggest single thinker is than one germ—even though 97 out of 100 cells on Earth are still germs!' }
   ];
-  $('gloss').innerHTML = X.GAUGES.map(g => '<div class="gloss"><b><span class="dot" style="background:' + g.color + ';margin-right:8px"></span>' + g.label + '</b><p>' + GL[g.k] + (X.COLOF[g.k] ? ' <button type="button" class="num-link" data-num="' + X.COLOF[g.k] + '">Where today’s value comes from</button>' : '') + '</p><code class="x-only">' + g.sym + (g.unit ? ' · ' + g.unit : '') + '</code></div>').join('') +
-    EXTRA_GL.map(x => '<div class="gloss"><b><span class="dot" style="background:' + x.color + ';margin-right:8px"></span>' + esc(x.label) + '</b><p>' + esc(x.text) + ' <button type="button" class="num-link" data-num="' + x.col + '">Where today’s value comes from</button> · <a href="atlas.html#systems-db">Browse all systems →</a></p><code class="x-only">' + esc(x.sym) + '</code></div>').join('');
+  function renderGloss() {
+    const kids = X.isKids && X.isKids();
+    $('gloss').innerHTML = X.GAUGES.map(g => '<div class="gloss"><b><span class="dot" style="background:' + g.color + ';margin-right:8px"></span>' + g.label + '</b><p>' + esc(kids && KID_GL[g.k] ? KID_GL[g.k] : GL[g.k]) + (X.COLOF[g.k] ? ' <button type="button" class="num-link" data-num="' + X.COLOF[g.k] + '">' + (kids ? 'Picture today’s number' : 'Where today’s value comes from') + '</button>' : '') + '</p><code class="x-only">' + g.sym + (g.unit ? ' · ' + g.unit : '') + '</code></div>').join('') +
+      EXTRA_GL.map(x => '<div class="gloss"><b><span class="dot" style="background:' + x.color + ';margin-right:8px"></span>' + esc(kids ? x.kidLabel : x.label) + '</b><p>' + esc(kids ? x.kidText : x.text) + ' <button type="button" class="num-link" data-num="' + x.col + '">' + (kids ? 'Picture today’s number' : 'Where today’s value comes from') + '</button> · <a href="atlas.html#systems-db">Browse all systems →</a></p><code class="x-only">' + esc(x.sym) + '</code></div>').join('');
+  }
+  renderGloss();
+  document.addEventListener('si:mode', () => {
+    renderLevels();
+    renderGloss();
+  });
 
   const EQ = [
     ['1. State of the planet', 'Ψ(t) = ( H_copy, H_div, H_sel, M_active, M_passive, C_biochem, C_neural, C_digital,exec, P_total, Φ_persist )', 'Ten quantities in four unit families, never summed into one score.'],

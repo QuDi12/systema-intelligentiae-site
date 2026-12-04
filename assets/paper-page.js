@@ -1,4 +1,4 @@
-// The six papers behind the site: visual synthesis cards, list, and full paper view with live figures and independent check.
+// The eleven papers behind the site: visual synthesis cards, list, and full paper view with live figures and independent check.
 (function () {
   'use strict';
   const X = window.SIX, esc = X.esc, P = (window.SI_PAPERS || []).slice().sort((a, b) => a.id - b.id);
@@ -64,14 +64,56 @@
         '<text x="212" y="47" text-anchor="end" style="font:700 10px var(--body);fill:var(--ink)">15 ZB · 8.3 yr life</text>';
       return { kpi: '1.2×10²³ bits · 9.96×10²³ bit-yr · 15-order density leap', svg: out };
     }
-    // Paper 5: superlinear outside memory vs polity size (slope 2.10)
-    const bars = [1.4, 2.2, 3.5, 4.3, 4.9, 7.8, 8.5, 9.9];
-    let out = '';
-    bars.forEach((v, i) => {
-      const h = (v / 10) * 38, x = 10 + i * 25;
-      out += '<rect x="' + x + '" y="' + (44 - h).toFixed(1) + '" width="18" height="' + h.toFixed(1) + '" rx="2" style="fill:var(--l-grp)"/>';
-    });
-    return { kpi: '22 collectives · ~127× outside memory per 10× people', svg: out };
+    if (id === 5) {
+      // Paper 5: superlinear outside memory vs polity size (slope 2.10)
+      const bars = [1.4, 2.2, 3.5, 4.3, 4.9, 7.8, 8.5, 9.9];
+      let out = '';
+      bars.forEach((v, i) => {
+        const h = (v / 10) * 38, x = 10 + i * 25;
+        out += '<rect x="' + x + '" y="' + (44 - h).toFixed(1) + '" width="18" height="' + h.toFixed(1) + '" rx="2" style="fill:var(--l-grp)"/>';
+      });
+      return { kpi: '22 collectives · ~127× outside memory per 10× people', svg: out };
+    }
+    if (id === 6) {
+      // Genomic 2e8-bit ceiling + maturation slope 0.313
+      const out = '<line x1="72" y1="6" x2="72" y2="44" style="stroke:var(--c-store);stroke-width:1.6;stroke-dasharray:3 2"/>' +
+        '<path d="M12 39 L72 39 L208 10" style="stroke:var(--c-wire);stroke-width:2.3;fill:none"/>' +
+        '<circle cx="72" cy="39" r="4" style="fill:var(--c-store)"/>' +
+        '<text x="76" y="15" style="font:600 9.5px var(--body);fill:var(--ink-3)">Fly 1:1 DNA</text>' +
+        '<text x="210" y="45" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">1.7×10⁶× AI gap</text>';
+      return { kpi: '1:1 fly crossover · 0.313 childhood slope · 1.7×10⁶× AI gap', svg: out };
+    }
+    if (id === 7) {
+      // Sensory funnel: 10^10 raw -> 10^7 optic -> 47.5 bits/s conscious
+      const out = '<polygon points="10,8 90,18 90,32 10,42" style="fill:var(--c-io);opacity:0.32"/>' +
+        '<polygon points="90,18 160,22 160,28 90,32" style="fill:var(--c-wire);opacity:0.55"/>' +
+        '<line x1="160" y1="25" x2="212" y2="25" style="stroke:var(--ink);stroke-width:2.6"/>' +
+        '<text x="12" y="16" style="font:600 9.5px var(--body);fill:var(--ink-3)">10¹⁰ b/s raw</text>' +
+        '<text x="212" y="44" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">~48 b/s mind</text>';
+      return { kpi: '36 eyes · 0.243 compression law · 2.4×10⁸× funnel', svg: out };
+    }
+    if (id === 8) {
+      // Three-phase O2 & Cenozoic cooling envelope
+      const out = '<path d="M10 40 L75 37 L135 22 L210 18" style="stroke:var(--c-power);stroke-width:2;fill:none"/>' +
+        '<path d="M125 38 L168 25 L210 8" style="stroke:var(--c-wire);stroke-width:2.4;fill:none"/>' +
+        '<text x="12" y="16" style="font:600 9.5px var(--body);fill:var(--ink-3)">O₂ + cooling</text>' +
+        '<text x="210" y="45" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">R² = 0.81 headroom</text>';
+      return { kpi: '68 moments · Cenozoic cooling R²=0.81 · 100% frontier survival', svg: out };
+    }
+    if (id === 9) {
+      // Inverse error-vs-blueprint slopes (-0.90 bio, -1.34 fab)
+      const out = '<path d="M14 14 L185 38" style="stroke:var(--c-store);stroke-width:2.2;fill:none"/>' +
+        '<path d="M55 8 L208 42" style="stroke:var(--c-cpu);stroke-width:2.2;stroke-dasharray:4 2;fill:none"/>' +
+        '<text x="14" y="45" style="font:600 9.5px var(--body);fill:var(--ink-3)">Cell 100% closed</text>' +
+        '<text x="210" y="16" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">EUV 5×10⁷× faster</text>';
+      return { kpi: '24 constructors · 6×10¹²× J/bit gap · 5×10⁷× EUV speed', svg: out };
+    }
+    // Paper 10: 99.99941% Earth orbit vs 41 deep-space probes
+    const out = '<rect x="10" y="14" width="194" height="16" rx="2" style="fill:var(--c-cpu)"/>' +
+      '<rect x="206" y="14" width="4" height="16" rx="1" style="fill:var(--c-wire)"/>' +
+      '<text x="10" y="44" style="font:600 9.5px var(--body);fill:var(--ink-3)">Orbit 99.9994%</text>' +
+      '<text x="210" y="44" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">41 probes · 1 light-day</text>';
+    return { kpi: '17,541 craft · 41 deep-space < 1 phone NPU · 1 light-day', svg: out };
   }
 
   function renderSynth(cur) {
@@ -113,7 +155,7 @@
         : (p.corrected_docx ? '<a class="btn sm" href="' + p.corrected_docx + '">Corrected manuscript (Word) →</a>' : '') + (p.pdf ? '<a class="btn sm ghost" href="' + p.pdf + '">Original manuscript (PDF)</a>' : '')) + '<a class="btn sm ghost" href="#check' + p.id + '">Jump to the check</a></div></header>' +
       figs +
       '<section id="check' + p.id + '"><h2>Is it right? An independent check</h2><div class="pd-bottom"><span class="sub">Bottom line</span><p>' + esc(p.bottom_line) + '</p><div class="tally">' + tally(c) + '</div></div>' +
-      '<p class="muted">Each of the paper’s ' + n + ' main numbers was recomputed directly from the project’s canonical CSV ledgers (updated 24 November 2026 across all 68 census moments and 975 cataloged systems; automated check, not external peer review).</p></section>' +
+      '<p class="muted">Each of the paper’s ' + n + ' main numbers was recomputed directly from the project’s canonical CSV ledgers (updated 2 December 2026 across all 68 census moments and 975 cataloged systems; automated check, not external peer review).</p></section>' +
       '<section><h3>The numbers</h3><div class="tbl-wrap p-tbl" tabindex="0" role="region" aria-label="Recomputed claims table"><table class="tbl ctab"><thead><tr><th scope="col">Claim</th><th scope="col">Paper says</th><th scope="col">Data gives</th><th scope="col">Verdict</th></tr></thead><tbody>' +
       p.claims.map(x => '<tr class="r-' + x.verdict + '"><td><b>' + esc(x.claim) + '</b><span class="cn">' + esc(x.note) + '</span><span class="cs">' + esc(x.section) + ' · ' + esc(x.source) + '</span></td><td class="n">' + esc(x.paper_value) + '</td><td class="n">' + esc(x.data_value) + '</td><td class="vd v-' + x.verdict + '"><b>' + VERDICT[x.verdict][0] + ' ' + VERDICT[x.verdict][1] + '</b></td></tr>').join('') +
       '</tbody></table></div><p class="note">' + Object.keys(VERDICT).map(k => '<b>' + VERDICT[k][0] + ' ' + VERDICT[k][1] + ':</b> ' + VERDICT[k][2]).join(' ') + '</p></section>' +
@@ -123,7 +165,7 @@
   }
 
   function show(scroll) {
-    const m = /paper(\d)/.exec(location.hash);
+    const m = /paper(\d+)/.exec(location.hash);
     const p = m ? P.find(x => x.id === Number(m[1])) : (P[0] || null);
     renderSynth(p ? p.id : -1);
     list(p ? p.id : -1);
@@ -136,6 +178,6 @@
       if (scroll && m) $('pdoc').scrollIntoView({ block: 'start' });
     }
   }
-  addEventListener('hashchange', () => { if (/^#paper\d$/.test(location.hash) || !location.hash) show(true); });
+  addEventListener('hashchange', () => { if (/^#paper\d+$/.test(location.hash) || !location.hash) show(true); });
   show(false);
 })();

@@ -3,139 +3,139 @@
   "title": "The Speed-Accuracy-Energy Pareto Frontier in Deliberative Biological Nervous Systems and Synthetic Reasoning Models",
   "plain_title": "Thinking longer costs energy, in brains and AI",
   "thesis": "Brains and AI reasoning models both cut their mistakes by thinking longer, and both pay for it in time and energy along a measurable speed-accuracy-energy trade-off.",
-  "summary": "The paper compiles 17 empirical decision-making benchmarks (including 10 paired fast-versus-deliberative speed-accuracy curves) from ultra-fast insect reflexes to rat maze replay, crow tool inspection, ant and honeybee nest quorums, human math competition solving and frontier AI test-time reasoning, alongside all 33 substrates in the hardware table. Across the paired experiments, extending deliberation time consistently boosts log-odds accuracy while multiplying energy cost by active power. Comparing a full AI reasoning run on an 8-GPU node against a human solving the same competition math problem reveals a 56-to-70-fold macroscopic energy gap rooted in synaptic versus GPU+DRAM physics.",
+  "summary": "The paper compiles 17 empirical decision-making benchmarks (including 10 paired fast-versus-deliberative speed-accuracy curves) from ultra-fast insect and fish reflexes to bumblebee foraging, rat sensory accumulation, crow tool inspection, ant and honeybee nest quorums, human math competition solving and frontier AI test-time reasoning, alongside all 33 substrates in the hardware benchmark table. Across the paired experiments, extending deliberation time consistently boosts log-odds accuracy while multiplying energy cost by active power. Comparing a full AI reasoning run on a single eight-GPU node against a human solving the same competition math problem reveals a 56-to-70-fold macroscopic energy gap rooted in synaptic versus GPU and off-chip memory physics.",
   "claims": [
     {
-      "claim": "A test-time AI reasoning run on an eight-H100 node spends 672 kilojoules (OpenAI o1) to 840 kilojoules (DeepSeek-R1) per competition math problem.",
-      "section": "Abstract; Section 3, Table 1; Section 4.2; Figure 2",
-      "paper_value": "8 × 700 W = 5.60 kW node: OpenAI o1 runs 120 s = 6.72×10⁵ J (~82 J per token, lifting AIME accuracy from 9.3% to 74.4%); DeepSeek-R1 runs 150 s = 8.40×10⁵ J (lifting AIME accuracy from 39.2% to 79.8%)",
-      "data_value": "5,600 W × 120 s = 6.72×10⁵ J (9.3% → 74.4%) and 5,600 W × 150 s = 8.40×10⁵ J (39.2% → 79.8%) in deliberation_speed_accuracy_energy.csv; 700 W per H100 matches cleaned_hardware_benchmarks.csv",
-      "source": "deliberation_speed_accuracy_energy.csv and cleaned_hardware_benchmarks.csv",
+      "claim": "A test-time AI reasoning run on a single eight-H100 GPU node spends 672 kilojoules (OpenAI o1) to 840 kilojoules (DeepSeek-R1) per competition math problem.",
+      "section": "Abstract; Section 3, Table 1; Section 4.1; Figure 1",
+      "paper_value": "single 8 × 700 W = 5.60 kW GPU node: OpenAI o1 runs 120 s = 6.72×10⁵ J (~82 J per token, lifting AIME accuracy from 9.3% to 74.4%); DeepSeek-R1 runs 150 s = 8.40×10⁵ J (~70 J per token, lifting AIME accuracy from 39.2% to 79.8%)",
+      "data_value": "5,600 W × 120 s = 6.72×10⁵ J (9.3% → 74.4%) and 5,600 W × 150 s = 8.40×10⁵ J (39.2% → 79.8%) in the 17-benchmark deliberation dataset; 700 W per H100 matches the hardware benchmark table",
+      "source": "17-benchmark deliberation dataset; OpenAI 2024; Guo et al. (DeepSeek-AI) 2025; Nvidia 2022",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: all sections, Table 1 and Figures 1–3 use the exact 5.60 kW 8×H100 node budget."
+      "note": "All sections, Table 1 and Figures 1–3 use the standardized 5.60 kW single eight-H100 GPU node budget (distinguished from a 100,000-GPU multi-user cluster)."
     },
     {
       "claim": "Solving a 10-minute competition math problem on a 20-watt human brain takes 12 kilojoules — making current AI test-time reasoning 56 to 70 times (1.75 to 1.85 orders of magnitude) more energy-intensive per problem.",
-      "section": "Abstract; Section 4.2; Figure 3",
+      "section": "Abstract; Section 4.2; Figure 1B",
       "paper_value": "human 20.0 W × 600 s = 12.0 kJ versus 672 kJ (OpenAI o1, 56.0× = 1.75 orders) and 840 kJ (DeepSeek-R1, 70.0× = 1.85 orders)",
       "data_value": "6.72×10⁵ J ÷ 1.20×10⁴ J = 56.0; 8.40×10⁵ J ÷ 1.20×10⁴ J = 70.0",
-      "source": "deliberation_speed_accuracy_energy.csv (human AIME, OpenAI o1 and DeepSeek-R1 rows)",
+      "source": "17-benchmark deliberation dataset (human AIME, OpenAI o1 and DeepSeek-R1 benchmarks)",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: the earlier contradiction between '56-fold' and 'five orders of magnitude' was resolved everywhere in favour of the exact 56× to 70× macroscopic ratio."
+      "note": "Macroscopic task-matched accounting cleanly separates multi-minute math reasoning (56× to 70×) from sub-second perceptual queries."
     },
     {
       "claim": "At the substrate level, an H100 arithmetic operation costs 71 times more energy than a local cortical postsynaptic event, while an off-chip HBM3 memory fetch costs 20,000 times more.",
-      "section": "Section 4.1; Section 4.2; Figure 3",
+      "section": "Section 4.2; Figure 3",
       "paper_value": "local cortical synapse 0.010 pJ (1.0×10¹⁴ ops/J; versus 0.133 pJ whole-brain amortized human budget = 7.5×10¹² ops/J); Nvidia H100 MAC 0.708 pJ (70.8× local synapse, 5.3× whole-brain amortized); HBM3 DRAM fetch 200 pJ (20,000× local synapse)",
-      "data_value": "1.00×10⁻¹⁴ J (cortical synapse), 7.08×10⁻¹³ J (H100) and 2.00×10⁻¹⁰ J (DRAM) in cleaned_hardware_benchmarks.csv; 20 W ÷ 1.50×10¹⁴/s = 1.33×10⁻¹³ J in neural_sensory_evolution_timeseries.csv",
-      "source": "cleaned_hardware_benchmarks.csv and neural_sensory_evolution_timeseries.csv",
+      "data_value": "1.00×10⁻¹⁴ J (cortical synapse), 7.08×10⁻¹³ J (H100) and 2.00×10⁻¹⁰ J (HBM3 DRAM) in the 33-substrate hardware benchmark table; 20 W ÷ 1.50×10¹⁴/s = 1.33×10⁻¹³ J amortized",
+      "source": "33-substrate hardware benchmark table; Attwell and Laughlin 2001; Horowitz 2014",
       "verdict": "matches",
-      "note": "Both the local cleft energy (0.010 pJ) and the whole-brain amortized synaptic budget (0.133 pJ) are explicitly distinguished and match both project tables."
+      "note": "Both the local cleft energy (0.010 pJ) and the whole-brain amortized synaptic budget (0.133 pJ) are explicitly distinguished."
     },
     {
-      "claim": "Across all 10 paired fast-versus-slow deliberation experiments in the dataset, investing more decision time reliably raises accuracy (log-odds slope 0.54, R² = 0.67 across interior pairs).",
-      "section": "Abstract; Section 2.4; Section 5; Figure 1",
-      "paper_value": "10 of 10 paired tasks show positive accuracy gain (sign test p = 9.77×10⁻⁴); across N = 9 interior probability pairs, log-odds gain = (0.5395 ± 0.1420) × ln(T_slow ÷ T_fast) + 0.5725 (R² = 0.6734, p = 0.0067; all N = 10 slope 0.5695 ± 0.1905, R² = 0.5275)",
-      "data_value": "exact ordinary-least-squares fit on the paired columns of deliberation_speed_accuracy_energy.csv reproduces slope 0.5395 ± 0.1420, intercept 0.5725, R² = 0.6734 (N = 9) and 0.5695 ± 0.1905, R² = 0.5275 (N = 10)",
-      "source": "deliberation_speed_accuracy_energy.csv (10 paired fast-versus-deliberative rows)",
+      "claim": "Across all 10 paired fast-versus-deliberative experiments in the dataset, investing more decision time reliably raises accuracy (log-odds slope 0.54 ± 0.14, R² = 0.67 across interior pairs; 0.570 ± 0.191, R² = 0.528 across all 10).",
+      "section": "Abstract; Section 2.2; Section 5; Table 2; Figure 2A",
+      "paper_value": "10 of 10 paired tasks show positive accuracy gain (sign test p = 9.77×10⁻⁴); across 9 interior probability pairs, log-odds gain has slope 0.5395 ± 0.1420 and intercept 0.5725 ± 0.2935 (R² = 0.6734, p = 0.0067; all 10 pairs slope 0.570 ± 0.191, R² = 0.528)",
+      "data_value": "ordinary-least-squares fit across the paired fast-versus-deliberative rows reproduces slope 0.5395 ± 0.1420, intercept 0.5725 ± 0.2935, R² = 0.6734 (9 interior pairs) and 0.5695 ± 0.1905, R² = 0.5275 (all 10 pairs)",
+      "source": "17-benchmark deliberation dataset (10 paired speed-accuracy curves)",
       "verdict": "matches",
-      "note": "Revised on 24 November 2026: replaced the earlier unreproducible 25-row fit with an exact empirical regression on the 10 paired SAT benchmarks."
+      "note": "Reproducible across both the nine strictly interior baselines and all ten pairs including Jeffreys-smoothed crow metatool inspection."
     },
     {
-      "claim": "The incremental energy spent per bit of error reduction spans more than nine orders of magnitude from fruit-fly sensory integration to frontier LLM reasoning.",
-      "section": "Section 2.4.3; Section 5",
-      "paper_value": "9.41 orders of magnitude, from 1.94×10⁻⁴ J per bit of error reduction in Drosophila FoxP olfactory integration up to 5.02×10⁵ J per bit in DeepSeek-R1 math reasoning",
-      "data_value": "recomputed directly from (E_delib − E_fast) ÷ ΔI_err across the paired rows of deliberation_speed_accuracy_energy.csv: min 1.94×10⁻⁴ J/bit, max 5.02×10⁵ J/bit (span 9.41 orders)",
-      "source": "deliberation_speed_accuracy_energy.csv",
+      "claim": "The incremental energy spent per bit of error reduction spans 9.4 orders of magnitude from bumblebee flower-colour foraging to frontier LLM math reasoning.",
+      "section": "Abstract; Section 5, Table 2; Figure 2B",
+      "paper_value": "9.41 orders of magnitude (2.59×10⁹-fold), from 1.94×10⁻⁴ J per bit of error reduction in bumblebee (Bombus terrestris) flower-colour foraging (0.50 s at 62% → 1.40 s at 83%, 0.25 mW; crow metatool 2.10 J/bit; human 2AFC 3.02 J/bit) up to 5.02×10⁵ J per bit in DeepSeek-R1 math reasoning",
+      "data_value": "(0.00035 J − 0.000125 J) ÷ log2(0.38 ÷ 0.17) = 1.94×10⁻⁴ J/bit minimum (bumblebee) to 5.02×10⁵ J/bit maximum (DeepSeek-R1), spanning 9.41 orders",
+      "source": "17-benchmark deliberation dataset; Chittka et al. 2003; Taylor et al. 2007; Wagenmakers et al. 2008; Guo et al. 2025",
       "verdict": "matches",
-      "note": "Every energy-per-bit value is now computed directly from measured latencies, error rates and power budgets in the ledger."
+      "note": "Every incremental energy-per-bit value is computed directly from measured latencies, error rates and power budgets in Section 5, Table 2."
     },
     {
-      "claim": "A rat accumulating acoustic evidence and hippocampal replay over 0.1 to 1.0 second lifts choice accuracy from 63% to 86% at 0.12 watts whole-brain power.",
-      "section": "Section 3, Table 1; Section 3.2; Figure 2",
-      "paper_value": "0.10 s (12 mJ, 63% accuracy) to 1.00 s (120 mJ, 86% accuracy) at 0.12 W whole rat brain power",
-      "data_value": "0.10 s → 1.00 s, 63% → 86%, 0.12 W, 0.012 J → 0.12 J in deliberation_speed_accuracy_energy.csv",
-      "source": "deliberation_speed_accuracy_energy.csv (Brunton, Botvinick and Brody 2013; Redish 2016) and neural_sensory_evolution_timeseries.csv",
+      "claim": "A rat accumulating acoustic evidence over 0.1 to 1.0 second lifts choice accuracy from 63% to 86% at 0.12 watts whole-brain power.",
+      "section": "Section 3, Table 1; Section 3.2; Figures 1 and 2",
+      "paper_value": "0.10 s (12 mJ, 63% accuracy) to 1.00 s (120 mJ, 86% accuracy, 7.70×10⁻² J/bit) at 0.12 W whole rat brain power",
+      "data_value": "0.10 s → 1.00 s, 63% → 86%, 0.12 W, 0.012 J → 0.12 J in the 17-benchmark deliberation dataset",
+      "source": "Brunton, Botvinick and Brody 2013; Hyder et al. 2013; Redish 2016",
       "verdict": "matches",
-      "note": "Matches both the deliberation ledger and the whole-brain rat power row."
+      "note": "Matches both the Poisson click-accumulation experiment and the awake whole-brain rat glucose budget."
     },
     {
       "claim": "New Caledonian crows pausing 29.6 seconds for pre-action visual inspection achieve 57.1% spontaneous first-trial metatool extraction versus 0% on rapid 3.9-second probing.",
-      "section": "Section 3, Table 1; Section 3.2",
-      "paper_value": "3.9 s (0.39 J, 0% extraction) versus 29.6 s inspection (2.96 J at 0.10 W avian brain power, 57.1% first-trial extraction)",
-      "data_value": "3.9 s → 29.6 s, 0% → 57.1%, 0.10 W, 0.39 J → 2.96 J in deliberation_speed_accuracy_energy.csv",
-      "source": "deliberation_speed_accuracy_energy.csv (Taylor et al. 2007; von Eugen et al. 2022)",
+      "section": "Section 3, Table 1; Section 3.2; Section 5, Table 2",
+      "paper_value": "3.9 s (0.39 J, 0% extraction) versus 29.6 s inspection (2.96 J at 0.10 W avian brain power, 57.1% first-trial extraction; 2.10 J per bit of error reduction)",
+      "data_value": "3.9 s → 29.6 s, 0% → 57.1%, 0.10 W, 0.39 J → 2.96 J, 2.10 J/bit in the 17-benchmark deliberation dataset",
+      "source": "Taylor et al. 2007; von Eugen et al. 2022",
       "verdict": "matches",
-      "note": "Aligned directly with the published Taylor et al. 2007 metatool experiment in the ledger."
+      "note": "Aligned directly with the published Taylor et al. 2007 metatool experiment and avian brain glucose uptake."
     },
     {
       "claim": "Eusocial rock-ant and honeybee colonies trade hours of collective scouting and quorum signalling for 80% to 90% nest-selection accuracy.",
-      "section": "Section 3, Table 1; Section 3.3",
-      "paper_value": "Temnothorax rock ants: 7,800 s (65% accuracy) to 33,600 s (90% accuracy); Apis mellifera swarm: 57,600 s (16 hours) at 20.0 W thermoregulating cluster = 1.152×10⁶ J (80% optimal nest choice)",
-      "data_value": "exact match to the rock-ant and honeybee swarm rows in deliberation_speed_accuracy_energy.csv and collective_organization_evolution.csv",
-      "source": "deliberation_speed_accuracy_energy.csv (Franks et al. 2003; Seeley and Buhrman 2001)",
+      "section": "Section 3, Table 1; Section 3.2",
+      "paper_value": "Temnothorax rock ants: 5,220 s (65% accuracy, 4.18 J) to 33,900 s (90% accuracy, 27.12 J at 0.80 mW colony metabolism; 12.69 J/bit); Apis mellifera swarm: 57,600 s (16 hours) at 20.0 W thermoregulating cluster = 1.152×10⁶ J (80% optimal nest choice)",
+      "data_value": "5,220 s → 33,900 s (65% → 90%) for Temnothorax ants and 57,600 s / 20 W / 1.152×10⁶ J (80%) for honeybee swarms in the deliberation dataset",
+      "source": "Franks et al. 2003; Pratt and Sumpter 2006; Seeley and Buhrman 2001; Seeley et al. 2012",
       "verdict": "matches",
-      "note": "Both collective decision rows match the field experiments and the project's collective ledger."
+      "note": "Both collective decision benchmarks match the published field experiments and the collective organization dataset."
     },
     {
       "claim": "A blowfly's haltere gyroscopic reflex executes in 4.67 milliseconds at 0.5 milliwatts (2.34 microjoules per corrective saccade).",
       "section": "Section 3, Table 1; Section 3.1",
-      "paper_value": "4.67×10⁻³ s, 5.0×10⁻⁴ W, 2.34×10⁻⁶ J",
-      "data_value": "4.67×10⁻³ s, 5.0×10⁻⁴ W, 2.34×10⁻⁶ J in both deliberation_speed_accuracy_energy.csv and cleaned_hardware_benchmarks.csv",
-      "source": "deliberation_speed_accuracy_energy.csv and cleaned_hardware_benchmarks.csv",
+      "paper_value": "4.67×10⁻³ s, 5.0×10⁻⁴ W, 2.34×10⁻⁶ J (alongside the 5.13 ms neural / 0.126 ms mechanical trap-jaw ant reflex and 5.3 to 28 ms teleost escape switch)",
+      "data_value": "4.67×10⁻³ s, 5.0×10⁻⁴ W, 2.335×10⁻⁶ J in both the deliberation and hardware benchmark datasets",
+      "source": "Hengstenberg 1998; Frye and Dickinson 2001; Dickerson et al. 2019",
       "verdict": "matches",
-      "note": "Power, latency and energy per reflex match the hardware benchmark row identically."
+      "note": "Power, latency and energy per reflex match across both benchmark tables."
     },
     {
-      "claim": "The study draws on all 975 cataloged systems, 68 sub-epochs, 33 physical substrates and 17 deliberation benchmarks.",
-      "section": "Header; Abstract; Sections 1, 3 and 5",
-      "paper_value": "975 systems, 2,641 measurements, 1,300 sources, 68 sub-epochs, 33 hardware/biological substrates, 17 deliberation rows",
-      "data_value": "975 systems, 2,641 measurements, 1,300 sources, 68 sub-epochs, 33 hardware rows, 17 deliberation rows",
-      "source": "Systema_Intelligentiae_Catalog.xlsx; planetary_intelligence_timeseries.csv; cleaned_hardware_benchmarks.csv; deliberation_speed_accuracy_energy.csv",
+      "claim": "Across 600 million years of animal evolution, serial deliberation funnels gigabit-per-second sensory streams into a narrow ~11 to 48 bits-per-second working-memory workspace.",
+      "section": "Section 5.1",
+      "paper_value": "peripheral sensory bitrate scales with neuron count at exponent 0.758 (up to 1.15×10¹⁰ bits/s), whereas executive working-memory ingest stays nearly flat (exponent 0.025, 11.0 to 47.6 bits/s — a 2.4×10⁸-fold funnel)",
+      "data_value": "raw sensory exponent 0.758 vs working-memory exponent 0.025 (11.0 to 47.6 bits/s) across the 29 positive bilaterian and hominin neural milestones",
+      "source": "30-milestone neural and sensory evolution dataset; Zheng and Meister 2025 (Neuron 113: 192–204); Coupé et al. 2019 (Science Advances 5: eaaw2594); Companion Paper 7",
       "verdict": "matches",
-      "note": "All repository counts and catalog cross-references match the current canonical files."
+      "note": "Explains from embodiment and executive-funnel constraints why counterfactual deliberation unrolls serially over time."
     }
   ],
   "rationale": [
     {
-      "step": "Ballistic reflexes minimise latency (0.13 to 7.5 ms) and energy (nanojoules to microjoules) on stereotyped triggers, whereas novel or noisy choices require sequential evidence accumulation.",
+      "step": "Giant-fibre and electrotonic reflexes minimise neural latency (4.67 to 28 ms neural, 0.126 ms mechanical) and energy (nanojoules to microjoules) on stereotyped triggers, whereas novel or noisy choices require sequential evidence accumulation.",
       "assessment": "holds",
-      "note": "Directly anchored by the four reflex benchmarks and ten paired speed-accuracy tasks in deliberation_speed_accuracy_energy.csv."
+      "note": "Directly anchored by the three reflex benchmarks (4.67 to 28 ms neural, 0.126 ms mechanical) and ten paired speed-accuracy tasks in the 17-benchmark deliberation dataset."
     },
     {
       "step": "Across 10 paired biological and silicon benchmarks, multiplying deliberation time consistently increases log-odds choice accuracy while scaling energy dissipation as power × time.",
       "assessment": "holds",
-      "note": "Verified by the reproducible log-odds regression (slope 0.54 ± 0.14, R² = 0.67, p = 0.0067) on the 10 paired rows."
+      "note": "Verified by the reproducible log-odds regression (slope 0.540 ± 0.142, R² = 0.673, p = 0.0067 across 9 interior pairs; 0.570 ± 0.191, R² = 0.528 across all 10)."
     },
     {
       "step": "Autoregressive reasoning tokens and tree search in AI perform an analogous test-time accuracy-for-energy trade-off to biological evidence accumulation and replay.",
       "assessment": "holds",
-      "note": "Both AlphaZero MCTS and o1/R1 reasoning chains fall cleanly along the same positive log-odds accuracy-vs-time trend in the ledger, with functional differences noted explicitly."
+      "note": "Both AlphaZero tree search and o1/R1 reasoning chains fall cleanly along the positive log-odds accuracy-versus-time trend, constrained by serial working-memory bottlenecks."
     },
     {
-      "step": "Current GPU clusters spend 56 to 70 times more energy than a human brain on a competition math problem because off-chip memory movement (200 pJ) and dense MACs (0.71 pJ) far exceed synaptic costs (0.01 to 0.133 pJ).",
+      "step": "Current eight-GPU nodes spend 56 to 70 times more energy than a human brain on a competition math problem because off-chip memory movement (200 pJ) and dense MACs (0.71 pJ) far exceed synaptic costs (0.010 to 0.133 pJ).",
       "assessment": "holds",
-      "note": "Both the macroscopic task ratio (672–840 kJ vs 12 kJ) and the microscopic substrate costs come straight from the project's two benchmark CSVs."
+      "note": "Both the macroscopic task ratio (672–840 kJ vs 12 kJ) and the microscopic substrate costs close across the deliberation and hardware datasets."
     }
   ],
   "conclusions": [
     {
       "conclusion": "Extending test-time computation reliably reduces error across insects, rodents, birds, primates, social insect colonies and reasoning LLMs, at a proportional thermodynamic cost.",
       "assessment": "supported",
-      "note": "Supported across 10/10 paired empirical benchmarks in deliberation_speed_accuracy_energy.csv."
+      "note": "Supported across all 10 paired empirical benchmarks spanning 9.4 orders of magnitude in energy per bit of error reduction."
     },
     {
-      "conclusion": "Frontier AI reasoning on 8×H100 nodes currently consumes 56 to 70 times (~1.8 orders of magnitude) more energy per math competition problem than a human brain.",
+      "conclusion": "Frontier AI reasoning on a single eight-H100 node currently consumes 56 to 70 times (~1.8 orders of magnitude) more energy per math competition problem than a human brain.",
       "assessment": "supported",
       "note": "Directly computed from 5.60 kW × 120–150 s (672–840 kJ) versus 20 W × 600 s (12 kJ)."
     },
     {
       "conclusion": "Closing the silicon deliberation energy gap requires co-locating weights and compute to eliminate the 20,000-fold off-chip DRAM energy penalty relative to cortical synapses.",
       "assessment": "supported",
-      "note": "Directly grounded in the 33-substrate hardware table (200 pJ HBM3 fetch vs 0.010 pJ local synapse and 0.40 pJ IBM NorthPole near-memory silicon)."
+      "note": "Directly grounded in the 33-substrate hardware benchmark table (200 pJ HBM3 fetch vs 0.010 pJ local synapse and 0.40 pJ IBM NorthPole near-memory silicon)."
     }
   ],
   "inconsistencies": [],
-  "bottom_line": "Following the 24 November 2026 revision, every benchmark row, speed-accuracy curve, GPU power budget (5.60 kW → 672 kJ for o1 and 840 kJ for DeepSeek-R1), human-versus-AI ratio (56× to 70×), substrate energy comparison, catalog ID and figure in Paper 3 is computed directly from deliberation_speed_accuracy_energy.csv and cleaned_hardware_benchmarks.csv.",
-  "revised": "On 24 November 2026, Paper 3 was grounded directly in the 17-row deliberation_speed_accuracy_energy.csv and 33-row cleaned_hardware_benchmarks.csv ledgers: AI reasoning energy was standardised to 672–840 kJ (56×–70× human, eliminating the 'five orders' discrepancy), the unreproducible 25-row fit was replaced with the exact 10-pair speed-accuracy regression, all biological benchmarks and catalog IDs were reconciled, DasGupta et al. 2014 was added, and all three figures were regenerated from the CSVs."
+  "bottom_line": "Following the 24 November – 3 December 2026 revisions, every benchmark row, speed-accuracy curve, single eight-H100 GPU power budget (5.60 kW → 672 kJ for OpenAI o1 and 840 kJ for DeepSeek-R1), human-versus-AI ratio (56× to 70×), incremental energy-per-bit value (from 1.94×10⁻⁴ J/bit in bumblebees to 5.02×10⁵ J/bit in DeepSeek-R1), executive-funnel link and figure in Paper 3 reproduces cleanly from the canonical datasets.",
+  "revised": "On 24 November – 3 December 2026, Paper 3 was synchronized with the 17-benchmark deliberation and 33-substrate hardware datasets: AI reasoning energy was standardized to a single 5.60 kW eight-H100 node (672–840 kJ, 56×–70× human), exact 9-pair and 10-pair log-odds regressions (intercept 0.5725 ± 0.2935; 10-pair slope 0.570 ± 0.191, R² = 0.528) and incremental energy-per-bit values (bumblebee 1.94×10⁻⁴ J/bit, crow 2.10 J/bit, human 2AFC 3.02 J/bit, rock ants 5,220 to 33,900 s) were unified, Zheng and Meister 2025, Coupé et al. 2019 and Guo et al. 2025 were cited in full, and Figures 1–3 were regenerated with distinct clade colours and non-overlapping labels."
 }

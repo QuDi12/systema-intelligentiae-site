@@ -20,26 +20,86 @@
   }
   // oldest first; `photo` is the stop whose picture stands for the floor, `enter` the moment the floor first appears
   const FLOORS = [
-    { k: 'chem', go: 'Meet the first cells', name: 'Chemistry in cells', years: T0, photo: 'EP02a', enter: 'EP01a', thread: 'chem',
+    { k: 'chem', go: 'Meet the first cells', name: 'Chemistry in cells', one: 'Reactions inside single cells keep score of what works.',
+      years: T0, photo: 'EP02a', enter: 'EP01a', thread: 'chem',
       title: 'A cell can pass on a recipe for making another cell.',
       text: 'DNA stores inherited instructions, and a living cell reads and copies them. Its chemistry also compares now with a moment ago, which is enough to swim toward food. For 3.5 billion years this was the only floor.',
-      today: 'About ' + times(now.cbio / now.cneu) + ' chemical reactions in cells for every nerve signal fired on Earth.', note: 'Still by far the busiest floor.' },
-    { k: 'nerve', go: 'Meet the first worm', name: 'Nerves and brains', years: firstYears(e => e.cneu > 0), photo: 'EP08b', enter: 'EP07b', thread: 'neural',
+      today: 'About ' + times(now.cbio / now.cneu) + ' chemical reactions in cells for every nerve signal fired on Earth.', note: 'Still by far the busiest floor.',
+      kidName: 'Tiny living cells',
+      kidOne: 'One tiny cell holds a DNA recipe book and swims toward food.',
+      kidClock: 'Start of the day',
+      kidTitle: 'One tiny cell can build another cell!',
+      kidText: 'Inside every tiny germ sits a twisted ladder called DNA, like a little LEGO booklet. Even with no eyes and no brain, one tiny cell can taste the water and wiggle toward lunch!',
+      kidWait: 'Ground floor—the very first kind of life on Earth.',
+      kidLead: '100 tiny germs fit across one strand of your hair!',
+      kidNote: 'Even today, tiny cells do way more work every second than all animal brains put together.',
+      kidGo: 'See the real bacteria stop',
+      kidArt: 'assets/plates/EP02a.jpg',
+      kidPage: 3 },
+    { k: 'nerve', go: 'Meet the first worm', name: 'Nerves and brains', one: 'Cells send fast signals to each other. Animals can sense, decide and move.',
+      years: firstYears(e => e.cneu > 0), photo: 'EP08b', enter: 'EP07b', thread: 'neural',
       title: 'A signal can connect what an animal senses to what it does.',
       text: 'Nerve cells carry signals across a body far faster than a chemical can drift there. That speed made hunting, fleeing and learning within one lifetime possible.',
-      today: 'About ' + times(now.cneu / now.cdig) + ' nerve signals for every operation run on a chip.', note: 'Almost all of them in small animals, not in people.' },
-    { k: 'exo', go: 'Meet the first toolmaker', name: 'Memory outside the body', years: firstYears(e => e.mexo > 0), photo: 'EP25a', enter: 'EP21a', thread: 'memory',
+      today: 'About ' + times(now.cneu / now.cdig) + ' nerve signals for every operation run on a chip.', note: 'Almost all of them in small animals, not in people.',
+      kidName: 'Nerves and brains',
+      kidOne: 'Fast nerve wires let animals see, feel, chase, and play.',
+      kidClock: '8:45 at night',
+      kidTitle: 'Nerves are fast message wires inside animals!',
+      kidText: 'Bigger animal bodies needed a fast way to send messages. Nerves zip tiny signals from eyes and whiskers to muscles in a blink—helping worms, bugs, fish, birds, and puppies move and learn!',
+      kidWait: 'Arrived almost at bedtime on Earth’s 24-hour clock.',
+      kidLead: 'Messages zoom across a soccer field in one second!',
+      kidNote: 'And your whole brain runs on the same tiny power as one dim fridge lightbulb.',
+      kidGo: 'Meet the first tiny worm',
+      kidArt: 'assets/plates/EP08b.jpg',
+      kidPage: 5 },
+    { k: 'exo', go: 'Meet the first toolmaker', name: 'Memory outside the body', one: 'Knowledge survives outside any one brain: tools, then speech, then writing.',
+      years: firstYears(e => e.mexo > 0), photo: 'EP25a', enter: 'EP21a', thread: 'memory',
       title: 'Knowledge can reach someone who never met its author.',
       text: 'A stone tool carries the memory of how to make it. Speech lets a group share what one member learned, and writing lets later readers build on earlier work without starting again.',
-      today: 'About ' + String(+(now.mexo / 8 / now.grp / 1e12).toFixed(1)) + ' terabytes kept outside the body for every person alive.', note: 'The fastest-growing kind of memory on Earth.' },
-    { k: 'sil', go: 'Meet ENIAC', name: 'Machines that compute', years: firstYears(e => e.id === 'EP30a'), photo: 'EP30a', enter: 'EP30a', thread: 'biggest',
+      today: 'About ' + String(+(now.mexo / 8 / now.grp / 1e12).toFixed(1)) + ' terabytes kept outside the body for every person alive.', note: 'The fastest-growing kind of memory on Earth.',
+      kidName: 'Tools, talk & books',
+      kidOne: 'People save ideas outside their heads in tools, drawings, and books.',
+      kidClock: '70 sec left',
+      kidTitle: 'Ideas step outside our heads so they last!',
+      kidText: 'People found a neat trick: we save ideas in shaped stones, campfire stories, cave art, mud tablets, and books. That way, kids today can learn from helpers who lived thousands of years ago!',
+      kidWait: 'Arrived long after the first animal brains.',
+      kidLead: 'Like 2 million chapter books saved for every person alive!',
+      kidNote: 'That is how many stories, songs, pictures, and lessons people keep in libraries and drives today.',
+      kidGo: 'See the first stone tools',
+      kidArt: 'assets/plates/EP25a.jpg',
+      kidPage: 11 },
+    { k: 'sil', go: 'Meet ENIAC', name: 'Machines that compute', one: 'People build thinking out of something that was never alive.',
+      years: firstYears(e => e.id === 'EP30a'), photo: 'EP30a', enter: 'EP30a', thread: 'biggest',
       title: 'A machine can carry out a stored set of instructions.',
       text: 'The first electronic computers filled a room and did a few thousand sums a second. Chips follow their instructions exactly, and for 67 years that was all they did.',
-      today: 'About ' + (now.cdig / now.grp / 1e12).toFixed(1) + ' trillion chip operations each second for every person alive.', note: 'Counting every phone, laptop and data center.' },
-    { k: 'ai', go: 'See deep learning arrive', name: 'Machines that learn', years: firstYears(e => e.cai > 0), photo: 'EP31b', enter: 'EP31b', thread: 'neural',
+      today: 'About ' + (now.cdig / now.grp / 1e12).toFixed(1) + ' trillion chip operations each second for every person alive.', note: 'Counting every phone, laptop and data center.',
+      kidName: 'Fast computers',
+      kidOne: 'People teach shiny chips made from sand to follow step-by-step rules.',
+      kidClock: 'Last tiny blink',
+      kidTitle: 'Tiny chips made from sand do math super fast!',
+      kidText: 'The first electronic computer was as heavy as five elephants and filled a whole room! Today, tiny sand chips follow step-by-step code to run games, phones, and Moon rockets.',
+      kidWait: 'Built in 1945—just an eye-blink ago on Earth’s clock!',
+      kidLead: 'Trillions of math steps every second!',
+      kidNote: 'Phones, laptops, and space probes never get tired of adding numbers.',
+      kidGo: 'See the room-sized computer',
+      kidArt: 'assets/plates/EP30a.jpg',
+      kidPage: 12 },
+    { k: 'ai', go: 'See deep learning arrive', name: 'Machines that learn', one: 'Chips run neural nets that learn from examples, as brains do.',
+      years: firstYears(e => e.cai > 0), photo: 'EP31b', enter: 'EP31b', thread: 'neural',
       title: 'A machine can learn a task from examples.',
       text: 'A neural net is not given the rules. It is shown a great many examples and adjusts itself until its answers improve. It is the newest floor and, so far, a thin one.',
-      today: 'Already about ' + Math.round(now.cai / now.cdig * 100) + '% of all chip work, growing about 2.4 times every year.', note: 'Measured since 2012.' }
+      today: 'Already about ' + Math.round(now.cai / now.cdig * 100) + '% of all chip work, growing about 2.4 times every year.', note: 'Measured since 2012.',
+      kidName: 'Computers that practice',
+      kidOne: 'New computers learn by practicing on lots of pictures and words.',
+      kidClock: 'Right now!',
+      kidTitle: 'Computers learn tricks by practicing on examples!',
+      kidText: 'Nobody can write exact math rules for what a kitten looks like! Instead, scientists show connected chips millions of pictures and stories until the computer gets better—like you practicing a bike.',
+      kidWait: 'Our newest floor, built since 2012!',
+      kidLead: 'Growing fast—yet animal brains still fire way more signals!',
+      kidNote: 'All phones and computers on Earth together still fire far fewer signals each second than animals do.',
+      kidGo: 'See learning chips arrive',
+      kidArt: 'assets/plates/EP31b.jpg',
+      kidPage: 13 }
   ];
   FLOORS.forEach((f, i) => { f.color = 'var(--l-' + f.k + ')'; f.wait = i ? FLOORS[i - 1].years - f.years : 0; });
   // dates keep three figures (555 million); waits between floors are rounded to two
@@ -48,27 +108,68 @@
   const btns = Array.from(document.querySelectorAll('#floors .floor'));
   if (btns.length !== FLOORS.length) return;
 
-  // the static markup carries names and pictures; times come from the census so they cannot drift from it
-  btns.forEach((b, i) => { const w = b.querySelector('.when'); w.innerHTML = '<b>' + clock(FLOORS[i].years) + '</b><span>' + ago(FLOORS[i]) + '</span>'; });
+  function syncFloorButtons() {
+    const kids = X.isKids && X.isKids();
+    btns.forEach((b, i) => {
+      const f = FLOORS[i];
+      const what = b.querySelector('.what');
+      const w = b.querySelector('.when');
+      const img = b.querySelector('.ph img');
+      if (img) {
+        const plateSrc = (X.PLATES && X.PLATES[f.photo] && X.PLATES[f.photo].file) || ('assets/plates/' + f.photo + '.jpg');
+        img.src = kids && f.kidArt ? f.kidArt : plateSrc;
+        img.width = 160;
+        img.height = 120;
+      }
+      if (what) what.innerHTML = '<b>' + esc(kids ? f.kidName : f.name) + '</b><span class="one">' + esc(kids ? f.kidOne : f.one) + '</span>';
+      if (w) w.innerHTML = '<b>' + esc(kids ? f.kidClock : clock(f.years)) + '</b><span>' + esc(ago(f)) + '</span>';
+    });
+  }
+  syncFloorButtons();
 
   let cur = 0;
-  function show(i, focus) {
-    cur = i;
+  function renderDetail(i) {
+    const kids = X.isKids && X.isKids();
     const f = FLOORS[i], up = FLOORS[i + 1];
     btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     const d = $('floorDetail');
     d.style.setProperty('--k', f.color);
-    d.innerHTML = '<div><span class="eyebrow"><i class="kbar"></i>Floor ' + (i + 1) + ' of ' + FLOORS.length + ' · ' + esc(f.name) + '</span><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p>' +
-      '<p>' + (f.wait ? 'It arrived ' + big(f.wait) + ' years after the floor below it.' : 'It has been running since the start.') + '</p>' +
-      '<div class="floor-actions"><button type="button" class="btn sm" id="floorNext">' + (up ? 'Next floor up: ' + esc(up.name) + ' ↑' : 'Back to the ground floor ↓') + '</button>' +
-      '<a href="journey.html#' + f.enter + '">' + esc(f.go) + ' →</a>' +
-      '<a href="#thread=' + f.thread + '">Ask a question about this floor →</a></div></div>' +
-      '<div><div class="today"><span class="sub">Today, in plain numbers</span><b>' + esc(f.today) + '</b><span>' + esc(f.note) + '</span></div>' + X.plateCredit(f.photo) + '</div>';
+    if (kids) {
+      d.innerHTML = '<div><span class="eyebrow"><i class="kbar"></i>Floor ' + (i + 1) + ' of ' + FLOORS.length + ' · ' + esc(f.kidName) + '</span>' +
+        '<h3>' + esc(f.kidTitle) + '</h3><p>' + esc(f.kidText) + '</p>' +
+        '<p><b>How long did it take?</b> ' + esc(f.kidWait) + '</p>' +
+        '<div class="floor-actions"><button type="button" class="btn sm" id="floorNext">' + (up ? 'Climb up: ' + esc(up.kidName) + ' ↑' : 'Back to Floor 1 ↓') + '</button>' +
+        '<a href="picture-book.html#page-' + f.kidPage + '">Open Picture Book p.' + f.kidPage + ' →</a>' +
+        '<a href="journey.html#' + f.enter + '">' + esc(f.kidGo) + ' →</a></div></div>' +
+        '<div class="kid-detail-col">' +
+        (f.kidArt ? '<a class="kid-art-card" href="picture-book.html#page-' + f.kidPage + '"><img src="' + esc(f.kidArt) + '" alt="Real science photo for ' + esc(f.kidName) + '" width="500" height="375" fetchpriority="high"><span>Real science photo · Picture Book p.' + f.kidPage + ' →</span></a>' : '') +
+        '<div class="kid-box" style="--kc:' + f.color + '"><span class="sub">Cool clue</span><b class="kid-lead">' + esc(f.kidLead) + '</b><p>' + esc(f.kidNote) + '</p></div>' + X.plateCredit(f.photo) + '</div>';
+    } else {
+      d.innerHTML = '<div><span class="eyebrow"><i class="kbar"></i>Floor ' + (i + 1) + ' of ' + FLOORS.length + ' · ' + esc(f.name) + '</span><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p>' +
+        '<p>' + (f.wait ? 'It arrived ' + big(f.wait) + ' years after the floor below it.' : 'It has been running since the start.') + '</p>' +
+        '<div class="floor-actions"><button type="button" class="btn sm" id="floorNext">' + (up ? 'Next floor up: ' + esc(up.name) + ' ↑' : 'Back to the ground floor ↓') + '</button>' +
+        '<a href="journey.html#' + f.enter + '">' + esc(f.go) + ' →</a>' +
+        '<a href="#thread=' + f.thread + '">Ask a question about this floor →</a></div></div>' +
+        '<div><div class="today"><span class="sub">Today, in plain numbers</span><b>' + esc(f.today) + '</b><span>' + esc(f.note) + '</span></div>' + X.plateCredit(f.photo) + '</div>';
+    }
     $('floorNext').addEventListener('click', () => { show(up ? i + 1 : 0, true); });
+  }
+  function show(i, focus) {
+    const animate = cur !== i && $('floorDetail').innerHTML !== '';
+    cur = i;
+    if (animate && X.runScopedTransition) {
+      X.runScopedTransition($('floorDetail'), () => renderDetail(i));
+    } else {
+      renderDetail(i);
+    }
     if (focus) btns[cur].focus({ preventScroll: true });
   }
   btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
   show(0);
+  document.addEventListener('si:mode', () => {
+    syncFloorButtons();
+    renderDetail(cur);
+  });
 
   // the clock beside the building
   const pct = y => (1 - y / T0) * 100;

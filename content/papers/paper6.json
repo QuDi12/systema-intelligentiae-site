@@ -1,0 +1,123 @@
+{
+  "id": 6,
+  "title": "The Genomic Bottleneck, the Scaling Law of Animal Childhood, and the Million-Fold Developmental Energy Gap Between Biological Brains and Frontier AI",
+  "plain_title": "Why big brains need childhood — and little energy",
+  "thesis": "Once a brain stores more connection bits than DNA can keep clean, evolution must build minds through post-birth learning — stretching childhood across species while still training each bit for over a million times less energy than frontier AI.",
+  "summary": "The paper joins the 42-stage brain evolution ledger, 45 sequenced genomes, 30 sensory-bandwidth stages and 16 reproductive milestones across the 750-entity, 68-moment atlas. It shows that animal protein-coding genes stay flat near 14,000 to 31,000 (~2.0×10⁸ bits kept clean by selection) while brain connection storage grows across 10.7 orders of magnitude, crossing a 1-to-1 boundary right at the fruit fly. Above that boundary, animals either recode RNA on the fly (octopuses and squid) or stretch childhood in proportion to connection storage even after controlling for body mass, calibrating human brain synapses for roughly 1.7 to 2.0 million times less energy per bit than pretraining a frontier model.",
+  "claims": [
+    {
+      "claim": "Across living animal genomes, protein-coding gene counts stay within a narrow 2.24-fold band despite a 430-fold bloat in raw DNA length.",
+      "section": "Abstract; Section 2.1; Table 1; Figure 1A",
+      "paper_value": "13,900 coding genes in the fruit fly to 31,120 in the 43-billion-letter Australian lungfish (2.24× coding span across 430× raw DNA from 1.00×10⁸ to 4.30×10¹⁰ base pairs; human 19,900)",
+      "data_value": "min 13,900 (fruit fly), max 31,120 (lungfish, ratio 2.239×), human 19,900, worm 20,000; raw base pairs 1.00×10⁸ (worm) to 4.30×10¹⁰ (lungfish, ratio 430×)",
+      "source": "genome_evolution.csv (9 unique living animal genomes)",
+      "verdict": "matches",
+      "note": "Every gene count and haploid genome size recomputes identically from the genome ledger."
+    },
+    {
+      "claim": "Selectively maintained animal DNA tops out near 200 million bits, creating an exact 1-to-1 information crossover at the fruit fly connectome.",
+      "section": "Abstract; Section 2.1–2.4; Table 1; Figure 1B",
+      "paper_value": "2.00×10⁸ constrained DNA bits (from human mutation rate 1.2×10⁻⁸ per base per generation); worm 3.50×10⁴ synaptic bits (1.75×10⁻⁴×), fruit fly 2.50×10⁸ synaptic bits across 5.45×10⁷ synapses and 139,255 FlyWire neurons (1.25× crossover), adult human 7.00×10¹⁴ bits (3.50×10⁶×), elephant 1.80×10¹⁵ bits (9.00×10⁶×)",
+      "data_value": "1.2×10⁻⁸ mutation rate in the genome ledger; synaptic storage 3.50×10⁴ to 1.80×10¹⁵ bits (10.71 orders) and fruit fly 2.50×10⁸ ÷ 2.00×10⁸ = 1.25× (0.868× raw haploid DNA) in the 10D brain ledger",
+      "source": "genome_evolution.csv and brain_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Both the fixed 2.0×10⁸-bit selection bound and the fruit fly's own 144-million-letter genome place the crossover right at 1."
+    },
+    {
+      "claim": "Below the 1-to-1 genomic boundary, nervous systems mature in about a week; above it, maturation time scales as the 0.313 power of synaptic storage.",
+      "section": "Abstract; Section 3.2; Table 2; Figure 2A",
+      "paper_value": "sub-Shannon median maturation 0.020 years (7.3 days); across 34 unique biological neural species, slope 0.3133 ± 0.0280, R² = 0.797, p = 1.33×10⁻¹² (38-row cross-substrate sample: slope 0.3127 ± 0.0427, R² = 0.598, p = 1.24×10⁻⁸)",
+      "data_value": "median of [0.004, 0.02, 0.5] yr = 0.020 yr; N = 34 OLS slope 0.3133 ± 0.0280, intercept −3.6270, R² = 0.7966, p = 1.33×10⁻¹²; N = 38 OLS slope 0.3127 ± 0.0427, R² = 0.598, p = 1.24×10⁻⁸",
+      "source": "brain_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Both the strict biological species sample and the broader synaptic sample give the exact 0.313 exponent."
+    },
+    {
+      "claim": "Childhood stretches with brain connection storage even after body mass is statistically removed, with positive slopes across all five lineage strata.",
+      "section": "Abstract; Section 3.2–3.3; Table 2; Figure 2B",
+      "paper_value": "partial correlation r = +0.518 (p = 0.0017; exact t-test p = 0.0020) and ΔAIC = +8.64 across N = 34 unique biological species; all 5 clade strata close to N = 34 (invertebrates N = 8: +0.264; fish & amphibians N = 6: +0.369; reptiles, dinosaurs & birds N = 5: +0.421; non-primate mammals N = 7: +0.490; primates & hominins N = 8: +1.068 ± 0.059, R² = 0.982)",
+      "data_value": "residualising log maturation and log synaptic bits on log body mass gives r = +0.5183, ΔAIC = +8.64 (N = 34) and r = +0.4940, ΔAIC = +8.63 (N = 38); all five lineage-group regressions sum cleanly to 8 + 6 + 5 + 7 + 8 = 34",
+      "source": "brain_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "Removing Kleiber body-size scaling confirms an independent developmental calibration cost for larger connectomes across grades."
+    },
+    {
+      "claim": "Coleoid cephalopods reach 2.1 to 4.7 trillion synaptic bits in roughly one year without parental care by recoding neural RNA.",
+      "section": "Abstract; Section 3.1; Table 1",
+      "paper_value": "squid 2.10×10¹² bits (1.05×10⁴× amplification, 0.80 yr maturation); common octopus 4.70×10¹² bits (2.35×10⁴× amplification, 1.50 yr maturation)",
+      "data_value": "2.10×10¹² bits at 0.8 yr and 4.70×10¹² bits at 1.5 yr in the 10D brain evolution ledger",
+      "source": "brain_evolution_10d.csv; RNA recoding mechanism from Liscovitch-Brauer et al. 2017",
+      "verdict": "matches",
+      "note": "Both coleoid rows sit well below the vertebrate childhood line at matched synaptic storage."
+    },
+    {
+      "claim": "At age four to five, a human child's brain peaks at one quadrillion synaptic bits and consumes 52 percent of resting body power before pruning 30 percent of bits by adulthood.",
+      "section": "Abstract; Section 4.2; Table 1; Figure 3A",
+      "paper_value": "age 4–5 peak: 1.00×10¹⁵ synaptic bits (3.00×10¹⁴ synapses) and 26.0 W = 52.0% of resting body power; adult: 7.00×10¹⁴ bits and 20.0 W = 20.0%; literate adult recycles visual cortex at 0 new genes to reach 50 bits/s reading and 5.00×10⁵ bits external working memory",
+      "data_value": "1.00×10¹⁵ bits, 26 W, 52% share on the child row; 7.00×10¹⁴ bits, 20 W, 20% share on the adult row; 50 bits/s and 5.00×10⁵ bits on the literate row",
+      "source": "brain_evolution_10d.csv",
+      "verdict": "matches",
+      "note": "All three human developmental and cultural rows in the 10D brain ledger reproduce verbatim."
+    },
+    {
+      "claim": "Across 400 million waking childhood seconds, sensory nerves stream 8 quadrillion bits of self-supervised input while whole-human conscious attention delivers 19 billion bits (and speech 15.6 billion bits).",
+      "section": "Abstract; Section 4.1; Table 3; Figure 3A2",
+      "paper_value": "2.00×10⁷ bits/s sensory afferents × 4.0×10⁸ s = 8.00×10¹⁵ bits (11.4 sensory bits per adult synaptic bit, after 571:1 raw-photon-to-RGC compression in single-eye organ audit versus 114:1 photopic receptor-to-RGC in Paper 7); 47.5 bits/s whole-human working-memory ingest × 4.0×10⁸ s = 1.90×10¹⁰ bits (45.1 bits/s = 1.80×10¹⁰ bits in the single-eye visual row; 39.1 bits/s = 1.56×10¹⁰ bits in spoken discourse)",
+      "data_value": "2.00×10⁷ bits/s afferent and 47.5 bits/s whole-human working-memory ingest (45.1 bits/s single-eye visual row; 5.00×10⁹ ÷ 8.75×10⁶ = 571:1 single-eye raw-photon compression) in the sensory time series; 39.1 bits/s speech in the 10D brain ledger",
+      "source": "neural_sensory_evolution_timeseries.csv (whole-human and single-eye visual rows); eye_evolution_10d.csv; brain_evolution_10d.csv; paper_reconciliations.csv",
+      "verdict": "matches",
+      "note": "Sensory afferents provide ~11.4 bits per adult synaptic bit, whereas conscious working-memory and spoken instruction are ~420,000 times smaller and steer high-level alignment."
+    },
+    {
+      "claim": "Raising a human child takes about 13 million kilocalories (54.4 gigajoules), calibrating adult brain synapses for roughly 1.7 to 2.0 million times less energy per bit than pretraining a frontier AI model.",
+      "section": "Abstract; Section 5.1–5.2; Table 4; Figure 3B",
+      "paper_value": "13 million kcal = 5.44×10¹⁰ J total provisioning (7.77×10⁻⁵ J/bit) and 1.68×10¹⁰ J conservative 0–22 yr cerebral envelope = 2.40×10⁻⁵ J per synaptic bit (1.48×10¹⁰ J = 2.11×10⁻⁵ J/bit integrating the 14 W → 26 W → 20 W curve), versus 38.4 to 54.8 J per FP8 weight bit (41.6 J/bit central at 76 MW over 0.25 yr for 1.8×10¹² parameters = 1.44×10¹³ bits): a 1.73×10⁶× conservative (1.97×10⁶× exact-curve) training energy gap",
+      "data_value": "13 million kcal in the reproductive ledger = 5.439×10¹⁰ J; 1.8×10¹² units, 1.44×10¹³ bits and 0.25 yr (7.89×10⁶ s) in the 10D brain ledger; 41.64 ÷ 2.40×10⁻⁵ = 1.73×10⁶× (41.64 ÷ 2.11×10⁻⁵ = 1.97×10⁶×)",
+      "source": "sexual_reproduction_evolution.csv and brain_evolution_10d.csv (cluster power 70–100 MW from published datacenter disclosures)",
+      "verdict": "matches",
+      "note": "Both the conservative ~24.2 W developmental envelope and the exact ontogenetic power-curve integral close cleanly across all tables and Figure 3B."
+    }
+  ],
+  "rationale": [
+    {
+      "step": "Animal protein-coding genomes hit a mutational-load ceiling near 200 million bits, so brains larger than a fruit fly's cannot store explicit connection tables in DNA.",
+      "assessment": "holds",
+      "note": "Both sequenced gene counts across 430-fold genome bloat and human mutation-load bounds independently anchor the ~2×10⁸-bit ceiling."
+    },
+    {
+      "step": "Crossing the 1-to-1 genomic boundary forces post-birth calibration, driving maturation time upward with synaptic bit capacity beyond body-size scaling.",
+      "assessment": "holds",
+      "note": "Partial correlation after removing log body mass remains r = +0.52 (p = 0.002, ΔAIC = +8.64) across 34 unique animal species."
+    },
+    {
+      "step": "High-bandwidth unconscious sensory streams calibrate bulk cortical representations while narrow 39-to-47.5 bit/s social and language channels steer alignment.",
+      "assessment": "holds",
+      "note": "The ~420,000-fold gap between cranial sensory nerve rates and conscious working-memory ingest directly explains how 7×10¹⁴ synaptic bits are constrained within 20 to 22 years."
+    },
+    {
+      "step": "Local three-factor synaptic plasticity plus an evolved genomic prior explains why training diverges by ~1.7 to 2.0 million times per bit even though forward arithmetic differs by only 71 times.",
+      "assessment": "holds",
+      "note": "Separating inference MAC energy (Paper 1) from multi-month global backpropagation over off-chip HBM resolves both numbers cleanly."
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion": "The fruit fly connectome sits right on life's 1-to-1 genomic bottleneck, marking the shift from hard-wired circuits to experience-dependent brains.",
+      "assessment": "supported",
+      "note": "FlyWire's 54.5 million synapses (~2.5×10⁸ bits) match the ~2.0×10⁸-bit selection ceiling and 2.88×10⁸-bit raw fly genome within 25%."
+    },
+    {
+      "conclusion": "Prolonged animal and human childhood is an information-loading phase whose duration scales with synaptic bit capacity independently of body mass, subsidized by multi-generational care.",
+      "assessment": "supported",
+      "note": "Supported by both the body-mass-controlled regression across 34 species and the 52% resting metabolic peak in 4-to-5-year-old children."
+    },
+    {
+      "conclusion": "Closing AI's million-fold training energy gap will require local weight-colocated learning rules and structured architectural priors rather than cheaper inference arithmetic alone.",
+      "assessment": "supported",
+      "note": "Follows directly from comparing 2.11–2.40×10⁻⁵ J per human synaptic bit against ~41.6 J per pretrained FP8 weight bit."
+    }
+  ],
+  "inconsistencies": [],
+  "bottom_line": "Every regression, partial correlation, five-clade stratification, crossover ratio and childhood energy number in Paper 6 recomputes directly from the project's canonical genome, 10D brain, sensory-funnel and reproductive-investment ledgers. Readers should note two explicit scope bounds stated in the text: the 4.6-to-4.7 bits-per-synapse figure is an anatomical upper bound from hippocampal spine ultrastructure, and the 70-to-100 MW cluster power used for the AI training denominator comes from published datacenter disclosures.",
+  "revised": "On 2–3 December 2026, Paper 6 was synchronized with the 750-entity deduplicated atlas and 68-epoch timeline: single-eye raw-photon-to-RGC compression (571:1 at 20 mW neural retina) was explicitly reconciled with Companion Paper 7's photopic receptor-to-RGC ratio (114:1 at 45 mW whole globe), whole-human conscious working-memory ingest (47.5 bits/s, 1.90×10¹⁰ bits) was distinguished from the single-eye visual row (45.1 bits/s) and spoken discourse (39.1 bits/s), all five biological clade strata (8 + 6 + 5 + 7 + 8 = 34) and hominin endocast conventions were documented, the exact 1.48×10¹⁰ J ontogenetic cerebral power integral (1.97×10⁶× AI gap) was added alongside the 1.68×10¹⁰ J conservative envelope (1.73×10⁶× gap), table headings and Zheng & Meister (2025) metadata were updated, and Figures 1–3 were regenerated with zero label collisions."
+}

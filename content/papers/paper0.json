@@ -3,124 +3,97 @@
  "title": "Planetary Information Processing and Memory Storage Through Deep Time: A Bounded Order-of-Magnitude Reconstruction from Prebiotic Chemistry to the Modern Technosphere",
  "plain_title": "Counting a planet's memory and computing",
  "thesis": "Count everything on Earth that stores or processes information, from the first cells to today's data centers, keep each kind in its own units, and four findings stand out.",
- "summary": "The paper builds a census of Earth across 68 moments over 4.10 billion years. At each moment it estimates ten separate quantities: three kinds of DNA storage, two kinds of memory, three kinds of event rate (cell chemistry, nerve signals, chip operations), total power, and how long information persists. Today's values are built bottom-up from published counts of cells, animals and devices across 975 cataloged systems, with uncertainty ranges from 10,000 Monte Carlo draws. Older values are scaled back from those anchors using fossils and rock chemistry.",
+ "summary": "The paper builds a census of Earth across 68 moments over 4.10 billion years. At each moment it estimates ten separate quantities: three kinds of DNA storage, two kinds of memory, three kinds of event rate (cell chemistry, nerve signals, chip operations), total power, and how long information persists. Today's values are built bottom-up from published counts of cells, animals and devices across 975 cataloged entries (750 deduplicated biological, cultural and synthetic entities), with uncertainty ranges from 10,000 Monte Carlo draws. Older values are scaled back from those anchors using fossils and rock chemistry.",
  "claims": [
   {
-   "claim": "Life and technology together use a fixed, countable amount of power.",
-   "section": "Abstract, finding 1; Table B1",
-   "paper_value": "65.0 TW for life plus 19.5 TW for technology, 84.5 TW in all",
-   "data_value": "65.0 TW, 19.5 TW and 84.5 TW",
-   "source": "Power ledger (paper0_power_closure_ledger.csv): compartments added up",
+   "claim": "Life and technology together use a fixed, countable amount of power equal to just over half of global plant primary production plus human energy.",
+   "section": "Abstract, finding 1; Section 2.4, Table B1",
+   "paper_value": "65.0 TW for life (52% of 125 TW primary production) plus 19.5 TW for technology, 84.5 TW in all",
+   "data_value": "65.0 TW (52.0% of 125 TW), 19.5 TW and 84.5 TW",
+   "source": "Planetary power closure ledger across six living compartments and human primary energy",
    "verdict": "matches",
-   "note": "The six compartments in the ledger sum to the stated totals."
+   "note": "Prokaryotes (14.00 TW), active eukaryotes (48.50 TW) and animals (2.50 TW) sum to 65.00 TW, and adding 19.50 TW of human energy closes at 84.50 TW."
   },
   {
-   "claim": "Life uses about half of what plants capture from sunlight.",
-   "section": "Abstract, finding 1",
-   "paper_value": "52% of 125 TW",
-   "data_value": "52.0% (65.0 ÷ 125)",
-   "source": "Census value for life's power; the 125 TW figure is cited from outside literature",
+   "claim": "Microbial cells, carbon and power divide cleanly into deep-underground, standby and active surface habitats.",
+   "section": "Abstract, finding 1; Section 2.1 and Section 2.4, Table B1",
+   "paper_value": "3.10×10³⁰ prokaryotic cells from 77.5 Gt C at 25 fg C per cell (17.25, 48.625 and 11.625 Gt C); 0.69 TW, 3.89 TW and 9.42 TW, totalling 14.00 TW at 10, 150 and 5,000 Hz",
+   "data_value": "3.10×10³⁰ cells; 17.25, 48.625 and 11.625 Gt C; 0.69 TW, 3.89 TW and 9.42 TW, totalling 14.00 TW",
+   "source": "Planetary power closure ledger, prokaryotic habitat rows",
    "verdict": "matches",
-   "note": "The division is right; the 125 TW primary-production anchor comes from published biogeochemistry."
+   "note": "77.5×10¹⁵ g divided by 25×10⁻¹⁵ g gives 3.10×10³⁰ microbial cells (3.19×10³⁰ total living cells including nucleated eukaryotes), and the three power compartments sum to 14.00 TW."
   },
   {
-   "claim": "Microbial power and carbon divide cleanly into deep-underground, standby and active surface cells.",
-   "section": "Abstract, finding 1; Section 2.4; Table B1",
-   "paper_value": "77.5 Gt C at 25 fg C per cell (17.25, 48.625 and 11.625 Gt C); 0.69 TW, 3.89 TW and 9.42 TW, totalling 14.00 TW at 10, 150 and 5,000 Hz",
-   "data_value": "17.25, 48.625 and 11.625 Gt C; 0.69 TW, 3.89 TW and 9.42 TW, totalling 14.00 TW; 10, 150 and 5,000 Hz",
-   "source": "Power ledger, rows 1a to 1c",
+   "claim": "Cell chemistry is the largest event rate on the planet, bounded by cytoplasmic ATP turnover.",
+   "section": "Abstract, finding 1; Section 2.4; Table MC1",
+   "paper_value": "2.80×10³³ molecular events a second (median 2.70×10³³, 95% range 9.46×10³² to 8.25×10³³), bounded by ~7.9×10³² single-ATP turnovers a second (or 1.58×10³² multi-ATP steps)",
+   "data_value": "2.80×10³³ events a second (median 2.70×10³³, 95% range 9.46×10³² to 8.25×10³³); 7.90×10³² ATP turnovers a second at 50 kJ/mol",
+   "source": "2026 census row and 10,000-draw Monte Carlo uncertainty summary",
    "verdict": "matches",
-   "note": "Revised on 24 November 2026: Section 2.4, Appendix A.1/C.1 and Table B1 all use the uniform 25 fg C per cell and identical per-compartment rates."
+   "note": "Both the deterministic central value and the 95% interval agree, with roughly 3.5 to 3.9 molecular transitions per hydrolysed cytoplasmic ATP."
   },
   {
-   "claim": "The number of microbial cells follows from their total carbon.",
-   "section": "Abstract, finding 1; Section 2.1",
-   "paper_value": "3.10×10³⁰ cells from 77.5 billion tonnes of carbon at 25 femtograms per cell",
-   "data_value": "3.10×10³⁰ cells",
-   "source": "Census: microbial carbon divided by carbon per cell",
+   "claim": "All the DNA in living cells can be counted separately as total copies, copies kept by natural selection and unique gene families.",
+   "section": "Abstract, finding 1; Section 2.2",
+   "paper_value": "3.60×10³⁷ bits in total, 1.84×10³⁷ bits under purifying selection (85% prokaryotic, 15% eukaryotic), and 3.80×10¹² unique bits",
+   "data_value": "3.60×10³⁷, 1.842×10³⁷ and 3.80×10¹² bits",
+   "source": "2026 census row and domain purifying-selection shares",
    "verdict": "matches",
-   "note": "77.5×10¹⁵ g ÷ 25×10⁻¹⁵ g gives 3.10×10³⁰."
+   "note": "Weighting 1.86×10³⁷ prokaryotic bits by 0.85 and 1.74×10³⁷ eukaryotic bits by 0.15 gives 1.842×10³⁷ bits."
   },
   {
-   "claim": "Cell chemistry is the largest event rate on the planet.",
-   "section": "Abstract, finding 1; Table MC1",
-   "paper_value": "2.80×10³³ events a second deterministic central (median 2.70×10³³, 95% range 9.46×10³² to 8.25×10³³)",
-   "data_value": "2.80×10³³ events a second (median 2.70×10³³, 95% range 9.46×10³² to 8.25×10³³)",
-   "source": "Census and the uncertainty ledger (paper0_monte_carlo_summary.csv)",
+   "claim": "Adding up published animal counts across ten non-overlapping groups lands within a factor of two of the top-down global neuron census.",
+   "section": "Abstract, finding 2; Supplementary Appendix D.1",
+   "paper_value": "3.43×10²⁴ neurons top-down (95% range 1.31×10²⁴ to 8.92×10²⁴) versus 1.644×10²⁴ neurons bottom-up across 10 animal clades (2.09 times lower)",
+   "data_value": "3.43×10²⁴ top-down and 1.644×10²⁴ bottom-up (ratio 2.09, inside 95% range 1.31×10²⁴ to 8.92×10²⁴)",
+   "source": "Ten-clade animal neuron ledger (using 5.0×10⁴ versus 2.0×10⁵ mean neurons per land arthropod, 1.0×10²⁰ marine arthropods at 10⁴ neurons, and 1.0×10¹⁵ fish at 10⁷ neurons) and Monte Carlo summary",
    "verdict": "matches",
-   "note": "Revised on 24 November 2026: Table MC1 prints both the exact deterministic value and the Monte Carlo median alongside the 95% interval."
+   "note": "Excluding the ant subset to avoid double-counting, the ten clades sum to 1.644×10²⁴ neurons, sitting squarely inside the 95% credible band."
   },
   {
-   "claim": "All the DNA in living cells can be counted in bits.",
-   "section": "Abstract, finding 1",
-   "paper_value": "3.60×10³⁷ bits in total, 1.84×10³⁷ under selection, 3.80×10¹² unique",
-   "data_value": "3.60×10³⁷, 1.84×10³⁷ and 3.80×10¹² bits",
-   "source": "Census, 2026 row",
-   "verdict": "matches",
-   "note": "All three values match the 2026 census row as stated."
-  },
-  {
-   "claim": "Every animal nervous system together fires a countable number of signals.",
+   "claim": "Every animal nervous system together fires three hundred septillion synaptic signals a second.",
    "section": "Abstract, finding 2; Table MC1",
-   "paper_value": "3.43×10²⁴ neurons, 3.00×10²⁷ synapses, 3.00×10²⁶ signals a second (95% range 9.08×10²⁵ to 9.92×10²⁶)",
-   "data_value": "3.43×10²⁴ neurons, 3.00×10²⁷ synapses, 3.00×10²⁶ signals a second (95% range 9.08×10²⁵ to 9.92×10²⁶)",
-   "source": "Census; synapses × 0.10 signals a second each; uncertainty ledger",
+   "paper_value": "3.00×10²⁷ synapses firing 3.00×10²⁶ signals a second at 0.10 Hz (95% range 9.08×10²⁵ to 9.92×10²⁶)",
+   "data_value": "3.00×10²⁷ synapses and 3.00×10²⁶ signals a second (95% range 9.08×10²⁵ to 9.92×10²⁶)",
+   "source": "2026 census row (synapses × 0.10 Hz metabolic firing rate) and Monte Carlo summary",
    "verdict": "matches",
-   "note": "Text, Table MC1 and Figures 1–3 all plot and cite the exact 95% Monte Carlo range."
+   "note": "Text, Table MC1 and Figures 1 to 3 all report the identical deterministic value and 95% range."
   },
   {
-   "claim": "Two mass extinctions each removed more than nine tenths of nerve signalling.",
+   "claim": "Two mass extinctions each removed more than nine tenths of global animal nerve signalling.",
    "section": "Abstract, finding 2; Section 4.2",
-   "paper_value": "94.0% at the end of the Permian (95% range 87.8% to 99.0%), 92.5% at the end-Cretaceous asteroid impact (95% range 84.4% to 98.5%)",
+   "paper_value": "94.0% at the end of the Permian (95% range 87.8% to 99.0%) and 92.5% at the end-Cretaceous asteroid impact (95% range 84.4% to 98.5%)",
    "data_value": "94.0% [87.8%, 99.0%] and 92.5% [84.4%, 98.5%]",
-   "source": "Census: change between the moments either side of each extinction; uncertainty ledger",
+   "source": "68-moment planetary census across the extinction boundaries and Monte Carlo summary",
    "verdict": "matches",
-   "note": "Both drops recompute exactly from the 68-moment census as constrained paleobiological scenarios."
+   "note": "Both fractional drops recompute directly from the moments immediately before and after each boundary."
   },
   {
-   "claim": "All the world's chips together execute a countable number of operations.",
-   "section": "Abstract, finding 3; Table D1; Table MC1",
-   "paper_value": "1.89×10²² executed operations a second (95% range 9.31×10²¹ to 3.24×10²²; peak 7.60×10²²), 9.00×10²¹ of them on AI accelerators, drawing 80.0 GW",
-   "data_value": "1.89×10²² executed operations a second (95% range 9.31×10²¹ to 3.24×10²²; peak 7.60×10²²), 9.00×10²¹ on AI accelerators, 80.0 GW",
-   "source": "Device ledger (paper0_device_inventory_ledger.csv) and uncertainty ledger",
+   "claim": "All the world's chips together execute 1.89×10²² operations a second while remaining far below human and animal brains combined.",
+   "section": "Abstract, finding 3; Section 2.4; Section 6, Table D1",
+   "paper_value": "1.89×10²² executed operations a second (95% range 9.31×10²¹ to 3.24×10²²; 9.00×10²¹ on AI accelerators) at 80.0 GW, standing 64.3 times below 8.1 billion human brains (1.215×10²⁴ signals/s, 162 GW) and 1.59×10⁴ times below all animals",
+   "data_value": "1.89×10²² executed operations a second at 80.0 GW; 64.3 times below 8.1 billion humans and 1.59×10⁴ times below all animals (ratio 6.30×10⁻⁵)",
+   "source": "Global digital device inventory across four hardware families and 2026 census row",
    "verdict": "matches",
-   "note": "All four device classes and the updated 95% range match the device and Monte Carlo ledgers."
+   "note": "All four hardware classes sum to 1.89×10²² operations a second at 80.0 GW, matching both ratios."
   },
   {
-   "claim": "Chips remain far below nervous systems when everything is added up.",
-   "section": "Abstract, finding 3; Section 2.4",
-   "paper_value": "1.59×10⁴ times below all animals (ratio 6.30×10⁻⁵, 95% range 1.57×10⁻⁵ to 2.23×10⁻⁴) and 64.3 times below all 8.1 billion human brains (1.215×10²⁴ synaptic operations per second at 162 GW)",
-   "data_value": "1.59×10⁴ times below all animals and 64.3 times below 8.1 billion human brains (162 GW)",
-   "source": "Census: nerve signals ÷ chip operations; 8.1×10⁹ people × 1.50×10¹⁴ signals each ÷ 1.89×10²²",
+   "claim": "One frontier AI supercluster out-runs one human brain by two million times in raw operations per second.",
+   "section": "Abstract, finding 3; Section 6",
+   "paper_value": "3.00×10²⁰ operations a second against 1.50×10¹⁴ synaptic signals a second: 2.0 million times",
+   "data_value": "2.00×10⁶ times (3.00×10²⁰ ÷ 1.50×10¹⁴)",
+   "source": "2026 census peak single-entity rate divided by one human brain",
    "verdict": "matches",
-   "note": "Revised on 24 November 2026: human population is standardised to 8.1 billion across all sections and human brain power to 162 GW (0.162 TW)."
+   "note": "The division is exact and contrasts raw silicon tensor operations with biological synaptic events."
   },
   {
-   "claim": "One large AI cluster out-runs one human brain in raw operations per second.",
-   "section": "Abstract, finding 3",
-   "paper_value": "3.00×10²⁰ operations against 1.50×10¹⁴ signals a second: 2.0 million times",
-   "data_value": "2.0 million times",
-   "source": "Census: largest single system today ÷ one human brain",
+   "claim": "Modern digital storage holds 15 zettabytes with an 8.30-year unpowered mean lifetime and 20 GW of continuous refresh power.",
+   "section": "Abstract, finding 4; Section 2.5, Table P1; Table 1",
+   "paper_value": "1.20×10²³ bits installed; weighted mean unpowered lifetime 8.30 years (flash 3.5, hard disks 7.0, tape 25); 9.96×10²³ bit-years unpowered; 20.0 GW refresh power (9 GW storage scrubbing + 11 GW DRAM refresh)",
+   "data_value": "1.20×10²³ bits, 8.30 years, 9.96×10²³ bit-years and 20.0 GW",
+   "source": "Medium-specific memory persistence ledger and 2026 census row",
    "verdict": "matches",
-   "note": "The division is exact and explicitly contrasts chip operations with synaptic events."
-  },
-  {
-   "claim": "Modern storage holds 15 zettabytes with an 8.30-year unpowered mean lifetime and 9.96×10²³ bit-years of persistence.",
-   "section": "Abstract, finding 4; Table P1; Table 1",
-   "paper_value": "1.20×10²³ bits installed; weighted mean unpowered retention 8.30 years (flash 3.5, hard disks 7.0, tape 25); 9.96×10²³ bit-years unpowered; 20.0 GW refresh power (9 GW storage scrubbing + 11 GW DRAM refresh)",
-   "data_value": "1.20×10²³ bits, 8.30 years, 9.96×10²³ bit-years and 20.0 GW across both the memory ledger and the 2026 census row",
-   "source": "Memory ledger (paper0_memory_persistence_ledger.csv) and the 68-moment census",
-   "verdict": "matches",
-   "note": "Both the memory ledger and the 68-row Table 1 / S1 close identically to 9.96×10²³ bit-years."
-  },
-  {
-   "claim": "The reconstruction spans 68 census moments calibrated on 975 systems, 2,641 measurements, 1,300 sources and 26 parameter anchors.",
-   "section": "Abstract; Section 1; Appendix Table S0",
-   "paper_value": "68 sub-epochs, 975 systems, 2,641 measurements, 1,300 sources, 26 parameter-register anchors",
-   "data_value": "68 sub-epochs, 975 systems, 2,641 measurements, 1,300 sources, 26 parameter-register anchors",
-   "source": "Catalog workbook, planetary_intelligence_timeseries.csv, and paper0_source_to_parameter_register.csv",
-   "verdict": "matches",
-   "note": "Revised on 24 November 2026: manuscript, appendix and figures include all four newly added evolutionary and historical stops."
+   "note": "Both the memory persistence ledger and Table 1 close identically to 9.96×10²³ bit-years."
   }
  ],
  "rationale": [
@@ -132,12 +105,12 @@
   {
    "step": "Build today's values bottom-up from published counts and require carbon, cells, devices and power to close.",
    "assessment": "holds",
-   "note": "Every compartment in the text, Table B1, Table D1, Table P1 and the 2026 census row closes identically."
+   "note": "Every compartment in the text, Table B1, Table D1, Table P1 and the 2026 census row closes identically, and the 10-clade animal check sits within 2.09 times of the top-down neuron total."
   },
   {
    "step": "Scale back through deep time from today's anchors using fossils, rock chemistry and living relatives.",
    "assessment": "weak",
-   "note": "There is no direct fossil meter for ancient firing rates, so pre-modern moments remain bounded order-of-magnitude scenarios, as the paper explicitly states."
+   "note": "There is no direct fossil meter for ancient firing rates, and pre-Carboniferous marine-versus-land arthropod shares remain rough back-projections."
   },
   {
    "step": "Compare cell chemistry, nerve signals and chip operations by counting elementary state transitions per second.",
@@ -147,7 +120,7 @@
   {
    "step": "Propagate parameter uncertainty across 10,000 Monte Carlo draws.",
    "assessment": "holds",
-   "note": "Deterministic central values, medians and 95% intervals now agree across the abstract, Table MC1 and all figures."
+   "note": "Deterministic central values, medians and 95% intervals agree across the abstract, Table MC1 and all figures."
   }
  ],
  "conclusions": [
@@ -173,6 +146,6 @@
   }
  ],
  "inconsistencies": [],
- "bottom_line": "Following the 9 November and 24 November 2026 revisions, all 68 census moments, 975-system catalog counts, prokaryotic carbon and rate compartments, 8.1-billion human totals (162 GW, 64.3× chip gap), Monte Carlo deterministic centrals and 95% intervals, unpowered storage persistence (9.96×10²³ bit-years) and figures agree across the manuscript, appendix and canonical CSV ledgers. Pre-modern deep-time rows remain bounded order-of-magnitude scenarios rather than direct measurements.",
- "revised": "On 9 November 2026, six errors in power units, budget closure, uncertainty intervals, device splits and refresh power were corrected. On 24 November 2026, the manuscript, appendix and figures were expanded to all 68 census moments and 975 cataloged systems, and prokaryotic carbon per cell, the 8.1-billion human baseline, Table MC1 deterministic centrals and the 2026 persistence product (9.96×10²³ bit-years) were unified across every table and ledger."
+ "bottom_line": "Across all 68 census moments and 750 deduplicated biological, cultural and synthetic entities (975 cataloged entries), prokaryotic carbon and power compartments, 8.1-billion human totals (162 GW, 64.3-fold chip gap), the 10-clade bottom-up animal neuron check (1.644×10²⁴ versus 3.43×10²⁴ top-down, 2.09 times), Monte Carlo 95% intervals, unpowered storage persistence (9.96×10²³ bit-years) and the 2026 off-world boundary (1.90×10¹⁵ operations per second across 17,541 spacecraft) agree across the manuscript, supplementary appendix and underlying ledgers. Pre-modern deep-time rows remain bounded order-of-magnitude scenarios rather than direct measurements.",
+ "revised": "On 9 November 2026, six errors in power units, budget closure, uncertainty intervals, device splits and refresh power were corrected. On 24 November 2026, the manuscript, appendix and figures were expanded to all 68 census moments and 975 cataloged entries, unifying prokaryotic carbon per cell, the 8.1-billion human baseline, Table MC1 deterministic centrals and the 2026 persistence product (9.96×10²³ bit-years). On 2 and 3 December 2026, the 750-entity deduplicated Atlas split, purifying-selection shares (85% and 15%), physiological single-ATP versus multi-ATP energy bounds, the 10-clade bottom-up animal neuron check (1.644×10²⁴, 2.09 times), the Asymmetric Mass-Extinction Frontier, the 2026 off-world computer boundary and projections to all 10 companion papers were synchronized."
 }
