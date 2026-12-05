@@ -418,9 +418,54 @@
       '<p class="spot-foot"><a href="brains.html">Explore all 10 brain dimensions →</a> · <a href="stories.html#nerves-story">Brains story →</a></p></div>';
   }
 
+  function fmtMemSpan(sec) {
+    if (!(sec > 0)) return 'None';
+    if (sec >= 3.1536e13) return X.sci(sec / 3.1536e7) + ' yr';
+    if (sec >= 3.1536e7) return (sec / 3.1536e7).toFixed(1).replace(/\.0$/, '') + ' yr';
+    if (sec >= 86400) return Math.round(sec / 86400) + ' d';
+    if (sec >= 3600) return (sec / 3600).toFixed(1).replace(/\.0$/, '') + ' h';
+    if (sec >= 60) return Math.round(sec / 60) + ' min';
+    if (sec >= 1) return sec + ' s';
+    return Math.round(sec * 1000) + ' ms';
+  }
+
+  function memoryCard(r) {
+    const all = (X.SI.memory || []).length;
+    const pills = [];
+    if (r.stm > 0) pills.push('<b>' + fmtMemSpan(r.stm) + '</b> STM');
+    if (r.ltm > 0) pills.push('<b>' + fmtMemSpan(r.ltm) + '</b> LTM');
+    if (r.tier) pills.push(esc(r.tier));
+    return '<div class="spot-card" style="--sc:var(--c-ram)">' +
+      '<span class="sub">Memory evolution · ' + esc(r.stage.replace(/^\d+\.\s*/, '')) + '</span>' +
+      '<h3>' + esc(r.pt) + '</h3><p class="spot-when">' + whenOf(r.t) + '</p><p>' + esc(r.px) + '</p>' +
+      '<div class="x-only spot-x"><p class="spot-sys">' + esc(r.name) + ' · <span>' + esc(r.sys) + '</span></p>' +
+      '<p class="spot-sys"><span>STM: ' + esc(r.stmm) + ' · LTM lock: ' + esc(r.ltmm) + '</span></p>' +
+      (pills.length ? '<div class="spot-pills">' + pills.map(p => '<span>' + p + '</span>').join('') + '</div>' : '') +
+      dateHtml(r) + '<p class="spot-src">Source: ' + esc(r.src) + '</p></div>' +
+      '<p class="spot-foot"><a href="sleep-memory.html#memory-evolution">All ' + all + ' memory milestones →</a> · <a href="stories.html#memory-story">Memory story →</a></p></div>';
+  }
+
+  function sleepCard(r) {
+    const all = (X.SI.sleep || []).length;
+    const pills = [];
+    if (r.hrs > 0) pills.push('<b>~' + r.hrs + ' h/24h</b> sleep');
+    if (r.rem > 0) pills.push('<b>~' + r.rem + '%</b> REM/active');
+    if (r.arch) pills.push(esc(r.arch));
+    return '<div class="spot-card" style="--sc:var(--c-prog)">' +
+      '<span class="sub">Sleep &amp; memory sorting · ' + esc(r.stage.replace(/^\d+\.\s*/, '')) + '</span>' +
+      '<h3>' + esc(r.pt) + '</h3><p class="spot-when">' + whenOf(r.t) + '</p><p>' + esc(r.px) + '</p>' +
+      '<div class="x-only spot-x"><p class="spot-sys">' + esc(r.name) + ' · <span>' + esc(r.sys) + '</span></p>' +
+      '<p class="spot-sys"><span>Sorting job: ' + esc(r.sort) + '</span></p>' +
+      (pills.length ? '<div class="spot-pills">' + pills.map(p => '<span>' + p + '</span>').join('') + '</div>' : '') +
+      dateHtml(r) + '<p class="spot-src">Source: ' + esc(r.src) + '</p></div>' +
+      '<p class="spot-foot"><a href="sleep-memory.html#sleep-evolution">All ' + all + ' sleep milestones →</a> · <a href="stories.html#sleep-story">Sleep story →</a></p></div>';
+  }
+
   function renderSpotlights(ep) {
     const cards = (X.EYES10D[ep] || []).map(e => eye10dCard(e))
       .concat((X.BRAINS10D[ep] || []).map(b => brain10dCard(b)))
+      .concat((X.MEMORY[ep] || []).map(m => memoryCard(m)))
+      .concat((X.SLEEP[ep] || []).map(s => sleepCard(s)))
       .concat((X.OFFWORLD[ep] || []).map(o => offworldCard(o)))
       .concat((X.GENOMES[ep] || []).map(g => genomeCard(g)))
       .concat((X.SEX[ep] || []).map(s => sexCard(s)))

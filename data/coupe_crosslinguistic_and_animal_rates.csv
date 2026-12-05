@@ -1,0 +1,37 @@
+code,language_or_system,family_or_clade,category,modality,unit_rate_hz,bits_per_unit,info_rate_bits_sec,inventory_units,tonal_contrasts,primary_source
+ja,Japanese,Japonic,1_human_spoken,Airborne speech,8.03,4.88,39.19,22,2,Coupe et al. 2019 Sci. Adv. 5:eaaw2594 (10 speakers × 15 texts)
+es,Spanish,Indo-European (Romance),1_human_spoken,Airborne speech,7.82,5.05,39.49,24,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+eu,Basque,Vasconic (Isolate),1_human_spoken,Airborne speech,7.58,5.15,39.04,29,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+it,Italian,Indo-European (Romance),1_human_spoken,Airborne speech,7.36,5.34,39.30,30,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+fr,French,Indo-European (Romance),1_human_spoken,Airborne speech,7.18,5.56,39.92,36,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+ko,Korean,Koreanic,1_human_spoken,Airborne speech,7.06,5.52,38.97,29,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+fi,Finnish,Uralic,1_human_spoken,Airborne speech,6.96,5.58,38.84,21,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+tr,Turkish,Turkic,1_human_spoken,Airborne speech,6.92,5.66,39.17,29,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+ca,Catalan,Indo-European (Romance),1_human_spoken,Airborne speech,6.81,5.79,39.43,31,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+sr,Serbian,Indo-European (Slavic),1_human_spoken,Airborne speech,6.76,5.72,38.67,30,2,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+hu,Hungarian,Uralic,1_human_spoken,Airborne speech,6.52,5.95,38.79,39,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+en,English,Indo-European (Germanic),1_human_spoken,Airborne speech,6.19,6.59,40.79,44,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+de,German,Indo-European (Germanic),1_human_spoken,Airborne speech,6.08,6.50,39.52,41,0,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+cmn,Mandarin Chinese,Sino-Tibetan,1_human_spoken,Airborne speech,5.38,7.36,39.60,32,4,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+vi,Vietnamese,Austroasiatic,1_human_spoken,Airborne speech,5.22,7.78,40.61,33,6,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+yue,Cantonese,Sino-Tibetan,1_human_spoken,Airborne speech,5.12,7.52,38.50,29,6,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+th,Thai,Tai-Kadai,1_human_spoken,Airborne speech,4.96,7.62,37.80,30,5,Coupe et al. 2019 Sci. Adv. 5:eaaw2594
+asl,American Sign Language (ASL),Visual-manual sign,2_human_nonspoken_live,3D visual-manual sign,2.35,15.96,37.51,55,0,Bellugi & Fischer 1972 Cognition 1:173; Malaia & Wilbur 2012
+isn,Nicaraguan Sign Language (Cohort 2),Emerging visual sign,2_human_nonspoken_live,3D visual-manual sign,2.30,15.70,36.11,50,0,"Senghas, Kita & Ozyurek 2004 Science 305:1779"
+ptl,Protactile / Tadoma DeafBlind Touch,Somatosensory touch,2_human_nonspoken_live,Cutaneous hand/face touch,4.80,6.77,32.50,45,0,Reed et al. 1995 JASA 97:1878; Edwards 2014
+silbo,Silbo Gomero Whistled Spanish,Whistled speech surrogate,2_human_nonspoken_live,1-4 kHz single-band whistle,4.50,5.33,23.99,6,0,Carreiras et al. 2005 Nature 433:31; Meyer 2015
+dundun,Yoruba Dundun Talking Drum,Tonal drum surrogate,2_human_nonspoken_live,Variable-tension drum tone,3.80,5.00,19.00,9,3,Stern 1957; Ong 1977
+read_en,Silent Foveal Reading (English),Alphabetic print,3_human_reading_written,Foveal optical saccades,3.97,13.10,52.01,26,0,Brysbaert 2019 J. Mem. Lang. 109:104047 (238 wpm)
+read_zh,Silent Foveal Reading (Chinese),Logographic print,3_human_reading_written,Foveal optical saccades,4.33,11.90,51.53,3500,0,Brysbaert 2019 J. Mem. Lang. 109:104047 (260 chars/min)
+braille,Two-Hand Grade-2 Braille Reading,Tactile embossed cells,3_human_reading_written,Fingertip mechanoreceptors,1.92,13.02,25.00,63,0,"Legge, Madison & Mansfield 1999 Percept. Psychophys. 61:1501"
+kanzi,Kanzi Lexigram Keyboard (Bonobo),Hominidae (captive),4_nonhuman_biological,Visual geometric touch-board,1.40,7.86,11.00,384,0,Savage-Rumbaugh et al. 1993 Monogr. SRCD 58
+luscinia,Nightingale Song Hierarchy,Oscine songbird,4_nonhuman_biological,Airborne two-voiced syrinx,5.50,2.00,11.00,40,0,Todt & Hultsch 1998; Berwick et al. 2011
+tursiops,Bottlenose Dolphin Whistles,Delphinidae,4_nonhuman_biological,Underwater nasal whistles,3.20,2.97,9.50,12,0,"McCowan, Hanser & Doyle 1999; Janik et al. 2006"
+paniscus,Wild Bonobo Compositional Calls,Hominidae (wild),4_nonhuman_biological,Airborne vocal combinations,2.10,4.38,9.20,15,0,"Berthet, Surbeck & Townsend 2025 Science 388:104"
+physeter,Sperm Whale 4-Axis Click Codas,Physeteridae,4_nonhuman_biological,Underwater spermaceti clicks,4.00,2.13,8.52,21,0,Sharma et al. 2024 Nat. Commun. 15:3617
+loxodonta,African Elephant Rumbles & Names,Proboscidea,4_nonhuman_biological,Infrasound + Rayleigh seismic,1.10,7.09,7.80,14,0,Pardo et al. 2024 Nat. Ecol. Evol. 8:1343
+megaptera,Humpback Whale Cultural Song,Balaenopteridae,4_nonhuman_biological,Underwater SOFAR song,1.20,5.42,6.50,18,0,"Suzuki, Buck & Tyack 2006 JASA 119:1849"
+parus,Japanese Tit ABC-D Call Syntax,Paridae,4_nonhuman_biological,Airborne syrinx calls,4.50,1.29,5.81,8,0,"Suzuki, Wheatcroft & Griesser 2016 Nat. Commun. 7:10986"
+taeniopygia,Zebra Finch Learned Song Motif,Estrildidae,4_nonhuman_biological,Airborne syrinx motif,8.00,0.69,5.52,7,0,Nottebohm 2005; Haesler et al. 2007
+sepia,Cuttlefish Dynamic Chromatophores,Cephalopoda,4_nonhuman_biological,Optical skin pattern array,2.00,1.75,3.50,8,0,Hanlon & Messenger 2018; Reiter et al. 2018
+apis,Honeybee Figure-8 Waggle Dance,Apidae,4_nonhuman_biological,265-Hz comb vibration in dark,0.25,7.20,1.80,3,0,von Frisch 1967; Schurch & Ratnieks 2015

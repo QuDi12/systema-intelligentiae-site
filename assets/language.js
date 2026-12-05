@@ -1,4 +1,4 @@
-/* Interactive 10-Dimension Language & Animal Communication Explorer (language.html) */
+/* Interactive 10-Dimension Language & Animal Communication Explorer (language.html, backed by Companion Paper 13) */
 (function () {
   'use strict';
   const X = window.SIX;
@@ -6,13 +6,14 @@
   const $ = id => document.getElementById(id);
   const esc = X.esc;
 
-  // Hydrate full 48-column ledger rows from window.SI_LEDGERS.language10d
+  // Hydrate full 49-column ledger rows from window.SI_LEDGERS.language10d
   const LED = (window.SI_LEDGERS && window.SI_LEDGERS.language10d) || { columns: [], rows: [] };
   const COLS = LED.columns;
   const ROWS = LED.rows.map(arr => {
     const obj = {};
     COLS.forEach((c, i) => { obj[c] = arr[i]; });
     obj._t = Number(obj.time_mya || 0);
+    obj._ineu = Number(obj.integrative_neurons || 0);
     obj._spd = Number(obj.carrier_speed_m_s || 0);
     obj._rng = Number(obj.max_range_m || 0);
     obj._per = Number(obj.signal_persistence_s || 0);
@@ -78,72 +79,72 @@
     {
       key: 'd1', idx: 0, short: 'Channel & speed', color: 'var(--c-wire)', span: '10⁻⁴ → 3×10⁸ m/s',
       title: 'Physical modality & carrier velocity',
-      desc: 'Chemical diffusion (0.1 mm/s) → plant-stem & ground Rayleigh waves (90–250 m/s) → air sound (343 m/s) → ocean SOFAR (1,500 m/s) → visual skin/gesture & optical fiber (2–3×10⁸ m/s).',
+      desc: 'Chemical diffusion (0.1 mm/s) → skin touch & plant-stem/Rayleigh waves (75–250 m/s) → air sound (343 m/s) → ocean SOFAR (1,500 m/s) → optical gesture & fiber (2–3×10⁸ m/s).',
       val: r => r._spd, lo: 5e-5, hi: 4e8,
       fmt: r => (r._spd >= 1e4 ? X.sci(r._spd) : X.plain(r._spd)) + ' m/s · ' + r.modality_channel.split(' (')[0]
     },
     {
-      key: 'd2', idx: 1, short: 'Reach & persistence', color: 'var(--c-backup)', span: '200 µm / 1 ms → global / 5 kyr',
+      key: 'd2', idx: 1, short: 'Reach & persistence', color: 'var(--c-backup)', span: '200 µm / 1 ms → 1 light-day / 75 kyr',
       title: 'Spatial range & temporal persistence',
-      desc: 'Spoken words fade in ~1 s across 300 m; whale songs span 500 km of ocean; Sumerian clay wedges and printed books freeze utterances across 5,000+ years.',
+      desc: 'Spoken words fade in ~1.5 s across 300 m; whale songs span 500 km; Blombos ochre, Sumerian clay wedges (1.07×10¹¹× speech) and print freeze utterances across millennia.',
       val: r => Math.max(1e-4, r._rng * Math.max(0.1, Math.pow(r._per, 0.35))), lo: 1e-4, hi: 1e16,
       fmt: r => fmtDist(r._rng) + ' · ' + fmtSpan(r._per)
     },
     {
       key: 'd3', idx: 2, short: 'Lexicon size', color: 'var(--c-store)', span: '3 → 60k bio / 1M exosomatic',
       title: 'Signal repertoire & vocabulary size',
-      desc: 'From 3 quorum thresholds, 28 vervet calls, ~70 ape gestures, 156 sperm-whale codas, and 1,800 thrasher phrases to 50,000+ adult human mental-lexicon lemmas.',
+      desc: 'From 3 quorum states, 28 vervet calls, ~70 ape gestures, 156 sperm-whale codas, and 1,800 thrasher phrases to 50,000+ adult human mental-lexicon lemmas.',
       val: r => r._rep, lo: 1, hi: 1.5e6,
       fmt: r => r._rep.toLocaleString('en-US') + ' units'
     },
     {
       key: 'd4', idx: 3, short: 'Phonemic duality', color: 'var(--c-io)', span: 'Graded → 11–141 phonemes',
       title: 'Combinatorial phonology (duality of patterning)',
-      desc: 'Recombining meaningless contrastive sounds or handshapes into thousands of meaningful words—previewed in babbler AB/BAB calls and sperm-whale 4-axis codas.',
+      desc: 'Recombining meaningless contrastive sounds, handshapes or tactile loci into 50,000+ words—previewed in babbler AB/BAB calls and sperm-whale 4-axis click codas.',
       val: r => Math.pow(10, r._scores[3]), lo: 1, hi: 1e10, scorePlot: true,
       fmt: r => (r._phon > 0 ? r._phon + ' elements · ' : '') + r.combinatorial_tier
     },
     {
       key: 'd5', idx: 4, short: 'Syntax & recursion', color: 'var(--c-prog)', span: '0 → ∞ nested clauses',
       title: 'Compositional syntax & recursive embedding',
-      desc: 'From Campbell’s monkey -oo suffixes, Japanese tit ABC-D order, and bonobo call pairs to unbounded nested relative clauses, Pāṇinian rules, and code ASTs.',
+      desc: 'From Campbell’s monkey -oo suffixes, Japanese tit ABC-D order, and bonobo call pairs to unbounded nested clauses, Pāṇini’s 3,959 sutras, and code ASTs.',
       val: r => Math.pow(10, r._scores[4]), lo: 1, hi: 1e10, scorePlot: true,
       fmt: r => 'Depth ' + (r._dep >= 7 ? r._dep + '+ (recursive)' : r._dep) + ' · ' + r.syntax_tier
     },
     {
       key: 'd6', idx: 5, short: 'Displacement', color: 'var(--c-ram)', span: '0 s → past, future & fiction',
       title: 'Referential scope & Hockett displacement',
-      desc: 'Talking about things absent in space or time: 10-km honeybee flower vectors, arbitrary elephant vocal names, and human counterfactuals, laws and mathematics.',
+      desc: 'Talking about absent targets: 10-km honeybee flower vectors, raven carcass yells, arbitrary elephant vocal names, and human counterfactuals, laws and math.',
       val: r => Math.max(0.05, r._disp), lo: 0.05, hi: 5e17,
       fmt: r => fmtSpan(r._disp) + ' · ' + r.reference_mode.split(' (')[0]
     },
     {
-      key: 'd7', idx: 6, short: 'Bit rate (bits/s)', color: 'var(--c-net)', span: '0.01 → 39.15 b/s bio → 10¹² fiber',
+      key: 'd7', idx: 6, short: 'Bit rate (bits/s)', color: 'var(--c-net)', span: '0.01 → 39.3 b/s tri-modal → 10¹² fiber',
       title: 'Information throughput & encoding efficiency',
-      desc: '1.8 bits/s in bee dances, ~8.5 bits/s in whale codas, universal ~39.15 bits/s across 17 human spoken languages (~37.5 signed, ~52 silent reading), and 10¹² bits/s on fiber.',
+      desc: '1.8 b/s in bee dances, ≤11 b/s in wild animals, tri-modally invariant ~32.5–39.3 b/s across human touch, sign and speech (3.82× neural grade shift), and 10¹² b/s on fiber.',
       val: r => r._bps, lo: 0.005, hi: 2e12,
       fmt: r => (r._bps >= 1000 ? X.sci(r._bps) : X.plain(r._bps)) + ' bits/s (' + X.plain(r._ups) + '/s × ' + X.plain(r._bpu) + ' b)'
     },
     {
-      key: 'd8', idx: 7, short: 'Vocal & cultural learning', color: 'var(--c-make)', span: 'Innate → cumulative culture',
+      key: 'd8', idx: 7, short: 'Vocal & cultural learning', color: 'var(--c-make)', span: 'Innate → 8 clades & cumulative culture',
       title: 'Vocal/motor learning & cultural ratcheting',
       desc: 'Direct forebrain-to-vocal-motor plasticity evolved in 8 clades (songbirds, parrots, hummingbirds, whales, seals, bats, elephants, humans)—absent in non-human ape voices.',
       val: r => Math.pow(10, r._scores[7]), lo: 1, hi: 1e10, scorePlot: true,
       fmt: r => (r._lyr > 0 ? X.plain(r._lyr) + ' yr window · ' : 'Innate · ') + r.learning_mode.slice(0, 48)
     },
     {
-      key: 'd9', idx: 8, short: 'Pragmatics & turns', color: 'var(--c-cpu)', span: 'Broadcast → ~200-ms mind-reading',
+      key: 'd9', idx: 8, short: 'Pragmatics & turns', color: 'var(--c-cpu)', span: 'Broadcast → 200-ms predictive turns',
       title: 'Audience gaze, turn-taking & shared intentionality',
-      desc: 'From blind broadcast to cuttlefish split-body deception, ape gaze-checking, ~200-ms universal conversational turn gaps, white-sclera pointing, and planetary publics.',
+      desc: 'From blind broadcast to cuttlefish split-body deception, ape gaze-checking, 200-ms median turn-taking (3× faster than 600-ms word planning), and planetary publics.',
       val: r => Math.pow(10, r._scores[8]), lo: 1, hi: 1e10, scorePlot: true,
       fmt: r => (r._turn > 0 ? Math.round(r._turn) + ' ms turn · ' : '') + 'Audience ~' + X.sci(r._aud)
     },
     {
       key: 'd10', idx: 9, short: 'Neural & media', color: 'var(--c-power)', span: '10⁻¹⁵ W → 20 W arcuate → 120 MW',
       title: 'Neural, anatomical & exosomatic substrate',
-      desc: 'LuxR operons → syrinx & HVC-RA-Area X → Atapuerca 2–4 kHz ear, lost laryngeal air sacs, FOXP2 & expanded arcuate fasciculus (20 W) → clay, print & 120-MW GPU clusters.',
+      desc: 'LuxR operons → 7-nucleus avian song brain → Atapuerca 2–4 kHz ear, lost laryngeal air sacs, FOXP2 & arcuate fasciculus (20 W) → clay, print & 120-MW GPU clusters.',
       val: r => Math.max(1e-15, r._w), lo: 1e-15, hi: 5e10,
-      fmt: r => X.watts(r._w) + ' · ' + r.substrate_architecture.split(' + ')[0]
+      fmt: r => X.watts(r._w) + (r._ineu > 0 ? ' · ' + X.sci(r._ineu) + ' int. neu' : '')
     }
   ];
   const DIM_BY_KEY = {};
@@ -151,12 +152,12 @@
 
   /* ---------- KPI Strip ---------- */
   $('langKpis').innerHTML = [
-    ['0.01 → 39.15 b/s', 'Biological bit-rate span', 'From diffusing bacterial quorum molecules and 1.8-b/s bee dances to universal ~39.15-b/s human speech.', 'var(--c-net)'],
-    ['17 langs · 1 rate', 'Coupé et al. (2019) invariance', '8-syl/s Japanese and 5.2-syl/s Mandarin trade speed against density to land on the same ~39.15 b/s curve.', 'var(--c-prog)'],
-    ['8 clades vs. 0 apes', 'Vocal-learning paradox', 'Songbirds, parrots, bats, seals, whales & elephants learn calls by ear; wild apes unlocked ~70 gestures instead.', 'var(--c-make)'],
-    ['156 codas + names', 'Whale & elephant breakthroughs', '4-axis sperm-whale phonetic click codas (2024) and arbitrary non-imitative vocal names in wild elephants (2024).', 'var(--c-ram)'],
-    ['~200 ms turns', 'Universal conversation clock', 'Marmosets, apes, spoken languages worldwide and signers swap turns in ~200 ms—3× faster than word planning.', 'var(--c-cpu)'],
-    ['1 s → 5,000+ yr', 'Exosomatic escape', 'Clay cuneiform, 22-letter alphabets, 52-b/s silent print reading, terabit fiber and 200-language LLMs.', 'var(--c-backup)']
+    ['−0.991 ± 0.031', 'Coupé iso-rate slope (R²=0.985)', '8.15× variance compression across 17 spoken languages onto 39.27 ± 0.73 bits/s.', 'var(--c-net)'],
+    ['32.5–39.3 b/s', 'Tri-modal human invariance', 'Spoken (39.3), visual sign (36.8) & DeafBlind skin touch (32.5 b/s) share one central bottleneck.', 'var(--c-io)'],
+    ['3.82× leap', 'Human syntactic grade shift', 'Above the 10.25 b/s predicted for 16.3B cortical neurons from 38 non-human neural stages.', 'var(--c-prog)'],
+    ['8 clades vs. 0 apes', 'Vocal-learning paradox', '3 bird + 5 mammal clades wired forebrain-to-voice; wild apes unlocked ~70 gestures instead.', 'var(--c-make)'],
+    ['200 ms vs. 600 ms', 'Predictive turn-taking clock', 'Median turn gap across 40 stages is 3.0× faster than single-word motor planning.', 'var(--c-cpu)'],
+    ['1.07×10¹¹×', 'Exosomatic persistence jump', 'From 1.5-s spoken air waves to 5,000-yr cuneiform, 52-b/s print, 10¹²-b/s fiber & 200-lang LLMs.', 'var(--c-backup)']
   ].map(k =>
     '<article class="org-kpi" style="--kc:' + k[3] + '">' +
     '<div class="k-lbl">' + esc(k[1]) + '</div>' +
@@ -216,7 +217,6 @@
     }
   });
 
-  // Pseudo-log time x-axis mapping 3000 Ma -> Today (0 Ma) smoothly
   function xOfMya(mya) {
     const Lm = 76, Rm = 28, W = 1000;
     const hi = Math.log10(3000 + 0.00002), lo = Math.log10(0.00002);
@@ -242,8 +242,8 @@
     if (activeDim === 'all') {
       $('langDimIntro').innerHTML =
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">' +
-        '<div><h3 style="margin:0;font-size:1.15rem">Composite 10-Dimension Communication &amp; Language Score (0–100) across 2.9 Gyr</h3>' +
-        '<p style="margin:4px 0 0;font-size:14px;color:var(--ink-2)">Sum of all ten calibrated 0–10 dimension scores—showing independent climbs in bees, songbirds, cetaceans, elephants and apes before hominin speech, sign, writing and AI.</p></div>' +
+        '<div><h3 style="margin:0;font-size:1.15rem">Composite 10-Dimension Communication &amp; Language Score (0–100) across ' + ROWS.length + ' stages</h3>' +
+        '<p style="margin:4px 0 0;font-size:14px;color:var(--ink-2)">Sum of all ten calibrated 0–10 dimension scores—showing mosaic climbs in bees, songbirds, cetaceans, elephants and apes before hominin speech, sign, touch, writing and AI.</p></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px">' +
         Object.entries(GROUP_COLORS).map(([g, col]) => '<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:9px;height:9px;border-radius:50%;background:' + col + '"></i>' + esc(g) + '</span>').join('') +
         '</div></div>';
@@ -271,7 +271,7 @@
         'bacterial-quorum-autoinducer', 'cricket-tracheal-stridulation', 'cephalopod-chromatophore-skin',
         'honeybee-waggle-vector-dance', 'sperm-whale-coda-alphabet', 'elephant-arbitrary-names-infrasound',
         'bonobo-compositional-vocal', 'heidelbergensis-speech-ear', 'sapiens-spoken-universal-39bps',
-        'proto-sinaitic-alphabet', 'nicaraguan-sign-language-genesis', 'multimodal-transformer-llm'
+        'proto-sinaitic-alphabet', 'protactile-tadoma-touch-language', 'multimodal-transformer-llm'
       ]);
 
       ROWS.forEach(r => {
@@ -280,8 +280,8 @@
         const col = GROUP_COLORS[r.lineage_group] || '#6b46c1';
         const shortLbl = r.species_or_system.split(' (')[0].split(' /')[0];
         out += '<g class="b-pt" data-slug="' + esc(r.slug) + '" tabindex="0" role="button" aria-label="' + esc(r.species_or_system + ': 10D score ' + r._comp + ' at ' + fmtAge(r._t)) + '" style="cursor:pointer">' +
-          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6.1" fill="' + col + '" stroke="var(--surface)" stroke-width="1.8"/>' +
-          (calloutSlugs.has(r.slug) ? '<text x="' + (x > 845 ? x - 9 : x + 9).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="' + (x > 845 ? 'end' : 'start') + '" font-size="10.8" font-weight="700" fill="var(--ink)">' + esc(shortLbl.slice(0, 24)) + '</text>' : '') +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.9" fill="' + col + '" stroke="var(--surface)" stroke-width="1.7"/>' +
+          (calloutSlugs.has(r.slug) ? '<text x="' + (x > 840 ? x - 9 : x + 9).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="' + (x > 840 ? 'end' : 'start') + '" font-size="10.6" font-weight="700" fill="var(--ink)">' + esc(shortLbl.slice(0, 23)) + '</text>' : '') +
           '</g>';
       });
     } else {
@@ -331,8 +331,8 @@
         const col = GROUP_COLORS[r.lineage_group] || '#6b46c1';
         const shortLbl = r.species_or_system.split(' (')[0].split(' /')[0];
         out += '<g class="b-pt" data-slug="' + esc(r.slug) + '" tabindex="0" role="button" aria-label="' + esc(r.species_or_system + ': ' + D.fmt(r)) + '" style="cursor:pointer">' +
-          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6.1" fill="' + col + '" stroke="var(--surface)" stroke-width="1.8"/>' +
-          (labelSlugs.has(r.slug) ? '<text x="' + (x > 845 ? x - 9 : x + 9).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="' + (x > 845 ? 'end' : 'start') + '" font-size="10.6" font-weight="700" fill="var(--ink)">' + esc(shortLbl.slice(0, 22)) + '</text>' : '') +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.9" fill="' + col + '" stroke="var(--surface)" stroke-width="1.7"/>' +
+          (labelSlugs.has(r.slug) ? '<text x="' + (x > 840 ? x - 9 : x + 9).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="' + (x > 840 ? 'end' : 'start') + '" font-size="10.5" font-weight="700" fill="var(--ink)">' + esc(shortLbl.slice(0, 22)) + '</text>' : '') +
           '</g>';
       });
     }
@@ -456,44 +456,40 @@
       '<tr><th scope="row">Pragmatic tier</th>' + picks.map(r => '<td>' + esc(r.pragmatic_tier) + '</td>').join('') + '</tr>';
   }
 
-  /* ---------- 03. Coupé et al. (2019) 17-Language ~39.15 bits/s Tradeoff & Channel Physics Lab ---------- */
-  // Calibrated empirical syllable rates (syl/s) & bits/syllable across all 17 spoken languages in Coupé et al. (2019, Science Advances)
-  // plus signed, whistled, written, and animal comparators.
-  const COUPE_SAMPLES = [
-    // 17 Spoken Languages (Coupé, Oh, Dediu & Pellegrino 2019)
-    { id: 'ja', name: 'Japanese', kind: 'spoken', rate: 8.03, bpu: 4.88, medium: 'air', note: 'Fastest simple CV moras (~4.9 b/syl) → ~39.2 bits/s' },
-    { id: 'es', name: 'Spanish', kind: 'spoken', rate: 7.82, bpu: 5.05, medium: 'air', note: 'Rapid open CV syllables (~5.1 b/syl) → ~39.5 bits/s' },
-    { id: 'eu', name: 'Basque', kind: 'spoken', rate: 7.58, bpu: 5.15, medium: 'air', note: 'Language isolate hugging the exact ~39.0 bits/s curve' },
-    { id: 'it', name: 'Italian', kind: 'spoken', rate: 7.36, bpu: 5.34, medium: 'air', note: 'Romance open-syllable stream → ~39.3 bits/s' },
-    { id: 'fr', name: 'French', kind: 'spoken', rate: 7.18, bpu: 5.56, medium: 'air', note: 'Rich vowel inventory (~16 vowels) → ~39.9 bits/s' },
-    { id: 'ko', name: 'Korean', kind: 'spoken', rate: 7.06, bpu: 5.52, medium: 'air', note: '3-way laryngeal stop contrasts → ~39.0 bits/s' },
-    { id: 'fi', name: 'Finnish', kind: 'spoken', rate: 6.96, bpu: 5.58, medium: 'air', note: 'Phonemic vowel/consonant length → ~38.8 bits/s' },
-    { id: 'tr', name: 'Turkish', kind: 'spoken', rate: 6.92, bpu: 5.66, medium: 'air', note: 'Agglutinative vowel-harmony chains → ~39.2 bits/s' },
-    { id: 'ca', name: 'Catalan', kind: 'spoken', rate: 6.81, bpu: 5.79, medium: 'air', note: 'More coda consonants than Spanish → ~39.4 bits/s' },
-    { id: 'sr', name: 'Serbian', kind: 'spoken', rate: 6.76, bpu: 5.72, medium: 'air', note: 'Pitch-accent Slavic stream → ~38.7 bits/s' },
-    { id: 'hu', name: 'Hungarian', kind: 'spoken', rate: 6.52, bpu: 5.95, medium: 'air', note: 'Uralic case suffixes & long/short vowels → ~38.8 bits/s' },
-    { id: 'en', name: 'English', kind: 'spoken', rate: 6.19, bpu: 6.59, medium: 'air', note: 'Heavy consonant clusters (strengths!) → ~40.8 bits/s' },
-    { id: 'de', name: 'German', kind: 'spoken', rate: 6.08, bpu: 6.50, medium: 'air', note: 'Dense CCVCC syllables → ~39.5 bits/s' },
-    { id: 'cmn', name: 'Mandarin', kind: 'spoken', rate: 5.38, bpu: 7.36, medium: 'air', note: '4 lexical tones pack high bits/syllable → ~39.6 bits/s' },
-    { id: 'th', name: 'Thai', kind: 'spoken', rate: 4.96, bpu: 7.62, medium: 'air', note: '5 tones + vowel length contrasts → ~37.8 bits/s' },
-    { id: 'yue', name: 'Cantonese', kind: 'spoken', rate: 5.12, bpu: 7.52, medium: 'air', note: '6 lexical tones + stop codas → ~38.5 bits/s' },
-    { id: 'vi', name: 'Vietnamese', kind: 'spoken', rate: 5.22, bpu: 7.78, medium: 'air', note: '6 tones + dense monosyllabic morphemes → ~40.6 bits/s' },
-    // Non-spoken human & animal comparators
-    { id: 'sign', name: 'Sign language (ISN/ASL)', kind: 'human-alt', rate: 2.4, bpu: 15.6, medium: 'visual', note: 'Hands, location, motion & brow fire in parallel → ~37.5 bits/s!' },
-    { id: 'silbo', name: 'Silbo Gomero whistle', kind: 'human-alt', rate: 4.5, bpu: 5.33, medium: 'air', note: 'Spanish compressed into 1 whistled F2 band across 3 km → ~24 bits/s' },
-    { id: 'read', name: 'Silent print reading', kind: 'human-alt', rate: 4.5, bpu: 11.56, medium: 'fiber', note: '~270 wpm foveal saccades bypass vocal muscles → ~52 bits/s' },
-    { id: 'kanzi', name: 'Kanzi lexigram board', kind: 'animal', rate: 1.4, bpu: 7.86, medium: 'visual', note: '384 visual symbols without recursive syntax → ~11 bits/s' },
-    { id: 'whale', name: 'Sperm whale codas', kind: 'animal', rate: 4.0, bpu: 2.13, medium: 'water', note: '4-axis click-coda phonetic alphabet across 30 km → ~8.5 bits/s' },
-    { id: 'bird', name: 'Nightingale song', kind: 'animal', rate: 5.5, bpu: 2.0, medium: 'air', note: '200 hierarchical song packages (non-semantic) → ~11 bits/s' },
-    { id: 'bonobo', name: 'Wild bonobo calls', kind: 'animal', rate: 2.1, bpu: 4.38, medium: 'air', note: 'Compositional 2-call modifiers → ~9.2 bits/s' },
-    { id: 'bee', name: 'Honeybee waggle dance', kind: 'animal', rate: 0.25, bpu: 7.2, medium: 'seismic', note: '10-km flower angle + distance vector per 4-s run → ~1.8 bits/s' }
+  /* ---------- 03. 36-System Coupé Iso-Information & Tri-Modal Invariance Lab ---------- */
+  const CLED = (window.SI_LEDGERS && window.SI_LEDGERS.couperates) || { columns: [], rows: [] };
+  const COUPE_SAMPLES = CLED.rows.length ? CLED.rows.map(arr => {
+    const o = {};
+    CLED.columns.forEach((c, i) => { o[c] = arr[i]; });
+    const cat = o.category || '';
+    const mod = (o.modality || '').toLowerCase();
+    const med = mod.includes('touch') || mod.includes('finger') ? 'touch'
+      : (mod.includes('visual') ? 'visual'
+      : (mod.includes('foveal') ? 'fiber'
+      : (mod.includes('underwater') ? 'water'
+      : (mod.includes('comb') || mod.includes('seismic') ? 'seismic' : 'air'))));
+    return {
+      id: o.code,
+      name: o.language_or_system.replace(' Chinese', '').replace(' (Cohort 2)', ''),
+      kind: cat.startsWith('1_') ? 'spoken' : (cat.startsWith('2_') || cat.startsWith('3_') ? 'human-alt' : 'animal'),
+      rate: Number(o.unit_rate_hz),
+      bpu: Number(o.bits_per_unit),
+      bps: Number(o.info_rate_bits_sec),
+      medium: med,
+      note: o.family_or_clade + ' · ' + o.modality + ' → ' + Number(o.info_rate_bits_sec).toFixed(2) + ' bits/s (' + o.primary_source.split(';')[0] + ')'
+    };
+  }) : [
+    { id: 'ja', name: 'Japanese', kind: 'spoken', rate: 8.03, bpu: 4.88, medium: 'air', note: 'Japonic → 39.19 bits/s' },
+    { id: 'en', name: 'English', kind: 'spoken', rate: 6.19, bpu: 6.59, medium: 'air', note: 'Indo-European → 40.79 bits/s' },
+    { id: 'cmn', name: 'Mandarin', kind: 'spoken', rate: 5.38, bpu: 7.36, medium: 'air', note: 'Sino-Tibetan → 39.60 bits/s' }
   ];
 
   const MEDIA_SPECS = {
     air: { speed: 343, rangeM: 300, persist: '1.5 s (vanishes)', label: 'Airborne sound (343 m/s)' },
+    visual: { speed: 3e8, rangeM: 60, persist: 'Instant, requires line-of-sight', label: '3D optical gesture / sign (3×10⁸ m/s)' },
+    touch: { speed: 75, rangeM: 0.8, persist: '1.5 s co-present contact (0 light, 0 sound)', label: 'Cutaneous mechanoreceptor touch (75 m/s)' },
     water: { speed: 1500, rangeM: 30000, persist: '2–20 s in ocean canyon', label: 'Underwater acoustics (1,500 m/s)' },
     seismic: { speed: 250, rangeM: 10000, persist: '4 s ground / comb vibration', label: 'Substrate / Rayleigh wave (250 m/s)' },
-    visual: { speed: 3e8, rangeM: 60, persist: 'Instant, requires line-of-sight', label: 'Optical gesture / sign (3×10⁸ m/s)' },
     chem: { speed: 1e-4, rangeM: 2, persist: '30 min evaporating trail', label: 'Chemical diffusion (0.1 mm/s)' },
     fiber: { speed: 2e8, rangeM: 4e7, persist: 'Millennia (clay/print/cloud)', label: 'Exosomatic print & optical fiber' }
   };
@@ -502,11 +498,10 @@
   const densSlider = $('simDensSlider');
   let activeSampleId = 'en';
 
-  const quickIds = ['ja', 'es', 'en', 'cmn', 'vi', 'sign', 'silbo', 'read', 'whale', 'bonobo', 'bee'];
-  $('langSamplePresets').innerHTML = quickIds.map(id => {
-    const s = COUPE_SAMPLES.find(x => x.id === id);
-    return '<button type="button" class="btn sm ghost" data-sample="' + s.id + '">' + esc(s.name) + '</button>';
-  }).join('');
+  const quickIds = ['ja', 'es', 'en', 'cmn', 'vi', 'asl', 'ptl', 'silbo', 'read_en', 'braille', 'physeter', 'paniscus', 'apis'];
+  $('langSamplePresets').innerHTML = quickIds.map(id => COUPE_SAMPLES.find(x => x.id === id)).filter(Boolean).map(s =>
+    '<button type="button" class="btn sm ghost" data-sample="' + esc(s.id) + '">' + esc(s.name.split(' (')[0]) + '</button>'
+  ).join('');
 
   $('langSamplePresets').addEventListener('click', ev => {
     const b = ev.target.closest('[data-sample]');
@@ -545,13 +540,11 @@
     rateSlider.setAttribute('aria-valuetext', rateTxt);
     densSlider.setAttribute('aria-valuetext', densTxt);
 
-    // Draw SVG scatter: X = rate (0..12.5 units/s), Y = bits/unit (0..17.5)
     const W = 960, H = 360, L = 66, R = 28, T = 24, B = 48;
     const xOf = u => L + (u / 12.5) * (W - L - R);
     const yOf = b => (H - B) - (b / 17.5) * (H - T - B);
     let out = '';
 
-    // Grid
     for (let gx = 0; gx <= 12; gx += 2) {
       const x = xOf(gx);
       out += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--line)" stroke-dasharray="3 3"/>';
@@ -563,7 +556,6 @@
       out += '<text x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--ink-3)">' + gy + ' b</text>';
     }
 
-    // Constant-bit-rate hyperbolas: 10 bits/s (animal ceiling) & 39.15 bits/s (human spoken universal) & ±1 SD band (34-44 b/s)
     function hyperbolaPath(targetBps) {
       const pts = [];
       for (let u = 1.6; u <= 12.4; u += 0.2) {
@@ -573,53 +565,51 @@
       return pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
     }
 
-    // Shaded 34..44 bits/s human cognitive corridor
     const upperPts = [], lowerPts = [];
     for (let u = 2.0; u <= 12.4; u += 0.25) {
       upperPts.push([xOf(u), yOf(Math.min(17.3, 44.2 / u))]);
-      lowerPts.push([xOf(u), yOf(Math.min(17.3, 34.1 / u))]);
+      lowerPts.push([xOf(u), yOf(Math.min(17.3, 32.0 / u))]);
     }
     const bandPath = upperPts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' ' +
       lowerPts.reverse().map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') + ' Z';
     out += '<path d="' + bandPath + '" fill="var(--c-net)" fill-opacity="0.10"/>';
-    out += '<path d="' + hyperbolaPath(39.15) + '" fill="none" stroke="var(--c-net)" stroke-width="2.4" stroke-dasharray="6 4"/>';
+    out += '<path d="' + hyperbolaPath(39.27) + '" fill="none" stroke="var(--c-net)" stroke-width="2.4" stroke-dasharray="6 4"/>';
     out += '<path d="' + hyperbolaPath(10.0) + '" fill="none" stroke="var(--c-make)" stroke-width="1.6" stroke-dasharray="4 4"/>';
 
-    out += '<text x="' + xOf(9.9).toFixed(1) + '" y="' + (yOf(39.15 / 9.9) - 8).toFixed(1) + '" font-size="11.5" font-weight="700" fill="var(--c-net)">Universal ~39.15 bits/s human channel</text>';
-    out += '<text x="' + xOf(9.8).toFixed(1) + '" y="' + (yOf(10 / 9.8) - 7).toFixed(1) + '" font-size="11" font-weight="600" fill="var(--c-make)">~10 bits/s non-human bio ceiling</text>';
+    out += '<text x="' + xOf(9.5).toFixed(1) + '" y="' + (yOf(39.27 / 9.5) - 8).toFixed(1) + '" font-size="11.4" font-weight="700" fill="var(--c-net)">Tri-modal human corridor (~32.5–39.3 bits/s · slope −0.991)</text>';
+    out += '<text x="' + xOf(9.5).toFixed(1) + '" y="' + (yOf(10 / 9.5) - 7).toFixed(1) + '" font-size="11" font-weight="600" fill="var(--c-make)">~10–11 bits/s non-human biological ceiling</text>';
 
-    // Plot all 25 empirical points
-    const labelSet = new Set(['ja', 'es', 'fr', 'en', 'cmn', 'th', 'vi', 'sign', 'silbo', 'read', 'kanzi', 'whale', 'bird', 'bonobo', 'bee']);
+    const labelSet = new Set(['ja', 'es', 'fr', 'en', 'cmn', 'th', 'vi', 'asl', 'ptl', 'silbo', 'read_en', 'braille', 'kanzi', 'physeter', 'luscinia', 'paniscus', 'apis']);
     COUPE_SAMPLES.forEach(s => {
       const x = xOf(s.rate), y = yOf(s.bpu);
       const col = s.kind === 'spoken' ? '#6b46c1' : (s.kind === 'human-alt' ? '#0ea5e9' : '#d97706');
-      const rRad = s.id === activeSampleId ? 7.2 : 5.4;
-      out += '<g class="sim-pt" data-sid="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ': ' + s.rate + ' units/s, ' + s.bpu + ' bits/unit, ' + (s.rate * s.bpu).toFixed(1) + ' bits/s') + '" style="cursor:pointer">' +
+      const rRad = s.id === activeSampleId ? 7.2 : 5.3;
+      const short = s.name.split(' (')[0].replace('Protactile / Tadoma DeafBlind Touch', 'Protactile Touch').replace('Two-Hand Grade-2 ', '').replace('Figure-8 ', '').replace('4-Axis ', '');
+      out += '<g class="sim-pt" data-sid="' + esc(s.id) + '" tabindex="0" role="button" aria-label="' + esc(s.name + ': ' + s.rate + ' units/s, ' + s.bpu + ' bits/unit, ' + (s.rate * s.bpu).toFixed(1) + ' bits/s') + '" style="cursor:pointer">' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rRad + '" fill="' + col + '" stroke="var(--surface)" stroke-width="1.7"/>' +
-        (labelSet.has(s.id) ? '<text x="' + (x + 8).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="10.8" font-weight="700" fill="var(--ink)">' + esc(s.name) + '</text>' : '') +
+        (labelSet.has(s.id) ? '<text x="' + (s.id === 'ptl' ? x - 8 : x + 8).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="' + (s.id === 'ptl' ? 'end' : 'start') + '" font-size="10.4" font-weight="700" fill="var(--ink)">' + esc(short) + '</text>' : '') +
         '</g>';
     });
 
-    // Live user crosshair
     const ux = xOf(rate), uy = yOf(bpu);
     out += '<circle cx="' + ux.toFixed(1) + '" cy="' + uy.toFixed(1) + '" r="9.5" fill="none" stroke="var(--crisis)" stroke-width="2.4"/>';
     out += '<line x1="' + (ux - 14).toFixed(1) + '" x2="' + (ux + 14).toFixed(1) + '" y1="' + uy.toFixed(1) + '" y2="' + uy.toFixed(1) + '" stroke="var(--crisis)" stroke-width="1.5"/>';
     out += '<line x1="' + ux.toFixed(1) + '" x2="' + ux.toFixed(1) + '" y1="' + (uy - 14).toFixed(1) + '" y2="' + (uy + 14).toFixed(1) + '" stroke="var(--crisis)" stroke-width="1.5"/>';
 
-    out += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Unit rate (syllables, signs, words or calls per second) — purple = 17 spoken languages · blue = sign/whistle/print · amber = animals</text>';
+    out += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11.4" fill="var(--ink-3)">Unit rate (Hz) — purple = 17 spoken languages · blue = sign, DeafBlind touch, whistle &amp; print · amber = 11 animals</text>';
     $('langTradeoffSvg').innerHTML = out;
 
     const delay100m = 100 / med.speed;
     const delayStr = delay100m >= 60 ? X.plain(delay100m / 3600) + ' hr' : (delay100m >= 0.01 ? delay100m.toFixed(2) + ' s' : (delay100m * 1e6).toFixed(2) + ' µs');
     const cogZone = bps > 60
-      ? 'Exceeds live auditory working memory (~39–52 b/s) — requires visual reading or silicon buffers!'
-      : (bps >= 32 ? 'Inside the ~39.15 bits/s human language corridor (optimal working-memory chunking)' : 'Below full human speech rate — matches animal calls, whistles or slow noisy channels');
+      ? 'Exceeds live working memory (~32–52 b/s) — requires silicon buffers!'
+      : (bps >= 31 ? 'Inside the ~32.5–52 bits/s human cognitive corridor (speech, sign, touch & reading)' : 'Below full human grammar rate — matches animal calls, whistles or noisy long-range channels');
 
     $('langSimReadout').innerHTML =
-      '<span><b>Live throughput: ' + bps.toFixed(1) + ' bits/s</b> (' + rate.toFixed(1) + '/s × ' + bpu.toFixed(1) + ' b) · ' +
-      '<b>100-m transit delay:</b> ' + delayStr + ' via ' + esc(med.label) + ' · ' + esc(pickedSample ? pickedSample.note : cogZone) + '</span>' +
-      '<span style="font-weight:700;color:' + (bps >= 32 && bps <= 56 ? 'var(--c-net)' : 'var(--ink-2)') + '">' +
-      (bps >= 32 && bps <= 56 ? 'Human cognitive sweet spot' : (bps > 56 ? 'Above auditory speech ceiling' : 'Sub-speech bandwidth')) + '</span>';
+      '<span><b>Live throughput: ' + bps.toFixed(2) + ' bits/s</b> (' + rate.toFixed(2) + '/s × ' + bpu.toFixed(2) + ' b) · ' +
+      '<b>100-m transit:</b> ' + delayStr + ' via ' + esc(med.label) + ' · ' + esc(pickedSample ? pickedSample.note : cogZone) + '</span>' +
+      '<span style="font-weight:700;color:' + (bps >= 31 && bps <= 56 ? 'var(--c-net)' : 'var(--ink-2)') + '">' +
+      (bps >= 31 && bps <= 56 ? 'Human cognitive sweet spot' : (bps > 56 ? 'Above biological live ceiling' : 'Sub-language bandwidth')) + '</span>';
   }
 
   rateSlider.addEventListener('input', () => { activeSampleId = ''; updateTradeoffLab(null); });
@@ -649,29 +639,30 @@
     'Arbitrary individual names',
     'Displacement (absent space/time)',
     'Vocal production learning',
-    'Phonemic duality (sound->word)',
+    'Phonemic duality (unit->word)',
     'Compositional word order',
     'Unbounded recursion',
     '~200-ms turn-taking & gaze',
     'Multi-gen / exosomatic persistence'
   ];
 
-  // 2 = Full, 1 = Proto / partial, 0 = Absent
   const HOCKETT_ROWS = [
     { slug: 'bacterial-quorum-autoinducer', name: 'Bacterial quorum sensing', tags: [], vals: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
     { slug: 'honeybee-waggle-vector-dance', name: 'Honeybee waggle dance', tags: ['names'], vals: [1, 2, 0, 2, 0, 0, 1, 0, 1, 0] },
     { slug: 'cephalopod-chromatophore-skin', name: 'Cuttlefish split-body skin', tags: [], vals: [2, 1, 0, 0, 0, 1, 1, 0, 1, 0] },
+    { slug: 'hummingbird-convergent-song', name: 'Hummingbird 7-nucleus song', tags: ['vocal'], vals: [1, 0, 0, 0, 2, 2, 1, 0, 1, 1] },
     { slug: 'babbler-phonemic-recombination', name: 'Babbler AB vs. BAB calls', tags: ['vocal', 'syntax'], vals: [1, 1, 0, 0, 1, 2, 1, 0, 1, 1] },
     { slug: 'japanese-tit-compositional-syntax', name: 'Japanese tit ABC-D syntax', tags: ['vocal', 'syntax'], vals: [1, 2, 0, 0, 2, 1, 2, 0, 1, 1] },
-    { slug: 'nightingale-thrasher-hierarchy', name: 'Nightingale 200-song hierarchy', tags: ['vocal', 'syntax'], vals: [1, 0, 0, 0, 2, 2, 1, 0, 1, 1] },
+    { slug: 'nightingale-thrasher-hierarchy', name: 'Nightingale 1,800-phrase song', tags: ['vocal', 'syntax'], vals: [1, 0, 0, 0, 2, 2, 1, 0, 1, 1] },
+    { slug: 'raven-referential-showing', name: 'Raven carcass yells & beak showing', tags: ['vocal', 'names'], vals: [2, 2, 0, 2, 2, 1, 1, 0, 2, 1] },
     { slug: 'sperm-whale-coda-alphabet', name: 'Sperm whale 4-axis codas', tags: ['vocal', 'syntax'], vals: [2, 1, 1, 1, 2, 2, 1, 0, 2, 1] },
     { slug: 'dolphin-signature-whistles', name: 'Dolphin signature whistles', tags: ['vocal', 'names'], vals: [2, 2, 2, 2, 2, 1, 1, 0, 2, 1] },
     { slug: 'elephant-arbitrary-names-infrasound', name: 'African elephant vocal names', tags: ['vocal', 'names'], vals: [2, 2, 2, 2, 2, 1, 1, 0, 2, 1] },
     { slug: 'campbells-monkey-affixation', name: 'Campbell’s monkey -oo suffix', tags: ['syntax'], vals: [1, 2, 0, 1, 0, 1, 2, 0, 1, 0] },
-    { slug: 'chimpanzee-intentional-gestures', name: 'Wild chimp ~70 gestures & bonobo calls', tags: ['syntax'], vals: [2, 2, 0, 1, 0, 1, 2, 0, 2, 1] },
-    { slug: 'sapiens-spoken-universal-39bps', name: 'Human spoken language (~39.15 b/s)', tags: ['vocal', 'syntax', 'names'], vals: [2, 2, 2, 2, 2, 2, 2, 2, 2, 1] },
-    { slug: 'nicaraguan-sign-language-genesis', name: 'Human sign language (ISN / ASL)', tags: ['syntax', 'names'], vals: [2, 2, 2, 2, 0, 2, 2, 2, 2, 1] },
-    { slug: 'gutenberg-print-replication', name: 'Written alphabet, print & 2026 LLMs', tags: ['syntax', 'names'], vals: [2, 2, 2, 2, 1, 2, 2, 2, 1, 2] }
+    { slug: 'chimpanzee-intentional-gestures', name: 'Chimp ~70 gestures & bonobo calls', tags: ['syntax'], vals: [2, 2, 0, 1, 0, 1, 2, 0, 2, 1] },
+    { slug: 'sapiens-spoken-universal-39bps', name: 'Human spoken language (39.3 b/s)', tags: ['vocal', 'syntax', 'names'], vals: [2, 2, 2, 2, 2, 2, 2, 2, 2, 1] },
+    { slug: 'protactile-tadoma-touch-language', name: 'Human sign & DeafBlind touch', tags: ['syntax', 'names'], vals: [2, 2, 2, 2, 0, 2, 2, 2, 2, 1] },
+    { slug: 'gutenberg-print-replication', name: 'Alphabet, print & 2026 LLMs', tags: ['syntax', 'names'], vals: [2, 2, 2, 2, 1, 2, 2, 2, 1, 2] }
   ];
 
   function renderHockettMatrix(filterKey) {
@@ -701,7 +692,7 @@
     if (b && BY_SLUG[b.dataset.openStage]) openStageModal(BY_SLUG[b.dataset.openStage]);
   });
 
-  /* ---------- 06. Progressive-Enhanced Sortable 47-Row Table (modern-web-guidance: sortable-table & dynamic-sort) ---------- */
+  /* ---------- 07. Progressive-Enhanced Sortable 63-Row Table ---------- */
   const tbody = $('langTableBody');
   const sortTable = $('langSortTable');
   const sortStatus = $('langSortStatus');
@@ -831,6 +822,7 @@
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
       '<a class="btn sm" href="journey.html#' + esc(r.epoch_id) + '">Visit stop on the Journey →</a>' +
       (inv ? '<a class="btn sm ghost" href="tree.html#' + esc(r.inv) + '">' + esc(inv.label) + ' in the Tree →</a>' : '') +
+      '<a class="btn sm ghost" href="research.html#paper13">Read Paper 13 proof →</a>' +
       '<a class="btn sm ghost" href="data.html#language10d">Open in Data Lab →</a></div></div>';
     if (modal.showModal) modal.showModal();
     else modal.setAttribute('open', '');
@@ -841,7 +833,7 @@
   drawDeepTimeChart();
   renderPickers();
   drawRadarAndTable();
-  updateTradeoffLab(COUPE_SAMPLES.find(x => x.id === 'en'));
+  updateTradeoffLab(COUPE_SAMPLES.find(x => x.id === 'en') || COUPE_SAMPLES[0]);
   renderHockettMatrix('all');
   buildInitialTableRows();
 })();

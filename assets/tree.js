@@ -107,10 +107,11 @@
     },
     {
       key: 'plants',
-      label: 'Plants & fungi: sensing without brains',
+      label: 'Plants, trees & fungi: sensing without brains',
       color: 'var(--s-chem)',
-      about: 'How rooted life senses sun, gravity, winter and herbivores without a single neuron: clocks, chloroplasts, fungal webs, 20-second calcium counters, wound waves and flowers.',
-      steps: ['day-clock', 'oxy-photo', 'chloroplast', 'eyespot', 'sex', 'mycelia', 'land-plants', 'spores-seeds', 'wood-wide-web', 'calcium-memory', 'polyploid-genomes', 'plant-signals', 'flowering-genomes', 'agriculture', 'selective-breeding'].filter(id => X.INVK[id])
+      about: 'How rooted life senses sun, drought, winter and herbivores—and builds zero-watt wooden towers, cavitation check-valves, mast synchrony, ant barracks and 10,000-year ring archives—without a single neuron.',
+      deepLink: ['Explore all 10 dimensions of tree & forest computing →', 'forests.html'],
+      steps: ['day-clock', 'oxy-photo', 'chloroplast', 'eyespot', 'sex', 'mycelia', 'land-plants', 'spores-seeds', 'wood-wide-web', 'vascular-cambium', 'cavitation-valves', 'calcium-memory', 'polyploid-genomes', 'plant-signals', 'flowering-genomes', 'mast-synchrony', 'ant-tree-defense', 'dendro-rings', 'agriculture', 'selective-breeding'].filter(id => X.INVK[id])
     },
     {
       key: 'immunity',
@@ -149,7 +150,7 @@
     making: ['How things copy & build', 'From twin germs splitting in 20 minutes to bird eggs, printing presses, and computer chip factories!'],
     dna: ['DNA: life’s LEGO code', 'How a 200-letter recipe grew into 3-billion-letter codebooks we can now read and edit!'],
     sex: ['Flowers, songs & families', 'How two-parent card shuffling led to colorful bee-flowers, bird songs, and caring grandparents!'],
-    plants: ['Smart plants without brains', 'How Venus flytraps count to two and trees count cold winter weeks with zero neurons!'],
+    plants: ['Smart plants & giant trees', 'How Venus flytraps count to two and 100-meter trees lift water and write 10,000-year rings with zero neurons!'],
     immunity: ['Bodyguards that remember germs', 'How cells keep "Wanted!" posters of past viruses so vaccines can train your bodyguards!'],
     motors: ['Tiny walking protein trucks', 'Meet two-footed protein walkers that carry packages down microscopic highways inside your cells!'],
     space: ['Computers in outer space', 'Moon landers, self-driving Mars rovers, space telescopes, and Voyager’s golden record!']

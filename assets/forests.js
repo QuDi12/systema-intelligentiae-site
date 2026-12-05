@@ -74,6 +74,7 @@
   function fmtAge(mya) {
     if (!(mya > 0)) return 'Today (2026)';
     if (Math.abs(mya - 0.001252) < 1e-5) return '774 CE (1,252 yr ago)';
+    if (Math.abs(mya - 0.0143) < 1e-4) return '14,300 yr ago (12,350 BCE)';
     return X.fmtShort(mya) + (mya >= 0.01 ? ' ago' : '');
   }
   function fmtSpan(s) {
@@ -149,10 +150,10 @@
       fmt: r => fmtBp(r._bp) + ' · ' + fmtSpan(r._ltm) + ' epigenetic/hormone span'
     },
     {
-      key: 'd8', idx: 7, short: 'Tree-ring archive', color: 'var(--c-backup)', span: '0 yr → 120 yr Devonian → 12,000+ yr dendro-chronology',
+      key: 'd8', idx: 7, short: 'Tree-ring archive', color: 'var(--c-backup)', span: '0 yr → 150 yr Devonian → 14,300 yr solar-storm rings',
       title: 'Unpowered dendrochronological wood-ring physical archive',
-      desc: 'Dead lignified cellulose and resin rings record annual drought, frost, volcanoes, and 774 CE cosmic-ray storms across 5,000–12,000+ years at 0 W.',
-      val: r => Math.max(0.05, r._ring > 0 ? r._ring : r._life * 0.1), lo: 0.05, hi: 15000,
+      desc: 'Dead lignified cellulose and resin rings record annual drought, frost, volcanoes, 774 CE and 14,300-yr-BP cosmic-ray storms at 0 W.',
+      val: r => Math.max(0.05, r._ring > 0 ? r._ring : r._life * 0.1), lo: 0.05, hi: 16000,
       fmt: r => (r._ring > 0 ? r._ring.toLocaleString('en-US') + ' yr ring archive' : 'No secondary rings') + ' (lifespan ' + X.plain(r._life) + ' yr)'
     },
     {
@@ -180,7 +181,7 @@
     ['3×10²⁰–3×10²¹/s', 'Slow tree bioelectrics', 'Global non-neural stomatal, root-tip & phloem events/s—kept strictly separate from animal spikes.', 'var(--c-wire)'],
     ['450 W vs. 3 kW', 'Sequoia power trick', 'A 1,200-tonne giant sequoia burns ~450 W in living cells while free solar evaporation lifts water at ~3,000 W.', 'var(--c-io)'],
     ['22 Gbp · 14+ yr', 'Conifer DNA & methylation', 'Pines carry 7× human genome length; Norway spruce remembers seed-formation warmth 14 years later.', 'var(--c-store)'],
-    ['4,855 → 12,000 yr', 'Unpowered ring archives', 'Bristlecone pines live nearly 5 millennia while cross-dated rings lock 774 CE solar storms to the year.', 'var(--c-backup)']
+    ['4,856 → 14,300 yr', 'Unpowered ring archives', 'Bristlecone pines live nearly 5 millennia while subfossil Alpine pine rings hold 14,300-yr solar storms at 0 W.', 'var(--c-backup)']
   ].map(k =>
     '<article class="org-kpi" style="--kc:' + k[3] + '">' +
     '<div class="k-lbl">' + esc(k[1]) + '</div>' +

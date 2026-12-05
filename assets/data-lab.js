@@ -31,11 +31,11 @@
   const TABS = [['census', 'Census · ' + CEN.rows.length + ' moments'], ['evidence', 'Evidence heat map'], ['plot', 'Plot builder']].concat(Object.keys(LED).map(k => [k, LED[k].title.split(' (')[0]]));
   const TAB_GROUPS = [
     { key: 'all', label: 'All (' + TABS.length + ')', match: null },
-    { key: 'core', label: 'Core & checks', match: new Set(['census', 'evidence', 'plot', 'overrides', 'paleoclimate', 'systems', 'censuschecks', 'reconciliations', 'invmedia']) },
+    { key: 'core', label: 'Core & checks', match: new Set(['census', 'evidence', 'plot', 'overrides', 'paleoclimate', 'systems', 'censuschecks', 'reconciliations', 'sleepchecks', 'invmedia']) },
     { key: 'dna', label: 'DNA, sex & making', match: new Set(['genomes', 'dnainventory', 'automata', 'sex', 'making', 'motors']) },
-    { key: 'bio', label: 'Brains, eyes, trees, sleep & immunity', match: new Set(['brains10d', 'eyes10d', 'language10d', 'trees10d', 'treesbiosphere', 'memory', 'sleep', 'biggest', 'neural', 'nervegenes', 'nervespeed', 'neuronsbygroup', 'brains', 'deliberation', 'plants', 'immunity']) },
+    { key: 'bio', label: 'Brains, eyes, language, trees & sleep', match: new Set(['brains10d', 'eyes10d', 'language10d', 'couperates', 'trees10d', 'treehydraulics', 'treesbiosphere', 'memory', 'sleep', 'sleepspecies', 'biggest', 'neural', 'nervegenes', 'nervespeed', 'neuronsbygroup', 'brains', 'deliberation', 'plants', 'immunity']) },
     { key: 'net', label: 'Networks, groups & space', match: new Set(['networks', 'groupsize', 'techpower', 'outsidememory', 'offworld', 'offworld2026']) },
-    { key: 'budget', label: '2026 budgets & sources', match: new Set(['bioelectric', 'uncertainty', 'power', 'devices', 'media', 'sources']) }
+    { key: 'budget', label: '2026 budgets & sources', match: new Set(['bioelectric', 'forestbiomes', 'uncertainty', 'power', 'devices', 'media', 'sources']) }
   ];
   let tab = 'census', tabGroup = 'all', preset = 'Story essentials', filter = '', sortCol = null, sortDir = 1, hiRow = null;
   const CNUM = numericCols(CEN.columns, CEN.rows);
@@ -1062,7 +1062,7 @@
     const html = '<figure class="lab-fig" id="figMem">' +
       '<figcaption><h3>How life separated fast short-term buffers from permanent long-term storage</h3><p>Early microbes ran hereditary DNA (billions of years) or fleeting 4-second smell buffers separately. Animals split the two inside every neuron—modifying existing proteins for minutes (STM) while using CREB transcription, synaptic tagging and hippocampal-cortical replay to lock in lasting traces (LTM)—before humans built writing and silicon RAM/storage hierarchies. <a href="sleep-memory.html">Open Sleep &amp; Memory Explorer →</a> · <a href="stories.html#memory-story">Read memory story →</a></p></figcaption>' +
       '<div class="fig-tools" role="group" aria-label="Filter memory evolution stage">' + stages.map(g => '<button type="button" class="part-chip" data-g="' + esc(g) + '" aria-pressed="' + (g === memStage) + '">' + esc(g.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>' +
-      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Short-term memory span versus long-term memory persistence across 20 evolutionary milestones.">' + s + '</svg></div>' +
+      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Short-term memory span versus long-term memory persistence across 26 evolutionary milestones.">' + s + '</svg></div>' +
       '<p class="readout fig-read" id="figRead" aria-live="polite">Hover, tap or tab to any milestone to read its short-term mechanism, long-term conversion switch, and source.</p></figure>';
     return {
       html,
@@ -1123,7 +1123,7 @@
     const html = '<figure class="lab-fig" id="figSlp">' +
       '<figcaption><h3>Sleep began as cellular maintenance—and evolved into a two-stage memory sorter</h3><p>Brainless jellyfish sleep ~8 hours a night with zero REM. Fruit flies block active forgetting and trim swollen synapses; octopuses, fish, lizards, birds and mammals layer slow-wave replay and REM-like active states on top; dolphins split hemispheres to stay breathing; humans pack ~22% REM into just ~7 hours; and neural-net AI rediscovered offline sleep replay to stop catastrophic forgetting. <a href="sleep-memory.html">Open Sleep &amp; Memory Explorer →</a> · <a href="stories.html#sleep-story">Read sleep story →</a></p></figcaption>' +
       '<div class="fig-tools" role="group" aria-label="Filter sleep evolution stage">' + stages.map(g => '<button type="button" class="part-chip" data-g="' + esc(g) + '" aria-pressed="' + (g === slpStage) + '">' + esc(g.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>' +
-      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily sleep hours versus REM or active sleep percentage across 18 evolutionary milestones.">' + s + '</svg></div>' +
+      '<div class="plot-wrap"><svg class="plot fig" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily sleep hours versus REM or active sleep percentage across 24 evolutionary milestones.">' + s + '</svg></div>' +
       '<p class="readout fig-read" id="figRead" aria-live="polite">Hover, tap or tab to any milestone to read its sleep architecture, memory-sorting function, neural signature, and citation.</p></figure>';
     return {
       html,

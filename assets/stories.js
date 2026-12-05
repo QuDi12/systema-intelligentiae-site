@@ -71,16 +71,16 @@
       links: [['Walk motors in the Tree', 'tree.html#path=motors'], ['Motors in the Data Lab', 'data.html#motors']]
     },
     {
-      id: 'plants-story', key: 'plants', short: 'Plants & fungi', color: 'var(--s-chem)', ledgers: ['plants'], inv: 'plant-signals',
-      plateEp: 'EP11b', stats: ['450 Gt C biomass', '20-s flytrap counter', '1 mm/s wound waves'],
-      title: 'How green life senses sun, touch, winter and attack without neurons',
-      lead: 'Plants hold four-fifths of Earth’s living carbon. They sense, count and remember without a single neuron.',
+      id: 'plants-story', key: 'plants', short: 'Plants, trees & fungi (10D)', color: 'var(--s-chem)', ledgers: ['plants', 'trees10d'], inv: 'vascular-cambium',
+      plateEp: 'EP11b', stats: ['380 Gt C @ 0 W wood', '3.04T trees · 20-s flytrap', '10,000-yr ring archive'],
+      title: 'Zero-watt giants: how plants and trees sense, pump water and keep 10,000-year records without brains',
+      lead: 'Plants hold four-fifths of Earth’s living carbon—including 380 billion tonnes of zero-watt wood—while sensing, counting and recording millennia without a single neuron.',
       body: [
-        'Plants hold about 450 billion tonnes of carbon, more than four-fifths of all living biomass; animals hold about 2 billion. Plants make food from sunlight where they stand, so a brain would be dead weight. Instead they spread sensing across millions of root tips, leaf pores and leaves.',
-        'Without nerves, plants still run electrical and chemical signals. A Venus flytrap fires an electrical spike, counts two touches within 20 seconds and snaps shut. A caterpillar bite sends a glutamate-calcium wave to unbitten leaves within two minutes. Over a winter, shoots count cold weeks in marks on their DNA packaging, so they flower in spring rather than in a warm autumn spell.',
-        'Underground, since at least 407 million years ago, fungal threads have traded soil phosphorus for plant sugar. Careful field studies support that trade; they do not yet support popular claims of trees “talking” through a wood-wide web.'
+        'Plants hold about 450 billion tonnes of carbon—more than four-fifths of all living biomass—and roughly 380 billion tonnes of it sits in dead woody trunks and roots that require zero ongoing ATP maintenance while solar evaporation lifts water 115 meters up redwoods for free.',
+        'Without nerves, green life runs distributed electrical and chemical circuits across billions of leaf pores and millions of root tips: a Venus flytrap counts two touches in 20 seconds, caterpillar bites trigger glutamate-calcium waves within two minutes, oaks synchronize continental acorn masting on a two-summer weather cue, and bullhorn acacias hire 50,000 stinging ants as fast 25-second bodyguards.',
+        'Trees also write Earth’s longest living memories: bristlecone pines add annual rings for nearly 5,000 years (extending past 10,000 years in cross-dated wood), Pando’s single aspen clone links 47,000 trunks by root, and 407-million-year-old fungal markets trade soil phosphorus for sugar—without needing mythical “mother-tree” conversations.'
       ],
-      links: [['Walk plants in the Tree', 'tree.html#path=plants'], ['Plants in the Data Lab', 'data.html#plants']]
+      links: [['Open 10-Dimension Forest & Tree Explorer', 'forests.html'], ['Walk plants & trees in the Tree', 'tree.html#path=plants'], ['Tree 10D ledger in Data Lab', 'data.html#trees10d']]
     },
     {
       id: 'immunity-story', key: 'immunity', short: 'Immunity', color: 'var(--c-prog)', ledgers: ['immunity'], inv: 'adaptive-immunity',
@@ -152,6 +152,18 @@
         'During mammalian slow-wave sleep, cortical slow waves, thalamic spindles and 200-Hz hippocampal sharp-wave ripples replay tagged daytime events at high speed into the cortex while glymphatic channels widen 60% to wash out waste. Dolphins and soaring frigatebirds split sleep one hemisphere at a time rather than giving it up, humans compressed NREM to pack ~22% REM into ~7 hours—and artificial neural networks rediscovered offline sleep replay to stop catastrophic forgetting.'
       ],
       links: [['Open Sleep & Memory Explorer', 'sleep-memory.html'], ['Walk sleep in the Tree', 'tree.html#path=sleep'], ['Sleep ledger in Data Lab', 'data.html#sleep']]
+    },
+    {
+      id: 'language-story', key: 'language', short: 'Language & signals (10D)', color: 'var(--c-net)', ledgers: ['language10d'], inv: 'speaking',
+      plateEp: 'EP23a', stats: ['2.9 Ga → 2026', '39.3 bits/s human', '200 ms turn clock'],
+      title: 'From bacterial quorum votes and bee dances to ~39 bits/s human grammar',
+      lead: 'Every spoken, signed and touch-based human language converges near 35–39 bits per second—more than triple any animal repertoire—atop a conserved 200-millisecond turn-taking clock.',
+      body: [
+        'Nearly three billion years ago, microbes began voting with diffusing quorum molecules, and brainless slime molds left repellent floor trails so they never re-searched barren ground. Once nerves and muscles evolved, animals radiated across every physical carrier: leafcutter pheromone highways, honeybee figure-eight vector dances in pitch darkness, cuttlefish skin pixels, treehopper plant vibrations, and 15-micrometer fish electric organ discharges.',
+        'Across eight independent bird and mammal lineages, direct forebrain-to-vocal-organ loops unlocked vocal imitation: nightingales chain hundreds of song phrases, sperm whales combine four-axis click codas, and African elephants address individuals by arbitrary vocal names. Meanwhile, wild apes paired flexible intentional gestures and mutual gaze with modest vocal repertoires—leaving vocal syntax and rich referential meaning split across separate animal branches.',
+        'Hominins fused both halves—cooperative shared attention, a descended low-pitch vocal tract, motor FOX-gene tuning, and an expanded arcuate-Broca-Wernicke loop—jump-starting a 3.82-fold throughput leap above non-human neural scaling. Across 17 spoken languages, fast Japanese (~8 syllables/s × 4.9 bits) and dense Mandarin (~5.2 syllables/s × 7.4 bits) trace a −0.991 iso-information hyperbola at 39.27 ± 0.73 bits/s, matched by Nicaraguan and American Sign Languages (36.8 bits/s) and DeafBlind Protactile touch (32.5 bits/s), before clay writing froze speech 107 billion times longer and fiber lasers scaled bandwidth past a terabit per second.'
+      ],
+      links: [['Open 10-Dimension Language Explorer', 'language.html'], ['Walk language in the Tree', 'tree.html#path=language'], ['Language 10D ledger in Data Lab', 'data.html#language10d']]
     }
   ];
   const TK = {}; TRACKS.forEach(t => { TK[t.key] = t; });
@@ -241,13 +253,13 @@
       ]
     },
     plants: {
-      short: 'Smart plants',
-      title: 'Plants that count touches and winter weeks—with no brain!',
-      lead: 'Green plants have zero brain cells, yet they feel touches, warn neighbors, and count!',
-      stats: ['Counts to 2!', 'Leaf warnings', 'Counts cold weeks'],
+      short: 'Smart plants & trees',
+      title: 'Flytraps that count to two and 100-meter trees with 5,000 rings!',
+      lead: 'Green plants and giant trees have zero brain cells, yet they count touches, lift water with sunbeams, and keep 10,000-year wood diaries!',
+      stats: ['Counts to 2!', '115 m sun-pump', '5,000-yr tree rings'],
       body: [
         'Touch a Venus flytrap hair once and it waits—so a raindrop never tricks it. Touch it TWICE in 20 seconds and SNAP, it closes!',
-        'Plants also warn neighbor leaves when a bug nibbles them, and count cold winter weeks so they wait for real spring.'
+        'Giant redwood trees pull water higher than the Statue of Liberty using sunbeams and zero heart pumps, while bristlecone pines write down every summer in wood rings for nearly 5,000 years!'
       ]
     },
     immunity: {
@@ -309,6 +321,16 @@
         'Even brainless jellyfish slow down and nap at night! Dolphins sleep with half their brain at a time so they still swim up to breathe.',
         'When you sleep, your brain replays what you learned today to save it, and washes away tiny waste so you wake up fresh!'
       ]
+    },
+    language: {
+      short: 'Animal & human talk',
+      title: 'Dancing bees, whale clicks, elephant names, and your 40-bit voice!',
+      lead: 'How animals buzz, flash, dance, and sing—and how kids can invent a brand-new sign language!',
+      stats: ['Bee map-dance!', 'Elephant names', 'Sign & spoken = 1 speed!'],
+      body: [
+        'Honeybees wiggle-dance in the dark to draw a map to sweet flowers, and elephants rumble secret names for their friends!',
+        'Whether people speak fast Spanish, tonal Mandarin, or sign with their hands, human minds share ideas at the exact same speed—and baked clay books let voices last 5,000 years!'
+      ]
     }
   };
   let curModalKey = '';
@@ -318,6 +340,8 @@
       '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
       '<a class="btn sm ghost" href="brains.html">Brains across 10 dimensions →</a>' +
       '<a class="btn sm ghost" href="eyes.html">Eyes across 10 dimensions →</a>' +
+      '<a class="btn sm ghost" href="language.html">Language across 10 dimensions →</a>' +
+      '<a class="btn sm ghost" href="forests.html">Forests across 10 dimensions →</a>' +
       '<a class="btn sm ghost" href="sleep-memory.html">Sleep &amp; memory evolution →</a>' +
       '<a class="btn sm ghost" href="dna.html">DNA &amp; Wolfram automata →</a></div>';
   }

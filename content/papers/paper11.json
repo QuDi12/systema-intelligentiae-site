@@ -1,0 +1,127 @@
+{
+  "id": 11,
+  "title": "Zero-Watt Architecture, Xylem Cavitation Grades, and Millennial Memory: Biophysical Scaling of Arboreal Thermodynamics, Hydraulics, and Non-Neural Computation Across 42 Evolutionary Stages",
+  "plain_title": "How zero-watt wooden trees pump water, resist cavitation and store 14,300-year memories without brains",
+  "thesis": "By offloading body mass and water transport to dead zero-watt wood and free solar evaporation, trees hold 69 percent of Earth's living carbon on a thin living skin while navigating tight xylem cavitation limits and preserving 14,300-year solar-storm ring archives at zero power.",
+  "summary": "The paper synthesizes four cross-closed datasets — 42 ten-dimensional evolutionary benchmarks, 36 woody species across four xylem conduit grades, a closed seven-biome inventory of Earth's 3.04 trillion trees, and all 68 deep-time planetary moments. Same-sample model selection (ΔAIC = +16.33) and exact Maximum-Likelihood PGLS prove that gymnosperm torus-margo check-valves deliver 1.75 times higher sapwood conductivity at matched conduit width than vesselless basal angiosperms while maintaining a 7.71-fold wider median hydraulic safety margin (+2.70 vs +0.35 MPa), whereas 87.5 percent of flowering trees operate within 1.0 MPa of catastrophic cavitation. Finally, it establishes isometric slow vascular bioelectric scaling across 40 living plant stages and traces seven nested memory tiers spanning 10.35 orders of magnitude up to 14,300-year subfossil Scots pine solar-superstorm rings stored at 0.000 watts.",
+  "claims": [
+    {
+      "claim": "Dead structural wood holds 380.0 billion tonnes of carbon — 69.09 percent of Earth's 550.0-billion-tonne biosphere and 190 times all animals combined — at 0.000 watts of ongoing ATP maintenance.",
+      "section": "Abstract; Section 2.1, Table 1; Figure 1A",
+      "paper_value": "380.0 Gt C in extracellular lignified xylem and heartwood (69.09% of 550.0 Gt C total biosphere; 190.0× the 2.0 Gt C metazoan compartment) at 0.000 TW metabolic ATP dissipation (0.00% of life's 65.0 TW budget; 77.5 + 380.0 + 90.5 + 2.0 = 550.0 Gt C and 14.0 + 0.0 + 48.5 + 2.5 = 65.0 TW)",
+      "data_value": "exact compartment rows in the 2026 planetary power closure ledger: 380.0 ÷ 550.0 = 69.0909%, 380.0 ÷ 2.0 = 190.0×, compartment power = 0.0 W; planetary grand total = 84.5 TW",
+      "source": "2026 planetary power closure ledger and 68-moment arboreal biosphere ledger",
+      "verdict": "matches",
+      "note": "Closes identically to 550.0 Gt C and 65.0 TW biological (84.5 TW planetary) power with zero double-counting."
+    },
+    {
+      "claim": "Across all seven global forest biomes, 3.040 trillion living trees close identically to 380.0 billion tonnes of zero-watt wood and 300.0 terawatts of passive solar transpiration lift — ten times their 30.0-terawatt living ATP budget.",
+      "section": "Abstract; Section 2.2, Table 2; Figure 1B",
+      "paper_value": "7 biomes sum to 3.040×10¹² trees (led by 1.30×10¹² tropical moist = 42.76% and 7.40×10¹¹ boreal taiga = 24.34%), 380.0 Gt C zero-watt wood (198.0 Gt C = 52.11% in tropical moist), 30.00 TW living tree ATP, 300.0 TW passive solar lift (10.00× subsidy; 172.0 TW in tropical moist), and 1.000×10²¹ slow bioelectric events/s",
+      "data_value": "exact sum across the 7 rows of the 2026 global forest biome ledger: 3.040×10¹² trees, 380.0 Gt C wood, 0.0 TW wood ATP, 30.00 TW living ATP, 300.0 TW solar lift (300 ÷ 30 = 10.00×), 1.000×10²¹ events/s",
+      "source": "2026 seven-biome global forest closure ledger; Crowther et al. 2015; Pan et al. 2011; Jasechko et al. 2013",
+      "verdict": "matches",
+      "note": "Verified automatically to 10⁻⁶ relative tolerance by the deterministic Paper 11 closure script."
+    },
+    {
+      "claim": "Across 35 single-plant vascular stages, free solar cohesion-tension lift scales as height to the 2.160 power and exceeds living ATP respiration by 4.17 to 12.50 times up to 100.8-meter tropical Shorea and 115.9-meter coast redwoods.",
+      "section": "Abstract; Section 2.3; Figure 3B",
+      "paper_value": "35 single-plant vascular benchmarks (height ≥ 0.05 m): log10(solar lift W) = −0.5115 + (2.1595 ± 0.0876) × log10(height m), R² = 0.9484, p = 7.99×10⁻²³ (10,000-draw bootstrap 95% CI [1.858, 2.323]), vs living ATP slope 2.0262 ± 0.0822, intercept −1.1768, R² = 0.9485 (bootstrap 95% CI [1.741, 2.176]); across all 27 woody stages ≥10 m tall, solar ÷ ATP = 4.17× to 12.50× (median 7.58×)",
+      "data_value": "OLS + 10,000-draw bootstrap on the 35 single-plant vascular rows of the 42-stage 10D tree ledger reproduces slope 2.1595 ± 0.0876 (CI [1.8580, 2.3229]) and 2.0262 ± 0.0822 (CI [1.7410, 2.1760]), and 4.17×–12.50× (median 7.58×) across all 27 biological rows ≥10 m",
+      "source": "42-stage 10D tree computing ledger; Koch et al. 2004; Sillett et al. 2015; Shenkin et al. 2019",
+      "verdict": "matches",
+      "note": "Crown-surface scaling (~H²) of active cambium/leaf mass explains why living tree ATP avoids volumetric H³ blowup."
+    },
+    {
+      "claim": "Same-sample model selection across 36 woody species rejects single-line xylem scaling (ΔAIC = +16.33) and proves gymnosperm torus-margo check-valves achieve 1.75 times higher conductivity than vesselless basal angiosperms while collapsing phylogenetic inertia to zero.",
+      "section": "Abstract; Section 3.1, Table 3; Figure 2A",
+      "paper_value": "36 species: 1-line OLS slope 1.0438 ± 0.0705, R² = 0.8657, AIC = −127.89 vs 4-grade parallel ANCOVA slope 1.4006 ± 0.1153, R² = 0.9278, AIC = −144.22 (ΔAIC = +16.33, Akaike weight 99.97%); torus-margo intercept −1.8388 vs vesselless −2.0821 gives 10^0.2433 = 1.75× advantage; ML PGLS Pagel's λ drops from 0.8551 (1-line) to 0.0000 (4-grade, ΔAIC_PGLS = +15.67)",
+      "data_value": "exact Cholesky ML PGLS and profile AIC on the 36-species xylem hydraulics ledger give ΔAIC = +16.33, within-grade slope 1.4006 ± 0.1153, 10^(−1.8388 − [−2.0821]) = 1.751×, and λ_MLE = 0.8551 → 0.0000",
+      "source": "36-species xylem hydraulics comparative ledger; Pittermann et al. 2005; Gleason et al. 2016",
+      "verdict": "matches",
+      "note": "Demonstrates that discrete pit-membrane and vessel-perforation inventions account for the phylogenetic signal in woody sapwood efficiency."
+    },
+    {
+      "claim": "Eighty-seven and a half percent of vessel-bearing angiosperms operate within 1.0 megapascal of catastrophic cavitation, whereas gymnosperm torus-margo tracheids maintain a 7.71-fold wider median hydraulic safety margin.",
+      "section": "Abstract; Section 3.2, Table 3; Figure 2B",
+      "paper_value": "12 gymnosperms: median safety margin Ψmin − Ψ50 = +2.70 MPa (up to +7.30 MPa in Callitris tuberculata at Ψ50 = −18.80 MPa; 0% below 1.0 MPa) vs 24 angiosperms: median +0.35 MPa (21 of 24 = 87.5% below 1.0 MPa; ratio 2.70 ÷ 0.35 = 7.71×; Mann–Whitney p = 1.16×10⁻⁶); non-succulent |Ψ50| scales with wood density (slope 1.0009 ± 0.2895, p = 0.00152)",
+      "data_value": "exact medians across the 36-species xylem hydraulics ledger: gymnosperms +2.70 MPa (N = 12), angiosperms +0.35 MPa (N = 24, 21/24 = 87.5% < 1.0 MPa), Mann–Whitney p = 1.163×10⁻⁶; N = 35 non-succulent density OLS slope = 1.0009 ± 0.2895 (p = 0.00152)",
+      "source": "36-species xylem hydraulics comparative ledger; Choat et al. 2012; Hacke et al. 2001; Larter et al. 2015",
+      "verdict": "matches",
+      "note": "Also verifies via PGLS (λ_MLE = 0.6974, LRT = 11.38, p = 0.00074) that inter-clade Ks-lifespan trends reflect gymnosperm vs angiosperm grade divergence."
+    },
+    {
+      "claim": "Devonian-Carboniferous forests built 313.7 billion tonnes of woody carbon and drew atmospheric CO₂ down eightfold to 350 ppm before collapsing 78.77 percent in the End-Permian extinction and 65.56 percent at Chicxulub.",
+      "section": "Abstract; Section 4.1; Figure 3A",
+      "paper_value": "0.0 Gt C wood at 425 Ma → 313.7 Gt C (69.71% of 450 Gt C biosphere) at 320 Ma while CO₂ falls 8.0× from 2,800 ppm (440 Ma) to 350 ppm (320 Ma) and O₂ reaches 33.0%; End-Permian (251.9 Ma) drops wood 78.77% to 66.6 Gt C; Chicxulub (66.0 Ma) drops wood 65.56% from 340.5 to 117.28 Gt C",
+      "data_value": "exact rows in the 68-moment arboreal biosphere ledger: 2,800 ÷ 350 = 8.00×; 1 − 66.6 ÷ 313.7 = 78.7695%; 1 − 117.28 ÷ 340.5 = 65.5565%",
+      "source": "68-moment arboreal biosphere trajectory and paleoclimate ledgers",
+      "verdict": "matches",
+      "note": "Contrasts Middle Devonian Wattieza multi-strand trunks with Archaeopteris bifacial cambium."
+    },
+    {
+      "claim": "Ten millennia of human agriculture and forestry cut Earth's standing woody carbon by 202.8 billion tonnes — a 34.80 percent drop from the Early Holocene peak to 3.04 trillion trees today.",
+      "section": "Abstract; Section 4.1; Figure 3A",
+      "paper_value": "10,000 years ago (Early Holocene peak): 582.8 Gt C woody phytomass (74.72% of 780 Gt C biosphere) → 2026 CE: 380.0 Gt C (69.09% of 550 Gt C across 3.04×10¹² trees), an exact cut of 202.8 Gt C (−34.80%)",
+      "data_value": "582.8 − 380.0 = 202.8 Gt C; 202.8 ÷ 582.8 = 34.7975%",
+      "source": "68-moment arboreal biosphere ledger; Crowther et al. 2015; Erb et al. 2018",
+      "verdict": "matches",
+      "note": "Matches both the 68-moment census and the 2026 power closure ledger."
+    },
+    {
+      "claim": "Slow non-neural plant bioelectrics scale isometrically with living cell count across 40 biological stages (slope 0.965 ± 0.044) and reach 10²¹ events per second globally — kept strictly separate from animal nerve spikes.",
+      "section": "Abstract; Section 4.2; Figure 4A–B",
+      "paper_value": "40 living biological stages: log10(events/s) = −1.3893 + (0.9651 ± 0.0438) × log10(living cells), R² = 0.9275, p = 3.00×10⁻²³ (10,000-draw bootstrap 95% CI [0.744, 1.133], enclosing 1.00 isometric scaling); global trees span 3.0×10²⁰ to 3.0×10²¹ events/s (central 1.00×10²¹ events/s) inside Earth's 7.00×10²³ events/s non-neural bioelectric census",
+      "data_value": "OLS + 10,000-draw bootstrap on the 40 biological rows of the 42-stage 10D tree ledger gives slope 0.9651 ± 0.0438, intercept −1.3893, R² = 0.9275, bootstrap 95% CI [0.7436, 1.1334]; non-neural bioelectric ledger gives Trees = 3×10²⁰ to 3×10²¹ events/s",
+      "source": "42-stage 10D tree computing ledger and non-neural bioelectric group ledger",
+      "verdict": "matches",
+      "note": "Obeys strict substrate separation throughout."
+    },
+    {
+      "claim": "Plant and arboreal memory spans 10.35 orders of magnitude in retention time — from 20-second flytrap calcium gates and 28-day Mimosa habituation to 14,300-year subfossil Scots pine solar-superstorm rings stored at zero watts.",
+      "section": "Abstract; Section 5.1, Table 4; Figure 5A–B",
+      "paper_value": "20 s Dionaea two-touch calcium buffer → 28-day (2.42×10⁶ s) Mimosa drop habituation → 6-week (3.63×10⁶ s) FLC histone vernalization → 14+ yr (4.42×10⁸ s) conifer DNA-methylation imprint → 2,000-yr Judean date seed dormancy → 4,856-yr living Pinus longaeva rings (3,622-yr Fitzroya; 2,624-yr Taxodium) → 14,300-cal-yr-BP (4.51×10¹¹ s) Drouzet subfossil Pinus sylvestris solar-superstorm radiocarbon rings at 0.000 W upkeep (log10 ratio = 10.353 orders; 1,723× longer than 8.3-yr datacenter SSD/DRAM turnover)",
+      "data_value": "log10(14,300 × 3.15576×10⁷ ÷ 20) = 10.3534; 14,300 ÷ 8.3 = 1,722.9×; all seven benchmarks present in exact rows of the 42-stage 10D tree ledger and memory persistence ledger",
+      "source": "42-stage 10D tree computing ledger; Bard et al. 2023; Gagliano et al. 2014; Sallon et al. 2020",
+      "verdict": "matches",
+      "note": "Extends the verified zero-watt annual tree-ring archive to the 14,300 cal yr BP Late-Glacial Miyake superstorm."
+    }
+  ],
+  "rationale": [
+    {
+      "step": "Programmed cell death of lignified xylem decouples mechanical height and water transport from ongoing ATP maintenance.",
+      "assessment": "holds",
+      "note": "Verified by the 380.0 Gt C zero-watt compartment across 7 closed forest biomes and the 4.17×–12.50× free solar vapor-pressure-deficit lift subsidy across 27 woody stages."
+    },
+    {
+      "step": "Discrete pit-membrane and vessel-perforation grades govern the safety-versus-efficiency frontier across woody plants.",
+      "assessment": "holds",
+      "note": "Confirmed on 36 species by ΔAIC = +16.33, PGLS λ dropping from 0.855 to 0.000, the 1.75× torus-margo check-valve boost, and 87.5% angiosperm convergence below 1.0 MPa safety margin."
+    },
+    {
+      "step": "Sessile autotrophy trades millisecond nerve speed for isometric parallel sensing and seven nested tiers of epigenetic and zero-watt physical memory, while relying on mycorrhizal markets and weather-locked masting rather than 'mother-tree' telegraphs.",
+      "assessment": "holds",
+      "note": "Supported across 40 biological stages (bioelectric slope 0.965, memory span 10.35 orders up to 14,300 yr) and field audits of mycorrhizal networks, parasitic Cuscuta bridges, and warming-sensitive beech masting."
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion": "Dead structural wood holds 69.09 percent of Earth's living carbon at zero watts of ATP upkeep while global forests harness 300.0 terawatts of passive solar transpiration work — ten times their 30.0-terawatt metabolic budget.",
+      "assessment": "supported",
+      "note": "Verified identically across the 2026 planetary power closure ledger and 7-biome forest partition."
+    },
+    {
+      "conclusion": "Gymnosperm torus-margo check-valves achieve 1.75-fold higher conductivity than vesselless angiosperms and a 7.71-fold wider median drought safety margin than flowering trees, 87.5 percent of which operate within 1.0 MPa of cavitation.",
+      "assessment": "supported",
+      "note": "Recomputed directly via same-sample ANCOVA (ΔAIC = +16.33), Cholesky ML PGLS, and Mann–Whitney tests on the 36-species xylem ledger."
+    },
+    {
+      "conclusion": "Trees execute ~10²¹ slow non-neural bioelectric events per second globally and preserve unbroken single-year climate and cosmic-ray records for up to 14,300 years at zero watts — while facing acute Anthropocene risk from a 34.80 percent woody biomass cut and warming-induced masting breakdown.",
+      "assessment": "supported",
+      "note": "Confirmed across all 42 ten-dimensional stages, 68 deep-time moments, and OpenAlex-verified primary literature."
+    }
+  ],
+  "inconsistencies": [],
+  "bottom_line": "All nine quantitative claims — planetary zero-watt wood closure (380.0 of 550.0 Gt C = 69.09% at 0.000 W ATP), 7-biome forest closure (3.040×10¹² trees, 300.0 TW solar lift vs 30.0 TW ATP), 35-stage vascular scaling (slopes 2.160 and 2.026 with 10,000-draw bootstrap CIs), 36-species xylem grade shift (ΔAIC = +16.33, PGLS λ = 0.855 → 0.000, 1.75× torus-margo boost), 87.5% angiosperm <1.0 MPa cavitation convergence (p = 1.16×10⁻⁶), Paleozoic 8.0× CO₂ drawdown and extinction cuts, −34.80% Holocene human deforestation cut, 40-stage isometric bioelectric scaling (slope 0.965), and 10.35-order memory span up to 14,300-year subfossil solar-superstorm rings — recompute identically in scripts/verify_paper11_and_trees.py.",
+  "revised": "Expanded from 28 to 42 ten-dimensional stages, added the 36-species xylem hydraulics comparative dataset (with same-sample AIC grade selection and Cholesky ML Pagel's λ PGLS) and the closed 7-biome global forest inventory, added 10,000-draw bootstrap confidence intervals, upgraded from 3 to 5 multi-panel 300-DPI figures, and extended zero-watt tree-ring memory to the 14,300 cal yr BP Late-Glacial Miyake superstorm."
+}

@@ -169,14 +169,24 @@
     'mushroom-bodies': 'Insect 4-phase MB',
     'three-layer-pallium': 'Amniote medial pallium',
     'dense-pallium': 'Scrub-jay episodic cache',
+    'giant-cetacean-brains': 'Dolphin 20-yr whistles',
     'prefrontal-ram': 'Primate 4-chunk dlPFC',
     'speaking': 'Human episodic (H.M.)',
     'cuneiform': 'Writing & libraries',
     'dram': 'RAM / Disk hierarchy',
     'kv-context': 'LLM KV-cache vs weights',
+    'reasoning': 'AI generative replay',
     'simulating': 'Awake SWR tagging'
   };
-  const memLabel = r => r.name.includes('Optogenetic') ? 'Optogenetic engrams' : r.name.includes('Complementary') ? 'Mammal Hippocampus+Cortex' : (MEM_SHORT[r.inv] || r.pt.slice(0, 26));
+  const memLabel = r => {
+    if (r.name.includes('starvation')) return 'Starved-fly LTM cutoff';
+    if (r.name.includes('Songbird')) return 'Songbird vocal template';
+    if (r.name.includes('thermodynamics')) return 'Synaptic caching (99% ATP)';
+    if (r.name.includes('Meta-analytic')) return 'Human sleep meta-analysis';
+    if (r.name.includes('Optogenetic')) return 'Optogenetic engrams';
+    if (r.name.includes('Complementary')) return 'Mammal Hippocampus+Cortex';
+    return MEM_SHORT[r.inv] || r.pt.slice(0, 26);
+  };
 
   const SLP_SHORT = {
     'day-clock': 'Cyanobacterial clock',
@@ -184,19 +194,29 @@
     'neural-activity': 'C. elegans lethargus',
     'distributed-arms': 'Octopus quiet+active',
     'reinforcing': 'Zebrafish SBS+PWS',
+    'myelin': 'Shark metabolic sleep',
+    'compound-eyes': 'Jumping spider REM-like',
     'mushroom-bodies': 'Drosophila SHY+DAN',
     'three-layer-pallium': 'Bearded dragon (80s)',
     'simulating': 'Mammal SWR replay',
     'eusocial': 'Honeybee waggle sleep',
     'dense-pallium': 'Zebra finch song replay',
     'flight-controller': 'Duck & frigatebird',
+    'family-care': 'Wild elephant (2.0 h)',
     'giant-cetacean-brains': 'Bottlenose dolphin USWS',
     'prefrontal-ram': 'Primate memory triage',
-    'speaking': 'Human (~7h, 22% REM)',
+    'speaking': 'Human (7.0 h, 22% REM)',
     'gpus': 'Wake-Sleep & DQN replay',
     'reasoning': 'Spiking NN sleep replay'
   };
-  const slpLabel = r => r.name.includes('Monotreme') ? 'Platypus (8h REM)' : r.name.includes('glymphatic') ? 'Glymphatic + SHY' : (SLP_SHORT[r.inv] || r.sys.split(' (')[0]);
+  const slpLabel = r => {
+    if (r.name.includes('Monotreme')) return 'Platypus (8h REM)';
+    if (r.name.includes('glymphatic')) return 'Glymphatic + SHY';
+    if (r.name.includes('ostrich')) return 'Ostrich transitional REM';
+    if (r.name.includes('Pinniped')) return 'Fur/elephant seal switching';
+    if (r.name.includes('Awake sharp-wave')) return 'Awake SWR sleep tagging';
+    return SLP_SHORT[r.inv] || r.sys.split(' (')[0];
+  };
 
   function drawMemScatter() {
     const svg = $('memScatterSvg');

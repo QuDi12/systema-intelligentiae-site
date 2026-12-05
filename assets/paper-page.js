@@ -108,12 +108,42 @@
         '<text x="210" y="16" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">EUV 5×10⁷× faster</text>';
       return { kpi: '24 constructors · 6×10¹²× J/bit gap · 5×10⁷× EUV speed', svg: out };
     }
-    // Paper 10: 99.99941% Earth orbit vs 41 deep-space probes
-    const out = '<rect x="10" y="14" width="194" height="16" rx="2" style="fill:var(--c-cpu)"/>' +
-      '<rect x="206" y="14" width="4" height="16" rx="1" style="fill:var(--c-wire)"/>' +
-      '<text x="10" y="44" style="font:600 9.5px var(--body);fill:var(--ink-3)">Orbit 99.9994%</text>' +
-      '<text x="210" y="44" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">41 probes · 1 light-day</text>';
-    return { kpi: '17,541 craft · 41 deep-space < 1 phone NPU · 1 light-day', svg: out };
+    if (id === 10) {
+      // Paper 10: 99.99941% Earth orbit vs 41 deep-space probes
+      const out = '<rect x="10" y="14" width="194" height="16" rx="2" style="fill:var(--c-cpu)"/>' +
+        '<rect x="206" y="14" width="4" height="16" rx="1" style="fill:var(--c-wire)"/>' +
+        '<text x="10" y="44" style="font:600 9.5px var(--body);fill:var(--ink-3)">Orbit 99.9994%</text>' +
+        '<text x="210" y="44" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">41 probes · 1 light-day</text>';
+      return { kpi: '17,541 craft · 41 deep-space < 1 phone NPU · 1 light-day', svg: out };
+    }
+    if (id === 11) {
+      // Paper 11: 69.09% zero-watt wood + ΔAIC +16.33 xylem grades + 14,300-yr ring archive
+      const out = '<rect x="10" y="10" width="145" height="12" rx="2" style="fill:var(--s-chem)"/>' +
+        '<rect x="157" y="10" width="53" height="12" rx="2" style="fill:var(--line-2)"/>' +
+        '<rect x="10" y="26" width="3" height="10" rx="1" style="fill:var(--c-power)"/>' +
+        '<text x="18" y="34" style="font:700 9.5px var(--body);fill:var(--ink)">0.0 W ATP on 380 Gt C · ΔAIC +16.3</text>' +
+        '<text x="10" y="47" style="font:600 9.5px var(--body);fill:var(--ink-3)">69.1% biomass</text>' +
+        '<text x="210" y="47" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">14,300-yr rings</text>';
+      return { kpi: '42 stages · 36 xylem spp. · 380 Gt C @ 0 W · 14.3-kyr rings', svg: out };
+    }
+    if (id === 12) {
+      // Paper 12: Two-tier synaptic caching (5,000x surcharge -> 98.98% savings) + 4.04x avian cycle + human 7.0 h / 22% REM outlier
+      const out = '<line x1="10" y1="40" x2="210" y2="40" style="stroke:var(--line);stroke-width:1"/>' +
+        '<path d="M16 14 L204 34" style="stroke:var(--c-store);stroke-width:2.3;fill:none"/>' +
+        '<path d="M16 16 L204 20" style="stroke:var(--c-cpu);stroke-width:2;stroke-dasharray:4 2;fill:none"/>' +
+        '<circle cx="152" cy="11" r="4" style="fill:var(--c-prog)"/>' +
+        '<text x="16" y="10" style="font:600 9.5px var(--body);fill:var(--ink-3)">Carnivores flat · Herbivores −0.17</text>' +
+        '<text x="210" y="47" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">Human 7.0 h · 22% REM · 4.04× avian</text>';
+      return { kpi: '48 species · 5,000× write surcharge · 4.04× avian cycle · 18/18 checks', svg: out };
+    }
+    // Paper 13: Language & communication 39.27 bits/s iso-information hyperbola & 3.82x human grade shift
+    const out = '<line x1="10" y1="36" x2="210" y2="36" style="stroke:var(--line);stroke-width:1"/>' +
+      '<path d="M16 12 Q88 22 152 30" style="stroke:var(--c-net);stroke-width:2.3;fill:none"/>' +
+      '<line x1="164" y1="13" x2="206" y2="13" style="stroke:var(--c-prog);stroke-width:2.6"/>' +
+      '<circle cx="185" cy="13" r="3.8" style="fill:var(--c-prog)"/>' +
+      '<text x="16" y="11" style="font:600 9.5px var(--body);fill:var(--ink-3)">−0.991 iso-rate · 36 benchmarks</text>' +
+      '<text x="210" y="47" text-anchor="end" style="font:700 9.5px var(--body);fill:var(--ink)">39.3 b/s human vs ≤11 b/s animal</text>';
+    return { kpi: '63 stages · −0.991 iso-rate (8.15×) · 3.82× human grade shift', svg: out };
   }
 
   function renderSynth(cur) {
@@ -155,7 +185,7 @@
         : (p.corrected_docx ? '<a class="btn sm" href="' + p.corrected_docx + '">Corrected manuscript (Word) →</a>' : '') + (p.pdf ? '<a class="btn sm ghost" href="' + p.pdf + '">Original manuscript (PDF)</a>' : '')) + '<a class="btn sm ghost" href="#check' + p.id + '">Jump to the check</a></div></header>' +
       figs +
       '<section id="check' + p.id + '"><h2>Is it right? An independent check</h2><div class="pd-bottom"><span class="sub">Bottom line</span><p>' + esc(p.bottom_line) + '</p><div class="tally">' + tally(c) + '</div></div>' +
-      '<p class="muted">Each of the paper’s ' + n + ' main numbers was recomputed directly from the project’s canonical CSV ledgers (updated 2 December 2026 across all 68 census moments and 975 cataloged systems; automated check, not external peer review).</p></section>' +
+      '<p class="muted">Each of the paper’s ' + n + ' main numbers was recomputed directly from the project’s canonical CSV ledgers (updated 5 December 2026 across all 68 census moments and 754 deduplicated systems; automated check, not external peer review).</p></section>' +
       '<section><h3>The numbers</h3><div class="tbl-wrap p-tbl" tabindex="0" role="region" aria-label="Recomputed claims table"><table class="tbl ctab"><thead><tr><th scope="col">Claim</th><th scope="col">Paper says</th><th scope="col">Data gives</th><th scope="col">Verdict</th></tr></thead><tbody>' +
       p.claims.map(x => '<tr class="r-' + x.verdict + '"><td><b>' + esc(x.claim) + '</b><span class="cn">' + esc(x.note) + '</span><span class="cs">' + esc(x.section) + ' · ' + esc(x.source) + '</span></td><td class="n">' + esc(x.paper_value) + '</td><td class="n">' + esc(x.data_value) + '</td><td class="vd v-' + x.verdict + '"><b>' + VERDICT[x.verdict][0] + ' ' + VERDICT[x.verdict][1] + '</b></td></tr>').join('') +
       '</tbody></table></div><p class="note">' + Object.keys(VERDICT).map(k => '<b>' + VERDICT[k][0] + ' ' + VERDICT[k][1] + ':</b> ' + VERDICT[k][2]).join(' ') + '</p></section>' +

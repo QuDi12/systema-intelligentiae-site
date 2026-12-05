@@ -1,4 +1,4 @@
-// Figures for Papers 1 to 10 on research.html, drawn from the rows build.py copies out of data/ (assets/paperdata.js).
+// Figures for Papers 1 to 13 on research.html, drawn from the rows build.py copies out of data/ (assets/paperdata.js).
 // X.paperFigureSection(id) returns the Figures section's HTML; X.paperFigures(id) draws it. Every SVG is drawn at its
 // own pixel width (and redrawn when that changes), so labels keep their size on phones.
 (function () {
@@ -1132,6 +1132,438 @@
     };
   }
 
+  /* ---------- paper 11: zero-watt wood, xylem cavitation grades & 14,300-yr arboreal computing ---------- */
+  function p11ZeroWatt() {
+    const T10 = (D.trees10d || []).filter(r => r.slug !== 'global-arboreal-biosphere-2026' && r.slug !== 'fluxnet-gedi-forest-telemetry' && r.slug !== 'pando-aspen-clonal-root-network' && r.slug !== 'ficus-banyan-aerial-root-scaffold' && r.h >= 0.05 && r.sw > 0);
+    const draw = W => {
+      const Lm = 54, R = 18, top = 20, h = 215, PW = W - Lm - R;
+      const x = hm => Lm + (lg(hm) - (-1.4)) / (2.2 - (-1.4)) * PW;
+      const y = pw => top + (4.2 - lg(pw)) / (4.2 - (-4.2)) * h;
+      let g = '';
+      [-4, -2, 0, 2, 4].forEach(p => {
+        const yy = y(Math.pow(10, p));
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '10' + X.sup(p) + ' W', 'end');
+      });
+      [[-1, '0.1 m'], [0, '1 m'], [1, '10 m'], [2, '100 m']].forEach(([p, lbl]) => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      g += '<path class="digline" d="M' + f1(x(0.065)) + ' ' + f1(y(Math.pow(10, -0.5115 + 2.1595 * lg(0.065)))) + ' L' + f1(x(116)) + ' ' + f1(y(Math.pow(10, -0.5115 + 2.1595 * lg(116)))) + '"/>';
+      g += '<path class="neuline" d="M' + f1(x(0.065)) + ' ' + f1(y(Math.pow(10, -1.1768 + 2.0262 * lg(0.065)))) + ' L' + f1(x(116)) + ' ' + f1(y(Math.pow(10, -1.1768 + 2.0262 * lg(116)))) + '"/>';
+      T10.forEach(r => {
+        g += '<circle class="sil" cx="' + f1(x(r.h)) + '" cy="' + f1(y(r.sw)) + '" r="4.8"><title>' + esc(r.who + ': ' + r.h + ' m, free solar lift ' + X.sci(r.sw) + ' W') + '</title></circle>';
+        g += '<circle class="nerve" cx="' + f1(x(r.h)) + '" cy="' + f1(y(r.mw)) + '" r="4.2"><title>' + esc(r.who + ': ' + r.h + ' m, living ATP ' + X.sci(r.mw) + ' W') + '</title></circle>';
+      });
+      g += T('t', x(45), y(6000) + 2, 'Free solar lift (slope 2.16, R² = 0.95)', 'end');
+      g += T('s', W - R - 4, y(80) + 18, 'Living ATP respiration (slope 2.03; wood = 0 W)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Species / stage</th><th scope="col">Height (m)</th><th scope="col">Living ATP (W)</th><th scope="col">Free solar lift (W)</th><th scope="col">Solar / ATP ratio</th></tr></thead><tbody>' +
+      T10.map(r => '<tr><td>' + esc(r.who) + '</td><td class="n">' + r.h + '</td><td class="n">' + X.sci(r.mw) + '</td><td class="n">' + X.sci(r.sw) + '</td><td class="n">' + sig(r.sw / r.mw, 3) + '×</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Dead structural wood holds 69.09% of Earth’s living carbon at 0.000 W of ATP upkeep while solar evaporation delivers 4.2× to 12.5× more free water-lifting work than trees spend metabolically.',
+      sub: 'Canopy height versus passive solar vapor-pressure-deficit lift power (blue) and living cambial/leaf/root ATP metabolism (pink) across 35 single-plant vascular benchmarks up to 100.8 m tropical Shorea and 115.9 m coast redwood.',
+      aria: 'Log-log plot comparing passive solar hydraulic lift power against living tree metabolic power across 35 vascular plant benchmarks.',
+      draw,
+      notes: [
+        'In the 2026 planetary power closure and 7-biome forest ledgers, 380.0 Gt C of dead lignified wood across 3.040 trillion trees dissipates 0.000 W of ATP while global forests harness 300.0 TW of passive solar transpiration lift (10.0× their 30.0 TW living ATP budget).',
+        '10,000-draw bootstrap 95% confidence intervals confirm near-quadratic surface scaling for both solar lift ([1.858, 2.323]) and living ATP ([1.741, 2.176]).'
+      ],
+      src: 'tree_computing_evolution_10d.csv, global_forest_biomes_2026.csv and paper0_power_closure_ledger.csv.',
+      table
+    };
+  }
+
+  function p11XylemSafety() {
+    const XYL = D.treeXylem || [];
+    const draw = W => {
+      const Lm = 50, R = 18, top = 22, h = 220, PW = W - Lm - R;
+      const x = p50 => Lm + (lg(Math.abs(p50)) - (-0.08)) / (1.32 - (-0.08)) * PW;
+      const y = hsm => top + (7.8 - hsm) / 7.8 * h;
+      let g = '';
+      // Danger zone HSM < 1.0 MPa
+      g += '<rect x="' + Lm + '" y="' + f1(y(1.0)) + '" width="' + PW + '" height="' + f1(top + h - y(1.0)) + '" style="fill:var(--c-power);opacity:0.10"/>';
+      [0, 1, 2, 4, 6].forEach(v => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, '+' + v + ' MPa', 'end');
+      });
+      [[1, '1 MPa'], [2, '2 MPa'], [5, '5 MPa'], [10, '10 MPa'], [18, '18 MPa']].forEach(([v, lbl]) => {
+        const xx = x(v);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      XYL.forEach(r => {
+        const isGym = /Gymnosperm/i.test(r.grade);
+        const isBasal = /Vesselless/i.test(r.grade);
+        const cls = isGym ? 'sil' : isBasal ? 'cold' : 'nerve';
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.p50)) + '" cy="' + f1(y(r.hsm)) + '" r="5"><title>' + esc(r.name + ' (' + r.sp + '): Ψ50 ' + r.p50 + ' MPa, safety margin +' + r.hsm + ' MPa, d = ' + r.d + ' µm') + '</title></circle>';
+      });
+      g += T('t', x(18.8) - 8, y(7.3) + 4, 'Callitris (−18.8 MPa, +7.3 buffer)', 'end');
+      g += T('t', x(5.8) + 8, y(3.6) + 4, 'Coast redwood (+3.6 MPa @ 115.9 m)');
+      g += T('s', Lm + 8, y(1.0) - 6, 'Danger threshold (1.0 MPa): 87.5% of angiosperms sit below (median +0.35 vs +2.70 MPa, p = 1.2×10⁻⁶)');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Species</th><th scope="col">Anatomical grade</th><th scope="col">Conduit (µm)</th><th scope="col">Ks</th><th scope="col">Ψ50 (MPa)</th><th scope="col">Safety margin (MPa)</th></tr></thead><tbody>' +
+      XYL.map(r => '<tr><td>' + esc(r.name) + ' (<i>' + esc(r.sp) + '</i>)</td><td>' + esc(r.grade) + '</td><td class="n">' + r.d + '</td><td class="n">' + r.ks + '</td><td class="n">' + r.p50 + '</td><td class="n">+' + r.hsm.toFixed(2) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Gymnosperm torus-margo check-valves achieve 1.75× higher conductivity than vesselless angiosperms (ΔAIC = +16.33) and maintain a 7.71× wider drought safety margin than flowering trees, 87.5% of which operate within 1.0 MPa of cavitation.',
+      sub: 'Cavitation resistance |Ψ₅₀| (horizontal log axis) versus field hydraulic safety margin Ψmin − Ψ₅₀ (vertical) across 36 woody species. Blue: gymnosperm torus-margo tracheids (12). Dark: vesselless basal angiosperms (2). Pink: diffuse-porous & ring-porous angiosperm vessels (22).',
+      aria: 'Scatter plot of xylem cavitation resistance against hydraulic safety margin across 36 woody species showing 87.5% of angiosperms below 1.0 MPa.',
+      draw,
+      notes: [
+        'Same-sample 4-grade ANCOVA on log₁₀(Ks) vs log₁₀(d) outperforms single-line OLS by ΔAIC = +16.33 (R² = 0.9278) and collapses Maximum-Likelihood Pagel’s λ from 0.8551 down to 0.0000.',
+        'One-sided Mann–Whitney test confirms gymnosperms (+2.70 MPa median) exceed angiosperms (+0.35 MPa median) at p = 1.16×10⁻⁶.'
+      ],
+      src: 'tree_xylem_hydraulics_comparative.csv (36 species; Choat et al. 2012; Pittermann et al. 2005; Gleason et al. 2016).',
+      table
+    };
+  }
+
+  function p11BiosphereCarbon() {
+    const B = (D.treesBiosphere || []).filter(r => r.t <= 450);
+    const draw = W => {
+      const Lm = 48, R = 48, top = 20, h = 215, PW = W - Lm - R;
+      const x = t => Lm + (450 - t) / 450 * PW;
+      const yW = w => top + (620 - w) / 620 * h;
+      const yC = c => top + (8500 - c) / 8500 * h;
+      let g = '';
+      [0, 200, 400, 600].forEach(v => {
+        const yy = yW(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, v + ' Gt', 'end');
+      });
+      [[400, '400 Ma'], [300, '300 Ma'], [200, '200 Ma'], [100, '100 Ma'], [0, '2026']].forEach(([t, lbl]) => {
+        const xx = x(t);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      if (B.length > 1) {
+        const ptsW = B.map((r, i) => (i ? 'L' : 'M') + f1(x(r.t)) + ' ' + f1(yW(r.wood))).join(' ');
+        const ptsC = B.map((r, i) => (i ? 'L' : 'M') + f1(x(r.t)) + ' ' + f1(yC(r.co2))).join(' ');
+        g += '<path class="digline" d="' + ptsW + '"/>';
+        g += '<path class="neuline" style="stroke-dasharray:4 3" d="' + ptsC + '"/>';
+      }
+      g += T('t', x(320), yW(313.7) - 10, '320 Ma coal peak: 313.7 Gt C · CO₂ 350 ppm', 'middle');
+      g += T('s', x(251.9) + 6, yW(66.6) + 14, 'End-Permian: 66.6 Gt C (−78.8%)');
+      g += T('t', W - R - 4, yW(582.8) + 12, '10 ka: 582.8 → 2026: 380 Gt C (−34.8%)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const keyRows = B.filter(r => [440, 400, 320, 251.9, 125, 66.05, 66, 0.01, 0].indexOf(r.t) >= 0);
+    const table = '<thead><tr><th scope="col">Age (Ma)</th><th scope="col">Moment</th><th scope="col">Woody carbon (Gt C)</th><th scope="col">Share of biosphere</th><th scope="col">CO₂ (ppm)</th></tr></thead><tbody>' +
+      keyRows.map(r => '<tr><td class="n">' + r.t + '</td><td>' + esc(r.name) + '</td><td class="n">' + r.wood + '</td><td class="n">' + r.share + '%</td><td class="n">' + r.co2 + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Devonian-Carboniferous forests drew CO₂ down eightfold to 350 ppm, and ten millennia of human land clearing have erased 34.8% of Holocene woody carbon (202.8 Gt C).',
+      sub: '450-million-year trajectory of global structural woody carbon (solid blue, left axis) and atmospheric CO₂ (dashed pink, scaled to 8,500 ppm End-Permian spike) across 50 Phanerozoic moments.',
+      aria: 'Timeline of global woody carbon and atmospheric CO₂ from 450 million years ago to 380 Gt C across 3.04 trillion trees in 2026.',
+      draw,
+      notes: [],
+      src: 'trees_deep_time_biosphere.csv (68 moments).',
+      table
+    };
+  }
+
+  function p11MemorySpan() {
+    const rows = [
+      { name: 'Venus flytrap 2-touch cytosolic Ca²⁺ counter (0.10 m/s)', v: 20, cls: 'nerve', note: '20 s working gate; 5 spikes transcribe digestive enzymes' },
+      { name: 'Mimosa pudica non-neural drop habituation memory', v: 28 * 86400, cls: 'nerve', note: '28 days of learned stimulus-specific leaflet habituation' },
+      { name: 'Arabidopsis / shoot FLC H3K27me3 winter vernalization', v: 3.63e6, cls: 'nerve', note: '6 weeks of cumulative cold counted in histone marks' },
+      { name: 'Datacenter SSD / DRAM hardware turnover (~8.3 yr @ 80 GW IT)', v: 8.3 * 3.15576e7, cls: 'sil', note: 'Active silicon storage refresh horizon' },
+      { name: 'Norway spruce embryonic DNA-methylation imprint (19.6 Gbp)', v: 4.418e8, cls: 'nerve', note: '14+ yr maternal seed-warmth memory in bud phenology' },
+      { name: 'Judean date palm desiccated seed dormancy (Masada)', v: 2000 * 3.15576e7, cls: 'cold', note: '2,000-yr viable embryo germinated at zero upkeep' },
+      { name: 'Living Great Basin bristlecone pine trunk (Pinus longaeva)', v: 4856 * 3.15576e7, cls: 'cold', note: '4,856 annual climate rings in one living tree @ 0 W' },
+      { name: 'Subfossil Alpine Scots pine Late-Glacial Miyake superstorm', v: 14300 * 3.15576e7, cls: 'cold', note: '14,300-yr single-year ¹⁴C solar-storm archive @ 0.000 W' },
+      { gap: [20, 14300 * 3.15576e7], label: '10.35 orders of magnitude (20 s → 14,300 yr @ 0 W)' }
+    ];
+    const fmtSpan = s => s < 3600 ? sig(s, 3) + ' s' : s < 3.15e7 ? sig(s / 86400, 2) + ' d' : Math.round(s / 3.15576e7).toLocaleString('en-US') + ' yr';
+    rows.forEach(r => { if (!r.gap) r.val = fmtSpan(r.v); });
+    const tick = p => ({ 1: '10 s', 4: '3 hr', 7: '4 mo', 9: '32 yr', 11: '3,200 yr' }[p] || '10' + X.sup(p) + ' s');
+    const table = '<thead><tr><th scope="col">Plant / benchmark memory tier</th><th scope="col">Retention span</th><th scope="col">Mechanism &amp; upkeep</th></tr></thead><tbody>' +
+      rows.filter(r => !r.gap).map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + esc(r.val) + '</td><td>' + esc(r.note) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Trading millisecond nerve speed for slow vascular chemistry unlocked 10.35 orders of plant memory — culminating in 14,300-year solar-superstorm tree rings kept at zero watts.',
+      sub: 'Retention duration on a logarithmic seconds axis across seven hierarchical plant and arboreal memory mechanisms, compared against the ~8.3-year hardware refresh cycle of datacenter digital media.',
+      aria: 'Dot plot of plant and arboreal memory retention spans from 20 seconds in Venus flytraps to 14,300 years in subfossil Scots pine rings.',
+      draw: W => dotRows(W, { lo: 1, hi: 12, rows, step: 2, stepNarrow: 3, tick }),
+      notes: [],
+      src: 'tree_computing_evolution_10d.csv and paper0_memory_persistence_ledger.csv (Bard et al. 2023; Gagliano et al. 2014).',
+      table
+    };
+  }
+
+  /* ---------- paper 12: two-tier write-energy surcharge, mammalian sleep scaling & amniote ultradian cycle ---------- */
+  function p12MemoryThermo() {
+    const M = (D.memThermo || []).filter(r => r.ratio > 0 && r.eStm > 0 && r.eLtm > 0 && !/^1\.|^5\./.test(r.stage) && !/Dionaea|Arabidopsis/i.test(r.sys));
+    const draw = W => {
+      const Lm = 54, R = 18, top = 22, h = 220, PW = W - Lm - R;
+      const x = r => Lm + (lg(r) - 1.5) / (8.5 - 1.5) * PW;
+      const y = s => top + (4.2 - lg(s)) / (4.2 - 2.4) * h;
+      let g = '';
+      [[300, '300×'], [1000, '1,000×'], [3000, '3,000×'], [10000, '10,000×']].forEach(([v, lbl]) => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [[2, '100×'], [4, '10⁴×'], [6, '10⁶×'], [8, '10⁸×']].forEach(([p, lbl]) => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      // OLS fit: log10(E_LTM/E_STM) = 2.7304 + 0.1445 * log10(tau_LTM/tau_STM)
+      g += '<path class="digline" d="M' + f1(x(100)) + ' ' + f1(y(Math.pow(10, 2.7304 + 0.1445 * 2))) + ' L' + f1(x(1e8)) + ' ' + f1(y(Math.pow(10, 2.7304 + 0.1445 * 8))) + '"/>';
+      M.forEach(r => {
+        const sur = r.eLtm / r.eStm;
+        const cls = /required/i.test(r.slp) ? 'nerve' : 'sil';
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.ratio)) + '" cy="' + f1(y(sur)) + '" r="5"><title>' + esc(r.name + ' (' + r.sys + '): τ ratio ' + X.sci(r.ratio) + '×, energy surcharge ' + Math.round(sur).toLocaleString('en-US') + '×') + '</title></circle>';
+      });
+      g += T('t', W - R - 4, y(8500), 'OLS slope +0.145 (R² = 0.59, p = 0.0003)', 'end');
+      g += T('s', W - R - 4, y(8500) + 16, 'Median surcharge 5,000× → 98.98% ATP saved at 1% sleep promotion', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Neural memory tier</th><th scope="col">System</th><th scope="col">LTM / STM span</th><th scope="col">LTM / STM energy</th><th scope="col">Sleep-gated</th></tr></thead><tbody>' +
+      M.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.sys) + '</td><td class="n">' + X.sci(r.ratio) + '×</td><td class="n">' + Math.round(r.eLtm / r.eStm).toLocaleString('en-US') + '×</td><td>' + esc(r.slp) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Locking a memory into permanent structural proteins costs a median 5,000× more energy than short-term synaptic phosphorylation — making two-tier sleep-gated caching save 98.98% of structural write ATP.',
+      sub: 'Retention separation ratio (horizontal, log₁₀ τ_LTM / τ_STM) versus write-energy surcharge (vertical, log₁₀ E_LTM / E_STM) across 17 biological neural memory stages. Pink: sleep-required consolidation. Blue: early sleep-modulated circuits.',
+      aria: 'Log-log plot of structural long-term write energy surcharge against temporal separation ratio across 17 biological neural stages showing positive scaling and 98.98% caching savings.',
+      draw,
+      notes: [
+        'Biophysical write-energy ratios span 500× (C. elegans habituation) to 6,667× (mammalian hippocampal-neocortical engram maturation), with a positive log-log slope of +0.1445 ± 0.0313 (p = 3.34×10⁻⁴).',
+        'Even if the write surcharge is conservatively cut 10× to 500×, sleep-gating 1% of daytime experiences into LTM still saves 98.8% of structural synthesis ATP.'
+      ],
+      src: 'memory_evolution.csv (26 milestones; 17 neural biological stages plotted).',
+      table
+    };
+  }
+
+  function p12SleepGuilds() {
+    const isMam = r => r.clade.indexOf('Mammalia') === 0 || r.clade === 'Primates';
+    const S = (D.sleepSpecies || []).filter(r => isMam(r) && r.body > 0 && r.tot > 0);
+    const draw = W => {
+      const Lm = 48, R = 18, top = 22, h = 225, PW = W - Lm - R;
+      const x = m => Lm + (lg(m) - 0.8) / (7.0 - 0.8) * PW;
+      const y = hr => top + (1.35 - lg(hr)) / (1.35 - 0.20) * h;
+      let g = '';
+      [[2, '2 h'], [4, '4 h'], [7, '7 h'], [10, '10 h'], [15, '15 h'], [20, '20 h']].forEach(([v, lbl]) => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [[10, '10 g'], [1000, '1 kg'], [100000, '100 kg'], [4000000, '4 t']].forEach(([v, lbl]) => {
+        const xx = x(v);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      // Herbivore OLS (slope -0.1657) vs Carnivore OLS (slope -0.0550)
+      g += '<path class="neuline" d="M' + f1(x(500)) + ' ' + f1(y(Math.pow(10, 1.445 - 0.1657 * lg(500)))) + ' L' + f1(x(4e6)) + ' ' + f1(y(Math.pow(10, 1.445 - 0.1657 * lg(4e6)))) + '"/>';
+      g += '<path class="digline" d="M' + f1(x(10)) + ' ' + f1(y(Math.pow(10, 1.325 - 0.0550 * lg(10)))) + ' L' + f1(x(2e5)) + ' ' + f1(y(Math.pow(10, 1.325 - 0.0550 * lg(2e5)))) + '"/>';
+      S.forEach(r => {
+        const isAq = r.clade === 'Mammalia_Aquatic';
+        const cls = isAq ? 'cold' : r.guild === 'Herbivore' ? 'nerve' : r.guild === 'Carnivore' ? 'sil' : 'n2';
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.body)) + '" cy="' + f1(y(r.tot)) + '" r="5"><title>' + esc(r.name + ' (' + r.guild + '): ' + r.tot + ' h/day, ' + r.remPct + '% REM, exposure ' + r.exp + '/5') + '</title></circle>';
+      });
+      g += T('t', x(2e5), y(14.5) - 6, 'Carnivores flat (β = −0.055, p = 0.19)', 'end');
+      g += T('t', x(4e6), y(2.4) - 8, 'Herbivores steep (β = −0.166, R² = 0.81)', 'end');
+      g += T('s', Lm + 6, top + 14, '+ Predation exposure: R² 0.61 → 0.83 (ΔAIC = +17.55, PGLS λ → 0.00)');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Mammal</th><th scope="col">Guild</th><th scope="col">Body mass (kg)</th><th scope="col">Total sleep (h)</th><th scope="col">REM (%)</th><th scope="col">Exposure (1–5)</th></tr></thead><tbody>' +
+      S.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.guild) + '</td><td class="n">' + sig(r.body / 1000, 3) + '</td><td class="n">' + r.tot + '</td><td class="n">' + r.remPct + '%</td><td class="n">' + (r.exp != null ? r.exp : '—') + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Mammalian sleep duration tracks foraging and predation exposure rather than body size alone — raising R² from 0.61 to 0.83 (ΔAIC = +17.55) and collapsing phylogenetic signal to zero.',
+      sub: 'Adult body mass versus daily total sleep duration across all 28 mammals (24 terrestrial + 4 aquatic). Pink: terrestrial herbivores (down to 2.0 h in wild elephants). Blue: carnivores (flat up to 13.5 h in lions). Grey: omnivores & primates. Dark: aquatic USWS/diving mammals.',
+      aria: 'Log-log scatter plot of body mass versus daily sleep hours across 28 mammals separating herbivores, carnivores, primates/omnivores and aquatic marine mammals.',
+      draw,
+      notes: [
+        'Terrestrial herbivores drop steeply with body mass (β = −0.1657 ± 0.0356, p = 0.0056) because giant grazers must forage 16–18+ h/day; carnivores stay flat (β = −0.0550, p = 0.187).',
+        'Adding the 1–5 ecological exposure index collapses empirical PGLS λ from 0.825 down to 0.000 (ΔAIC_PGLS = +16.37), showing rapid ecological adaptation.'
+      ],
+      src: 'comparative_sleep_species.csv (48 species; 28 mammals plotted).',
+      table
+    };
+  }
+
+  function p12UltradianCycle() {
+    const isAmn = r => r.clade.indexOf('Mammalia') === 0 || r.clade === 'Primates' || r.clade === 'Aves' || r.sub === 'Squamata';
+    const A = (D.sleepSpecies || []).filter(r => isAmn(r) && r.brain > 0 && r.tc != null && r.tc > 0);
+    const draw = W => {
+      const Lm = 50, R = 18, top = 22, h = 225, PW = W - Lm - R;
+      const x = br => Lm + (lg(br) - (-0.6)) / (3.85 - (-0.6)) * PW;
+      const y = tc => top + (2.25 - lg(tc)) / (2.25 - 0.05) * h;
+      let g = '';
+      [[1.5, '1.5 m'], [3, '3 m'], [10, '10 m'], [30, '30 m'], [90, '90 m'], [150, '150 m']].forEach(([v, lbl]) => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [[0.5, '0.5 g'], [5, '5 g'], [50, '50 g'], [500, '500 g'], [5000, '5 kg']].forEach(([v, lbl]) => {
+        const xx = x(v);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      // Mammal line (1.1653 + 0.2307 * log10 M_brain) vs Avian clade-grade line (-0.6068 dex shift)
+      g += '<path class="digline" d="M' + f1(x(0.4)) + ' ' + f1(y(Math.pow(10, 1.1653 + 0.2307 * lg(0.4)))) + ' L' + f1(x(5000)) + ' ' + f1(y(Math.pow(10, 1.1653 + 0.2307 * lg(5000)))) + '"/>';
+      g += '<path class="neuline" d="M' + f1(x(0.45)) + ' ' + f1(y(Math.pow(10, 1.1653 - 0.6068 + 0.2220 * lg(0.45)))) + ' L' + f1(x(60)) + ' ' + f1(y(Math.pow(10, 1.1653 - 0.6068 + 0.2220 * lg(60)))) + '"/>';
+      A.forEach(r => {
+        const grp = r.clade === 'Aves' ? 'Bird' : r.sub === 'Squamata' ? 'Reptile' : 'Mammal';
+        const cls = grp === 'Bird' ? 'nerve' : grp === 'Reptile' ? 'cold' : 'sil';
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.brain)) + '" cy="' + f1(y(r.tc)) + '" r="5"><title>' + esc(r.name + ' (' + grp + '): brain ' + r.brain + ' g, cycle ' + r.tc + ' min, ' + r.tot + ' h sleep, ' + r.remPct + '% REM') + '</title></circle>';
+      });
+      g += T('t', x(1500), y(95) - 10, 'Mammals β = 0.231 (PGLS λ = 0.92; Human 90 m)', 'end');
+      g += T('t', x(55), y(10) + 16, 'Birds cycle 4.04× faster (ΔAIC = +41.85)', 'start');
+      g += T('s', Lm + 6, top + 14, 'Primate outlier: Homo sapiens #1 shortest sleep (7.0 h) & #1 highest REM (22.0%, p = 0.046)');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Amniote species</th><th scope="col">Clade</th><th scope="col">Brain mass (g)</th><th scope="col">Ultradian cycle (min)</th><th scope="col">REM (%)</th></tr></thead><tbody>' +
+      A.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.clade === 'Aves' ? 'Bird' : r.sub === 'Squamata' ? 'Reptile' : 'Mammal') + '</td><td class="n">' + r.brain + '</td><td class="n">' + r.tc + '</td><td class="n">' + r.remPct + '%</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Mammalian sleep cycles obey a quarter-power brain scaling law (β = 0.231, PGLS λ = 0.92), while compact high-temperature avian brains cycle 4.04× faster at matched mass (ΔAIC = +41.85).',
+      sub: 'Brain mass versus ultradian NREM–REM cycle period across 35 amniotes. Blue: mammals (26). Pink: birds (7, 2.5–12 min cycles). Dark: squamate reptiles (2, ~1.3 min).',
+      aria: 'Log-log plot of brain mass against ultradian sleep cycle period across 35 amniotes showing quarter-power scaling in mammals and a 4.04× faster grade shift in birds.',
+      draw,
+      notes: [
+        'Terrestrial mammal OLS exponent 0.2307 ± 0.0238 (bootstrap 95% CI [0.188, 0.267]) is statistically indistinguishable from Savage & West’s theoretical 0.25 (p = 0.427), with strong phylogenetic signal (λ = 0.915, LRT = 7.87, p = 0.005).',
+        'In the N = 8 primate submatrix (holding Homo sapiens out-of-sample), humans are simultaneously Rank #1 shortest total sleep (7.0 h vs 8.43 h predicted) and Rank #1 highest REM% (22.0% vs 13.99% predicted, one-sided p = 0.0463).'
+      ],
+      src: 'comparative_sleep_species.csv (35 amniotes with measured ultradian cycle periods).',
+      table
+    };
+  }
+
+  /* ---------- paper 13: iso-information hyperbola, neural grade shift & 200 ms turn / exosomatic escape ---------- */
+  function p13IsoInfo() {
+    const C = D.coupeRates || [];
+    const draw = W => {
+      const Lm = 50, R = 18, top = 22, h = 230, PW = W - Lm - R;
+      const x = hz => Lm + (lg(hz) - (-0.7)) / (1.05 - (-0.7)) * PW;
+      const y = bpu => top + (1.30 - lg(bpu)) / (1.30 - (-0.25)) * h;
+      let g = '';
+      [[0.7, '0.7 b'], [1.5, '1.5 b'], [3, '3 b'], [6, '6 b'], [12, '12 b'], [18, '18 b']].forEach(([v, lbl]) => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [[0.25, '0.25 Hz'], [0.5, '0.5 Hz'], [1, '1 Hz'], [2, '2 Hz'], [4, '4 Hz'], [8, '8 Hz']].forEach(([v, lbl]) => {
+        const xx = x(v);
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl, 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      // 39.27 bits/s human iso-information hyperbola (bpu = 39.27 / hz) and 11.0 bits/s non-human ceiling
+      let pHum = '', pAni = '';
+      for (let k = 0; k <= 40; k++) {
+        const hz = Math.pow(10, 0.30 + k / 40 * (0.96 - 0.30));
+        const bpu = 39.27 / hz;
+        if (bpu <= 19.5 && bpu >= 0.6) pHum += (pHum ? ' L' : 'M') + f1(x(hz)) + ' ' + f1(y(bpu));
+      }
+      for (let k = 0; k <= 40; k++) {
+        const hz = Math.pow(10, -0.25 + k / 40 * (0.96 - (-0.25)));
+        const bpu = 11.0 / hz;
+        if (bpu <= 19.5 && bpu >= 0.6) pAni += (pAni ? ' L' : 'M') + f1(x(hz)) + ' ' + f1(y(bpu));
+      }
+      g += '<path class="digline" d="' + pHum + '"/>';
+      g += '<path class="neuline" style="stroke-dasharray:4 3" d="' + pAni + '"/>';
+      C.forEach(r => {
+        const cls = r.cat === '1_human_spoken' ? 'sil'
+          : r.cat === '2_human_nonspoken_live' ? 'cold'
+          : r.cat === '3_human_reading_written' ? 'n2' : 'nerve';
+        const rad = (r.code === 'asl' || r.code === 'ptl' || r.code === 'ja' || r.code === 'cmn' || r.code === 'paniscus') ? 5.6 : 4.7;
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.hz)) + '" cy="' + f1(y(r.bpu)) + '" r="' + rad + '"><title>' + esc(r.name + ' (' + r.mod + '): ' + r.hz + ' Hz × ' + r.bpu + ' bits/unit = ' + r.bps + ' bits/s') + '</title></circle>';
+      });
+      g += T('t', W - R - 4, y(17.2), '39.3 bits/s human iso-rate (β = −0.991, R² = 0.985, 8.15× compression)', 'end');
+      g += T('s', x(2.35) + 8, y(15.96) + 4, 'ASL & ISN sign (36.8 b/s)');
+      g += T('s', x(4.80) - 8, y(6.77) - 8, 'Protactile touch (32.5 b/s)', 'end');
+      g += T('t', x(0.65), y(11.0 / 0.65) + 15, 'Non-human ceiling ≤ 11.0 bits/s (p = 3.1×10⁻⁶)', 'start');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Language / system</th><th scope="col">Modality</th><th scope="col">Unit rate (Hz)</th><th scope="col">Density (bits/unit)</th><th scope="col">Throughput (bits/s)</th></tr></thead><tbody>' +
+      C.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.mod) + '</td><td class="n">' + r.hz + '</td><td class="n">' + r.bpu + '</td><td class="n">' + r.bps + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Across 17 spoken languages, sign languages and DeafBlind touch, faster gestures carry proportionally fewer bits (slope −0.991, R² = 0.985) — converging on ~33–39 bits/s, more than triple any animal repertoire.',
+      sub: 'Unit rate (syllables, signs, touches or calls per second) versus Shannon information per unit across all 36 empirical benchmarks. Blue: 17 Coupé spoken languages (mean 39.27 ± 0.73 bits/s, CV = 1.85%). Dark: ASL, ISN, Protactile touch & whistled/drummed surrogates. Grey: silent foveal & Braille reading (up to 52 bits/s). Pink: 11 animal benchmarks (1.8–11.0 bits/s).',
+      aria: 'Log-log plot of unit rate versus information density across 36 human spoken, signed, tactile, written and animal communication systems showing the −0.991 iso-information hyperbola.',
+      draw,
+      notes: [
+        'OLS across the 17 spoken language means gives log₁₀(bits/syl) = 1.586 − (0.9912 ± 0.0314)·log₁₀(Hz), statistically indistinguishable from an exact −1.000 iso-rate hyperbola (p = 0.782), compressing component variance 8.15-fold.',
+        'DeafBlind Protactile/Tadoma touch (32.5 bits/s at zero light and zero sound) and visual sign (36.8 bits/s) confirm that the ~35–39 bits/s ceiling reflects central cortical working-memory chunking rather than vocal-tract mechanics.'
+      ],
+      src: 'coupe_crosslinguistic_and_animal_rates.csv (36 systems; Coupé et al. 2019, Bellugi & Fischer 1972, Reed et al. 1995, Brysbaert 2019).',
+      table
+    };
+  }
+
+  function p13NeuralGrade() {
+    const exo = { 'cuneiform-clay-writing': 1, 'proto-sinaitic-alphabet': 1, 'panini-formal-metagrammar': 1, 'gutenberg-print-replication': 1, 'morse-telegraph-shannon-codec': 1, 'global-internet-unicode-web': 1, 'multimodal-transformer-llm': 1, 'blombos-ochre-bead-symbols': 1 };
+    const B = (D.lang10d || []).filter(r => r.ineu > 0 && !exo[r.slug]);
+    const draw = W => {
+      const Lm = 50, R = 18, top = 22, h = 225, PW = W - Lm - R;
+      const x = n => Lm + (lg(n) - 2.0) / (10.6 - 2.0) * PW;
+      const y = bps => top + (1.75 - lg(bps)) / (1.75 - (-1.15)) * h;
+      let g = '';
+      [[0.1, '0.1'], [0.5, '0.5'], [2, '2'], [10, '10'], [40, '40 b/s']].forEach(([v, lbl]) => {
+        const yy = y(v);
+        g += L('grid', Lm, yy, W - R, yy) + T('tk', Lm - 6, yy + 4, lbl, 'end');
+      });
+      [[2, '100'], [4, '10⁴'], [6, '10⁶'], [8, '10⁸'], [10, '10¹⁰']].forEach(([p, lbl]) => {
+        const xx = x(Math.pow(10, p));
+        g += L('grid', xx, top, xx, top + h) + T('tk', xx, top + h + 16, lbl + ' neu', 'middle');
+      });
+      g += L('ax', Lm, top + h, W - R, top + h);
+      // Non-human OLS: log10(bps) = -1.0180 + 0.1986 * log10(N_int)
+      g += '<path class="neuline" d="M' + f1(x(250)) + ' ' + f1(y(Math.pow(10, -1.0180 + 0.1986 * lg(250)))) + ' L' + f1(x(1.63e10)) + ' ' + f1(y(Math.pow(10, -1.0180 + 0.1986 * lg(1.63e10)))) + '"/>';
+      // Vertical 3.82x grade-shift arrow at 16.3B cortical neurons (10.25 -> 39.15 bits/s)
+      const xh = x(1.63e10), yPred = y(10.25), yObs = y(39.15);
+      g += '<line x1="' + f1(xh) + '" y1="' + f1(yPred) + '" x2="' + f1(xh) + '" y2="' + f1(yObs + 6) + '" style="stroke:var(--c-prog);stroke-width:2.2;stroke-dasharray:3 2"/>';
+      B.forEach(r => {
+        const isHum = r.grp === 'Human & exosomatic' || /^Homo |^Early Homo|^Australopithecus/.test(r.who);
+        const cls = r.grp === 'Human & exosomatic' ? 'sil' : isHum ? 'cold' : 'nerve';
+        g += '<circle class="' + cls + '" cx="' + f1(x(r.ineu)) + '" cy="' + f1(y(r.bps)) + '" r="' + (r.slug === 'sapiens-spoken-universal-39bps' ? 6 : 4.7) + '"><title>' + esc(r.name + ' (' + r.who + '): ' + X.sci(r.ineu) + ' integrative neurons, ' + r.bps + ' bits/s') + '</title></circle>';
+      });
+      g += T('t', x(1e7), y(1.8) + 18, 'Non-human β = 0.199 ± 0.014 (N = 38, R² = 0.85)', 'middle');
+      g += T('t', xh - 8, (yPred + yObs) / 2 + 4, '+3.82× recursive grade shift (39.15 vs 10.25 b/s)', 'end');
+      return { h: top + h + 26, svg: g };
+    };
+    const table = '<thead><tr><th scope="col">Stage</th><th scope="col">Species / system</th><th scope="col">Integrative neurons</th><th scope="col">Throughput (bits/s)</th><th scope="col">10D index</th></tr></thead><tbody>' +
+      B.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.who) + '</td><td class="n">' + X.sci(r.ineu) + '</td><td class="n">' + r.bps + '</td><td class="n">' + r.idx + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Expanding integrative brain circuits eight orders of magnitude lifts animal signal bit rates as the fifth root of neuron count (β = 0.199) — before human duality of patterning and recursion jump 3.82× above the curve.',
+      sub: 'Integrative forebrain/ganglion neuron count versus Shannon throughput across all 49 biological neural communication stages. Pink: 38 non-human invertebrate and vertebrate stages. Dark: hominin intermediates. Blue: modern human spoken, signed, tactile and whistled channels.',
+      aria: 'Log-log scatter plot of integrative neurons versus communication bit rate across 49 biological neural stages showing 0.199 fifth-root non-human scaling and the 3.82× positive human grade shift.',
+      draw,
+      notes: [
+        'In our 63×10 standardized SVD morphospace (93.40% variance in PC1–3), vocal production learning strongly drives phonological combinatorics (r = 0.942, p = 1.8×10⁻²¹), yet vocal phonology and semantic displacement remain orthogonal across birds and vocal mammals (r = 0.035, p = 0.897) until their hominin fusion.'
+      ],
+      src: 'language_communication_10d.csv (63 stages; 49 biological neural stages plotted).',
+      table
+    };
+  }
+
+  function p13TurnAndPersistence() {
+    const rows = [
+      { name: 'Spoken, signed & tactile human utterances (acoustic/visual fade)', v: 1.5, cls: 'nerve', note: '200 ms universal turn gap (3× faster than 600 ms word planning); 39.2 b/s' },
+      { name: 'African elephant 20-Hz rumble + Rayleigh seismic ground wave', v: 30, cls: 'nerve', note: '6–10 km savanna reach; arbitrary individual vocal names (7.8 b/s)' },
+      { name: 'Leafcutter ant pheromone highway trail (Atta cephalotes)', v: 1800, cls: 'nerve', note: '30-min volatile chemical stigmergy coordinating millions of workers' },
+      { name: 'Physarum brainless slime-mold extracellular repellent trail', v: 7200, cls: 'cold', note: '2-hr external spatial memory avoiding already-searched ground' },
+      { name: 'Global WDM subsea laser fiber + cloud SSD/DRAM buffers', v: 3.0e9, cls: 'sil', note: '10¹² bits/s single-fiber bandwidth (2.55×10¹⁰× human speech)' },
+      { name: 'Gutenberg movable-type rag/acid-free printed scientific books', v: 1.8e10, cls: 'sil', note: '~570 yr unpowered retention; silent foveal reading at 51.8 bits/s' },
+      { name: 'Proto-Sinaitic & Phoenician/Greek 22-letter stone/papyrus inscriptions', v: 1.0e11, cls: 'cold', note: '~3,200 yr persistence; compresses 900 signs to 22 phoneme letters' },
+      { name: 'Sumerian Uruk baked-clay cuneiform tablets (3200 BCE)', v: 1.6e11, cls: 'cold', note: '>5,000 yr zero-watt persistence (1.07×10¹¹× spoken sound)' },
+      { gap: [1.5, 1.6e11], label: '1.07×10¹¹× persistence jump from ephemeral speech (1.5 s) to clay writing' },
+      { name: 'Blombos Cave engraved haematite ochre & shell badges (75 ka)', v: 2.4e12, cls: 'cold', note: '75,000-yr archaeological survival of conventional symbolic identity' }
+    ];
+    const fmtDur = s => s < 60 ? sig(s, 3) + ' s' : s < 3600 ? sig(s / 60, 3) + ' min' : s < 86400 * 30 ? sig(s / 3600, 3) + ' hr' : Math.round(s / 3.15576e7).toLocaleString('en-US') + ' yr';
+    rows.forEach(r => { if (!r.gap) r.val = fmtDur(r.v); });
+    const tick = p => ({ 0: '1 s', 3: '17 min', 6: '12 d', 9: '32 yr', 12: '32 kyr' }[p] || '10' + X.sup(p) + ' s');
+    const table = '<thead><tr><th scope="col">Communication stage</th><th scope="col">Signal persistence</th><th scope="col">Turn-taking &amp; channel architecture</th></tr></thead><tbody>' +
+      rows.filter(r => !r.gap).map(r => '<tr><td>' + esc(r.name) + '</td><td class="n">' + esc(r.val) + '</td><td>' + esc(r.note) + '</td></tr>').join('') + '</tbody>';
+    return {
+      say: 'Live animal and human conversations lock onto a conserved ~200-millisecond predictive turn-taking clock whose signals vanish in 1.5 seconds — until writing froze speech 107 billion times longer onto clay.',
+      sub: 'Unpowered signal persistence on a logarithmic seconds axis from ephemeral 1.5-second speech/sign turns through chemical stigmergy to 5,000-year clay cuneiform and 75,000-year engraved ochre.',
+      aria: 'Dot plot of communication signal persistence from 1.5 seconds in spoken and signed conversation to 1.6×10¹¹ seconds in baked clay tablets and 2.4×10¹² seconds in engraved ochre.',
+      draw: W => dotRows(W, { lo: 0, hi: 13, rows, step: 3, stepNarrow: 3, tick }),
+      notes: [
+        'Across all 40 coupled dyadic biological stages (insects, frogs, duetting wrens, marmosets, apes, and spoken/signed/tactile humans), median turn-taking latency is 200.0 ms (IQR [190, 225] ms) — 3.00× faster than the ~600 ms required to plan a single human word, proving predictive oscillator coupling.',
+        'Exosomatic media decouple both axes simultaneously: baked clay extends persistence 1.07×10¹¹-fold at 0 W, while WDM optical fiber expands single-channel bit rate 2.55×10¹⁰-fold to 10¹² bits/s.'
+      ],
+      src: 'language_communication_10d.csv (63 stages; Stivers et al. 2009, Levinson 2016, Schmandt-Besserat 1992).',
+      table
+    };
+  }
+
   const FIGS = {
     1: [p1Ladder, p1Metre, p1SpaceTime],
     2: [p2Parts, p2Density, p2Grades],
@@ -1142,7 +1574,10 @@
     7: [p7Compression, p7Funnel, p7SensorEnergy],
     8: [p8ThreePhase, p8Cooling, p8Extinctions],
     9: [p9EigenLaw, p9EnergySpeed, p9Automata],
-    10: [p10Zones, p10LightTime, p10Compression]
+    10: [p10Zones, p10LightTime, p10Compression],
+    11: [p11ZeroWatt, p11XylemSafety, p11BiosphereCarbon, p11MemorySpan],
+    12: [p12MemoryThermo, p12SleepGuilds, p12UltradianCycle],
+    13: [p13IsoInfo, p13NeuralGrade, p13TurnAndPersistence]
   };
   const INTRO = {
     1: 'Three live figures drawn directly from the 33-substrate hardware benchmark table across 14.8 orders of latency and 14.2 orders of energy efficiency.',
@@ -1154,7 +1589,10 @@
     7: 'Three live figures drawn directly from the 36-system 10D eye ledger and 30-milestone sensory-executive funnel.',
     8: 'Three live figures drawn directly from the 68-moment paleoclimate, largest-brain and extinction crisis ledgers.',
     9: 'Three live figures drawn directly from the 24-row constructor ledger and 22-row molecular and cellular-automaton table.',
-    10: 'Three live figures drawn directly from the 2026 six-zone spacecraft inventory and 18 historical off-world milestones.'
+    10: 'Three live figures drawn directly from the 2026 six-zone spacecraft inventory and 18 historical off-world milestones.',
+    11: 'Four live figures drawn directly from the 42-stage 10D arboreal computing ledger, 36-species xylem hydraulics table, 7-biome forest closure, and 68-moment woody biosphere trajectory.',
+    12: 'Three live figures drawn directly from the 26-milestone memory evolution ledger and the 48-species comparative phylogenetic sleep matrix.',
+    13: 'Three live figures drawn directly from the 36-system cross-linguistic/signed/tactile/animal bit-rate table and the 63-stage 10D language and communication ledger.'
   };
   let built = [], ro = null;
 
