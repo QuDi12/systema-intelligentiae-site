@@ -592,8 +592,8 @@
 
   function chrome(page) {
     curPage = page || '';
-    // notice while the site prepares to move to a new address (added 11 Dec 2026)
-    if (!document.querySelector('.move-banner')) {
+    // notice shown only on the old address while the site moves (added 11 Dec 2026)
+    if (location.hostname === 'tuanucsb.github.io' && !document.querySelector('.move-banner')) {
       const mb = document.createElement('div');
       mb.className = 'move-banner';
       mb.setAttribute('role', 'note');
