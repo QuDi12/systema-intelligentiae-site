@@ -592,6 +592,15 @@
 
   function chrome(page) {
     curPage = page || '';
+    // notice while the site prepares to move to a new address (added 11 Dec 2026)
+    if (!document.querySelector('.move-banner')) {
+      const mb = document.createElement('div');
+      mb.className = 'move-banner';
+      mb.setAttribute('role', 'note');
+      mb.innerHTML = '<b>This site is moving.</b> It will have a new address soon. This page will stay up until then, and the new link will be posted here.';
+      const skip = document.querySelector('.skip');
+      document.body.insertBefore(mb, skip ? skip.nextSibling : document.body.firstChild);
+    }
     const mark = ORDER.map(k => '<i style="background:var(--c-' + k + ')"></i>').join('');
     const links = [['journey.html', 'journey', 'Journey'], ['tree.html', 'tree', 'Tree'], ['stories.html', 'stories', 'Stories'], ['atlas.html', 'atlas', 'Atlas'], ['how.html', 'how', 'How we know'], ['data.html', 'data', 'Data Lab'], ['theories.html', 'theories', 'Theories', true]];
     const footLinks = [['picture-book.html', 'picture-book', 'Picture Book (ages 5–10)']].concat(links, [['brains.html', 'brains', 'Brains (10D)'], ['eyes.html', 'eyes', 'Eyes (10D)'], ['language.html', 'language', 'Language (10D)'], ['forests.html', 'forests', 'Forests (10D)'], ['sleep-memory.html', 'sleep-memory', 'Sleep & memory'], ['dna.html', 'dna', 'DNA & automata'], ['intelligence.html', 'intelligence', 'Intelligence formulas'], ['research.html', 'research', 'Papers'], ['papers.html', 'papers', 'Research desk']]);
